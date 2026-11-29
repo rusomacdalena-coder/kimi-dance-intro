@@ -4,7 +4,7 @@
 - 仓库：https://github.com/rusomacdalena-coder/kimi-dance-intro
 - 分支：`cursor/remove-service-outage-notice-e86d`
 - 基线：`origin/main`（`38ad985e2aa43dfa34d4fc9c2a1fe1c7b408b0e0`，2026-11-29 `git fetch origin main`）
-- 提交：待本报告随代码提交后补 hash
+- 提交：`9c72a956d26b4bcb74fe3f2b2b024fd817b3d0e6`
 - 审查请求：待推送后填写
 - 状态：未合并。未推 `main`。未跑 `npm run indexnow`。线上 https://kimidance.com 与 https://kimidance.com/download/ 本单没有发布。
 
