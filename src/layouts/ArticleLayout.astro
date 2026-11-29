@@ -1,7 +1,6 @@
 ---
 import Base from './Base.astro'
 import ArticleTopNav from '../components/ArticleTopNav.astro'
-import { SERVICE_OUTAGE_NOTICE, SERVICE_OUTAGE_NOTICE_CSS } from '../lib/service-outage.mjs'
 
 interface Props {
   title: string
@@ -11,8 +10,6 @@ interface Props {
   /** ISO date, e.g. 2026-07-05 */
   dateModified?: string
   noindex?: boolean
-  /** 仅下载页打开。其它文章页不渲染声明，顶栏标记保持原样。 */
-  serviceOutageNotice?: boolean
 }
 
 const {
@@ -22,33 +19,14 @@ const {
   jsonLd = [],
   dateModified,
   noindex = false,
-  serviceOutageNotice = false,
 } = Astro.props
 ---
 
 <Base title={title} description={description} ogImage={ogImage} ogType="article" jsonLd={jsonLd} noindex={noindex}>
   <div class="min-h-screen bg-background text-foreground">
-    {
-      serviceOutageNotice ? (
-        <div class="service-outage-bar">
-          <style is:inline set:html={SERVICE_OUTAGE_NOTICE_CSS} />
-          <p class="service-outage-notice" role="status">
-            {SERVICE_OUTAGE_NOTICE}
-          </p>
-          <ArticleTopNav />
-        </div>
-      ) : (
-        <ArticleTopNav fixed />
-      )
-    }
+    <ArticleTopNav fixed />
 
-    <main
-      class={
-        serviceOutageNotice
-          ? 'service-outage-main pt-28 pb-24 px-6 bg-warm-gradient'
-          : 'pt-28 pb-24 px-6 bg-warm-gradient'
-      }
-    >
+    <main class="pt-28 pb-24 px-6 bg-warm-gradient">
       <article class="article-prose">
         <slot />
         {

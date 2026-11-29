@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { SERVICE_OUTAGE_NOTICE } from '../src/lib/service-outage.mjs'
 
 const NOTICE =
   '服务暂时中断，正在紧急处理。已安装的软件可能暂时无法登录或开始任务，请稍后再试。'
@@ -20,31 +19,33 @@ function visibleText(html) {
     .trim()
 }
 
-function noticeText(html) {
-  const notice = html.match(/<p class="service-outage-notice"[^>]*>([^<]*)<\/p>/)
-  assert.ok(notice, 'service outage notice element is present')
-  return notice[1].trim()
-}
-
-test('用户打开积米律动官网首页，应在页面最上方看到声明：「服务暂时中断，正在紧急处理。已安装的软件可能暂时无法登录或开始任务，请稍后再试。」', async () => {
-  assert.equal(SERVICE_OUTAGE_NOTICE, NOTICE)
+test('用户打开积米律动官网首页，页面最上方不再出现声明：「服务暂时中断，正在紧急处理。已安装的软件可能暂时无法登录或开始任务，请稍后再试。」', async () => {
   const html = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8')
-  assert.equal(visibleText(html).startsWith(NOTICE), true)
-  assert.equal(noticeText(html), NOTICE)
-  assert.equal(html.split(NOTICE).length - 1, 1)
+  const text = visibleText(html)
+  assert.equal(html.includes(NOTICE), false)
+  assert.equal(html.includes('service-outage-notice'), false)
+  assert.equal(html.includes('已恢复'), false)
+  assert.equal(text.startsWith(NOTICE), false)
+  assert.equal(text.startsWith('积米律动'), true)
 })
 
-test('用户打开积米律动官网的下载页，应在页面最上方看到同一则声明。', async () => {
+test('用户打开积米律动官网的下载页，页面最上方不再出现同一则声明。', async () => {
   const html = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
-  assert.equal(visibleText(html).startsWith(NOTICE), true)
-  assert.equal(noticeText(html), NOTICE)
-  assert.equal(html.split(NOTICE).length - 1, 1)
+  const text = visibleText(html)
+  assert.equal(html.includes(NOTICE), false)
+  assert.equal(html.includes('service-outage-notice'), false)
+  assert.equal(html.includes('已恢复'), false)
+  assert.equal(text.startsWith(NOTICE), false)
+  assert.equal(text.startsWith('积米律动'), true)
 })
 
-test('首页不再出现「下载客户端」；下载页保留版本说明，但不再提供安装包链接。', async () => {
+test('首页和下载页撤掉声明后，其余内容不变：下载入口和现有版本说明仍在。', async () => {
   const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8')
   const download = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
   const downloadSource = await readFile(new URL('../src/pages/download.astro', import.meta.url), 'utf8')
+
+  assert.equal(home.includes(NOTICE), false)
+  assert.equal(download.includes(NOTICE), false)
 
   assert.match(home, /爆款的剧本没人会给你。那就把它变回剧本。/)
   assert.match(home, /台词不经 AI 改写。/)
@@ -65,12 +66,5 @@ test('首页不再出现「下载客户端」；下载页保留版本说明，�
   assert.match(download, /0\.2\.x 或更早版本的老用户/)
   assert.match(download, /请先卸载旧版本/)
   assert.match(downloadSource, /公测期，采用邀请码注册/)
-
-  for (const html of [home, download]) {
-    const text = noticeText(html)
-    assert.equal(text, NOTICE)
-    assert.equal(text.includes('预计'), false)
-    assert.equal(text.includes('救援'), false)
-    assert.equal(text.includes('搬家'), false)
-  }
+  assert.equal(downloadSource.includes('serviceOutageNotice'), false)
 })
