@@ -3,8 +3,8 @@ import ArticleLayout from '../layouts/ArticleLayout.astro'
 ---
 
 <ArticleLayout
-  title="积米律动邀请码 — 复制邀请码"
-  description="复制积米律动公测邀请码，并在注册页粘贴邀请码完成注册。客户端下载暂时关闭，服务正在修复。"
+  title="积米律动邀请码 — 复制邀请码并下载 App"
+  description="复制积米律动公测邀请码，到下载页获取客户端，并在注册页粘贴邀请码完成注册。"
 >
   <div class="label-caps mb-4">Invitation</div>
   <h1 class="text-editorial text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6">
@@ -42,17 +42,22 @@ import ArticleLayout from '../layouts/ArticleLayout.astro'
   <section id="no-code" class="not-prose my-8 rounded-2xl surface-glass p-6 sm:p-8" hidden>
     <h2 class="m-0 text-xl font-bold text-cream">链接里没有邀请码</h2>
     <p class="mb-0 mt-3 text-sm leading-relaxed text-muted-foreground">
-      请向邀请人索取完整链接。客户端下载暂时关闭，服务正在修复，请稍后再试。
+      请向邀请人索取完整链接，或先到下载页获取客户端，之后在注册页手动粘贴邀请码。
     </p>
   </section>
 
   <h2>三步开始使用</h2>
   <ol>
     <li><strong>复制邀请码</strong>：页面会自动复制；如未成功，请点上方按钮。</li>
-    <li><strong>安装包</strong>：客户端下载暂时关闭，服务正在修复，请稍后再试。说明见 <a href="/download/">下载页</a>。</li>
+    <li><strong>下载 App</strong>：到 <a href="/download/">下载页</a> 获取当前公测版 macOS 与 Windows 安装包。</li>
     <li><strong>打开 App</strong>：在注册页粘贴邀请码，填写邮箱和密码，一步完成注册。</li>
   </ol>
 
+  <div class="not-prose my-8 flex flex-col gap-3 sm:flex-row">
+    <a href="/download/" class="btn-primary">
+      下载客户端
+    </a>
+  </div>
 </ArticleLayout>
 
 <script>
