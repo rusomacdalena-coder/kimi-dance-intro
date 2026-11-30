@@ -17,23 +17,30 @@ async function walk(dir) {
   return files
 }
 
-test('built site has no installer hrefs', async () => {
+const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.4.26-macOS.dmg'
+const WIN_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
+const ALLOWED = new Set([MAC_URL, WIN_URL])
+
+test('built site offers only the official 0.4.26 installers and no pause notice', async () => {
   const root = fileURLToPath(new URL('../docs/', import.meta.url))
   const files = await walk(root)
-  const installerHref =
-    /(?:href|src)\s*[:=]\s*["'][^"']*(?:api\.kimidance\.com\/downloads|\.dmg|\.exe)/i
-  const installerUrl = /https?:\/\/[^\s"'<>]*?(?:api\.kimidance\.com\/downloads|\.dmg|\.exe)/i
+  const installerUrl = /https:\/\/api\.kimidance\.com\/downloads\/[^\s"'<>]*/g
 
   for (const file of files) {
     assert.equal(/\.(?:dmg|exe)$/i.test(file), false, file)
     const ext = file.slice(file.lastIndexOf('.'))
     if (!TEXT.has(ext)) continue
     const content = await readFile(file, 'utf8')
-    assert.equal(content.includes('api.kimidance.com/downloads'), false, file)
-    assert.equal(installerHref.test(content), false, file)
-    assert.equal(installerUrl.test(content), false, file)
-    assert.equal(content.includes('下载客户端'), false, file)
-    assert.equal(content.includes('下载 macOS 版'), false, file)
-    assert.equal(content.includes('下载 Windows 版'), false, file)
+    assert.equal(content.includes('客户端下载暂时关闭'), false, file)
+    assert.equal(content.includes('github.com/rusomacdalena-coder/kimidance-rs'), false, file)
+    for (const match of content.match(installerUrl) ?? []) {
+      assert.equal(ALLOWED.has(match), true, `${file} ${match}`)
+    }
   }
+
+  const download = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
+  assert.equal(download.includes(MAC_URL), true)
+  assert.equal(download.includes(WIN_URL), true)
+  const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8')
+  assert.equal(home.includes('href="/download/"'), true)
 })
