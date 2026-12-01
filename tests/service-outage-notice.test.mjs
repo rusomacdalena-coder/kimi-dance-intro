@@ -60,7 +60,7 @@ test('首页和下载页撤掉声明后，其余内容不变：下载入口和�
   assert.match(download, /下载 macOS 版 0\.4\.26/)
   assert.match(download, /下载 Windows 版 0\.4\.26/)
   assert.match(download, /版本 0\.4\.26/)
-  assert.match(download, /6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925/)
+  assert.match(download, /ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c/)
   assert.match(download, /c0e23eadf069beb673b3df4423a6542ba9e8582da4790cd107665fd2a01b4561/)
   assert.match(download, /已经装过 0\.4\.8 的老用户/)
   assert.match(download, /不需要先卸载/)
