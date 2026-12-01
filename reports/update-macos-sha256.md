@@ -1,6 +1,8 @@
 # 更新官网 macOS 0.4.26 安装包 SHA-256
 
-2026-12-01。未合并，未发版。用户还没在 https://kimidance.com/download/ 拿到这一版。提交 `9eafa3ef81d0b316f40be37ac6058a284c420255`。审查请求：https://github.com/rusomacdalena-coder/kimi-dance-intro/pull/8 。
+2026-12-01。已合并，已发版。用户已在 https://kimidance.com/download/ 拿到新 macOS SHA-256 `ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c`。合并提交 `023a9d2c688f19d7ca39256713a24424beca4251`。审查请求 https://github.com/rusomacdalena-coder/kimi-dance-intro/pull/8 。核对记录在文末「发布核对」。
+
+当时记录（2026-12-01，提交 `9eafa3ef81d0b316f40be37ac6058a284c420255` 写入时）：审查请求 https://github.com/rusomacdalena-coder/kimi-dance-intro/pull/8 还在等待合并，GitHub Pages 还没发出这一版，用户还没在 https://kimidance.com/download/ 拿到。上面一行才是当前状态。
 
 ## 验收
 
