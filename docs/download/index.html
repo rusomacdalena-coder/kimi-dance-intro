@@ -40,7 +40,7 @@ Windows 10 / 11（64 位）<br>
 下载完成后可比对 SHA-256 校验值，确认文件与官方发布完全一致。<strong>Windows 用户建议做一次</strong>——安装包未签名，这是你自己确认"下载到的确实是官方文件"最直接的办法。
 </p> <pre class="overflow-x-auto"><code># macOS（终端）
 shasum -a 256 ~/Downloads/Kimidance-0.4.26-macOS.dmg
-# 应输出：6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925</code></pre> <pre class="overflow-x-auto"><code># Windows（PowerShell）
+# 应输出：ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c</code></pre> <pre class="overflow-x-auto"><code># Windows（PowerShell）
 Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\Kimidance-Windows-Setup-0.4.26-r1-x64.exe"
 # Hash 应为：c0e23eadf069beb673b3df4423a6542ba9e8582da4790cd107665fd2a01b4561</code></pre> <p class="text-sm">
 PowerShell 输出的是大写，网页上是小写，<strong>大小写不影响</strong>，逐位一致即可。对不上就别装，重新下载或来邮件问我们。

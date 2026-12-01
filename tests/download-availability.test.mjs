@@ -14,12 +14,14 @@ test('download page publishes the verified macOS 0.4.26 release', async () => {
     assert.match(content, /0\.4\.26 \(macOS\) \/ 0\.4\.26 \(Windows\)/)
     assert.match(content, /版本 0\.4\.26/)
     assert.match(content, /约 72 MB/)
-    // exact authorized bytes: sha256 for Mac 0.4.26 (desktop package, 2026-11-30)
+    // exact authorized bytes: sha256 for Mac 0.4.26 (desktop package, 2026-12-01)
     assert.match(
       content,
       /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.4\.26-macOS\.dmg/,
     )
-    assert.match(content, /6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925/)
+    assert.match(content, /ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c/)
+    // 2026-11-30 Mac bytes were replaced on the official host
+    assert.doesNotMatch(content, /6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925/)
     assert.match(content, /下载 macOS 版 0\.4\.26/)
     // superseded 0.4.25 Mac artifacts must not resurface
     assert.doesNotMatch(content, /Kimidance-0\.4\.25-macOS\.dmg/)
