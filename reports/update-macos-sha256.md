@@ -1,6 +1,6 @@
 # 更新官网 macOS 0.4.26 安装包 SHA-256
 
-2026-12-01。未合并，未发版。用户还没在 https://kimidance.com/download/ 拿到这一版。
+2026-12-01。未合并，未发版。用户还没在 https://kimidance.com/download/ 拿到这一版。提交 `9eafa3ef81d0b316f40be37ac6058a284c420255`。
 
 ## 验收
 
