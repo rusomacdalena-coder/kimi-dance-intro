@@ -1,6 +1,6 @@
 # 官网 macOS 下载改为 0.4.27
 
-2026-12-02。未合并，未发版。用户还没在 https://kimidance.com/download/ 拿到这一版。提交号待补。审查请求待补。分支 `cursor/macos-0-4-27-download-4a03`。
+2026-12-02。未合并，未发版。用户还没在 https://kimidance.com/download/ 拿到这一版。提交 `a6493381aff7eaa6e0f535a0a39348bce40c2abc`。审查请求待补。分支 `cursor/macos-0-4-27-download-4a03`。
 
 ## 验收
 
