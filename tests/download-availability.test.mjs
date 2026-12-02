@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
-test('download page publishes the verified macOS 0.4.26 release', async () => {
+test('download page publishes the verified macOS 0.4.27 release', async () => {
   const page = await readFile(new URL('../src/pages/download.astro', import.meta.url), 'utf8')
   const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
 
@@ -10,29 +10,34 @@ test('download page publishes the verified macOS 0.4.26 release', async () => {
     assert.doesNotMatch(content, /客户端下载暂时关闭/)
     assert.match(content, /公测期，采用邀请码注册/)
     assert.match(content, /mailto:oliverzhu929598@gmail.com/)
-    assert.match(content, /2026-11-30/)
-    assert.match(content, /0\.4\.26 \(macOS\) \/ 0\.4\.26 \(Windows\)/)
-    assert.match(content, /版本 0\.4\.26/)
+    assert.match(content, /2026-12-02/)
+    assert.match(content, /0\.4\.27 \(macOS\) \/ 0\.4\.26 \(Windows\)/)
+    assert.match(content, /版本 0\.4\.27/)
     assert.match(content, /约 72 MB/)
-    // exact authorized bytes: sha256 for Mac 0.4.26 (desktop package, 2026-12-01)
+    // exact authorized bytes: sha256 for Mac 0.4.27 (desktop package, 2026-12-02)
     assert.match(
       content,
-      /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.4\.26-macOS\.dmg/,
+      /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.4\.27-macOS\.dmg/,
     )
-    assert.match(content, /ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c/)
+    assert.match(content, /21947ac30e7b987dbc1c66432b854ff526411d82bd745c8c5fc9268903dfed8e/)
+    // 2026-12-01 Mac 0.4.26 package was replaced on the official host
+    assert.doesNotMatch(content, /Kimidance-0\.4\.26-macOS\.dmg/)
+    assert.doesNotMatch(content, /ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c/)
+    assert.doesNotMatch(content, /下载 macOS 版 0\.4\.26/)
+    assert.doesNotMatch(content, /0\.4\.26 \(macOS\)/)
     // 2026-11-30 Mac bytes were replaced on the official host
     assert.doesNotMatch(content, /6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925/)
-    assert.match(content, /下载 macOS 版 0\.4\.26/)
+    assert.match(content, /下载 macOS 版 0\.4\.27/)
     // superseded 0.4.25 Mac artifacts must not resurface
     assert.doesNotMatch(content, /Kimidance-0\.4\.25-macOS\.dmg/)
     assert.doesNotMatch(content, /91017d604202c5288da4347ba7b56dee3d52c38b82916f03205c373267d4e867/)
     // superseded 0.4.11 Mac artifacts must not resurface (no-backflow, 2026-09-13)
     assert.doesNotMatch(content, /Kimidance-Mac-0\.4\.11-arm64\.dmg/)
     assert.doesNotMatch(content, /c15fd3ec6c35a23ae5f86fc5d1586b5e9d118ca43444a0c1c7e42f5f3837a0e1/)
-    // only the authorized 0.4.26 DMG may be served from api.kimidance.com
+    // only the authorized 0.4.27 DMG may be served from api.kimidance.com
     assert.doesNotMatch(
       content,
-      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.4\.26-macOS\.dmg)[^"' ]+\.dmg/,
+      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.4\.27-macOS\.dmg)[^"' ]+\.dmg/,
     )
     // superseded 0.4.10 Mac artifacts must not resurface (no-backflow, 2026-09-08)
     assert.doesNotMatch(content, /Kimidance-Mac-0\.4\.10-arm64\.dmg/)
