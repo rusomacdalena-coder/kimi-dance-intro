@@ -17,11 +17,11 @@ async function walk(dir) {
   return files
 }
 
-const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.4.26-macOS.dmg'
+const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.4.27-macOS.dmg'
 const WIN_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
 const ALLOWED = new Set([MAC_URL, WIN_URL])
 
-test('built site offers only the official 0.4.26 installers and no pause notice', async () => {
+test('built site offers only the official macOS 0.4.27 and Windows 0.4.26 installers and no pause notice', async () => {
   const root = fileURLToPath(new URL('../docs/', import.meta.url))
   const files = await walk(root)
   const installerUrl = /https:\/\/api\.kimidance\.com\/downloads\/[^\s"'<>]*/g
