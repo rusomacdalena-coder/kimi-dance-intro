@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import LandingPage from '../components/LandingPage'
+import WechatSupport from '../components/WechatSupport.astro'
 
 const softwareApplication = {
   '@context': 'https://schema.org',
@@ -25,4 +26,5 @@ const softwareApplication = {
   jsonLd={[softwareApplication]}
 >
   <LandingPage client:load />
+  <WechatSupport />
 </Base>
