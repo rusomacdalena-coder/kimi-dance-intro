@@ -46,14 +46,14 @@
 ```bash
 npm install
 npm run dev        # 本地开发
-npm run cases      # 从 SEO｜GEO/P1-案例库素材投放区 生成案例库数据与 .md 镜像
+npm run cases      # 从 CASES_INPUT_DIR 或 ./cases-input 生成案例库数据与 .md 镜像
 npm run build      # 构建到 docs/（GitHub Pages 部署目录）
 npm run indexnow   # 部署后向 IndexNow（Bing/博查）推送收录
 ```
 
 ### 案例库生成
 
-把每部剧的拉片产出放进 `~/Documents/SEO｜GEO/P1-案例库素材投放区/剧名/`，优先包含：
+把每部剧的拉片产出放进 `./cases-input/<剧名>/`，优先包含：
 
 - `analysis.md`
 - `breakdown.csv`

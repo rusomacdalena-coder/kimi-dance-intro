@@ -11,8 +11,9 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const DEFAULT_INPUT = '/Users/oliver/Documents/SEO｜GEO/P1-案例库素材投放区'
-const INPUT_DIR = process.argv[2] || DEFAULT_INPUT
+// ── 案例素材目录 ────────────────────────────────────────────────────────
+// 与 scripts/build-cases.mjs 相同：命令行参数优先，其次 CASES_INPUT_DIR，最后相对目录。
+const INPUT_DIR = process.argv[2] || process.env.CASES_INPUT_DIR || './cases-input'
 const CASE_INDEX = 'public/cases/cases.json'
 const DATA_OUT = 'src/data/lapianStats.generated.ts'
 const TODAY = new Date().toISOString().slice(0, 10)
