@@ -3,8 +3,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { basename, join } from 'node:path'
 import { pinyin } from 'pinyin-pro'
 
-const DEFAULT_INPUT = '/Users/oliver/Documents/SEO｜GEO/P1-案例库素材投放区'
-const INPUT_DIR = process.argv[2] || DEFAULT_INPUT
+// ── 案例素材目录 ────────────────────────────────────────────────────────
+// 命令行参数优先，其次读 CASES_INPUT_DIR，最后用仓库内相对目录。
+const INPUT_DIR = process.argv[2] || process.env.CASES_INPUT_DIR || './cases-input'
 const DATA_OUT = 'src/data/cases.generated.ts'
 const PUBLIC_CASES_DIR = 'public/cases'
 const CASE_INDEX_OUT = join(PUBLIC_CASES_DIR, 'cases.json')

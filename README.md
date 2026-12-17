@@ -1,5 +1,7 @@
 # 积米律动 KimiDance
 
+[![下载客户端](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%AE%A2%E6%88%B7%E7%AB%AF-111111?style=for-the-badge&labelColor=F9F8F5)](https://kimidance.com/download/)
+
 > 积米律动（Kimidance）是一款 AI 拉片工具：输入一部短剧或长视频，自动输出文学剧本、叙事节奏分析和分镜速查表；台词不经 AI 改写。
 
 官网：**[kimidance.com](https://kimidance.com)** ｜ 内测申请：发邮件到 oliverzhu929598@gmail.com（主题「内测申请」）
