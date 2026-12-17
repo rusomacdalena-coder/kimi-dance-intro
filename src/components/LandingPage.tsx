@@ -96,6 +96,10 @@ function Hero() {
             积米律动把一部你想学的剧——短剧或长视频——直接变成文学剧本、叙事节奏分析、分镜速查表。台词不经 AI 改写。
           </p>
           <div className="mt-7 flex flex-col md:flex-row md:flex-wrap gap-2 md:gap-3">
+            {/* 取消全站按钮 220px 最小宽度，半栏里才能和邮件按钮并排 */}
+            <a href="/download/" className="btn-primary" style={{ minWidth: 0 }}>
+              下载客户端
+            </a>
             <a href={BETA_MAILTO} className="btn-secondary">
               没有邀请码？写邮件申请 →
             </a>
