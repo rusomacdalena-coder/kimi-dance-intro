@@ -1,12 +1,12 @@
 # kimi-dance-intro（kimidance.com 官网）
 
-积米律动 Kimidance 官网源码：Astro 5 + React 岛 + Tailwind，静态构建到 `docs/`，GitHub Pages 从 `docs/` 部署到 kimidance.com。内容源与裁定记录在 `~/Documents/SEO｜GEO/`（案例三件套投放区、待办、宣传边界自查）。
+积米律动 Kimidance 官网源码：Astro 5 + React 岛 + Tailwind，静态构建到 `docs/`，GitHub Pages 从 `docs/` 部署到 kimidance.com。案例素材、待办和宣传边界自查放在仓库外的内容目录，不进入本仓。
 
 ## 常用命令
 
 ```bash
 npm run dev        # 本地开发
-npm run cases      # 从 SEO｜GEO/P1-案例库素材投放区 生成案例库数据与 .md 镜像
+npm run cases      # 从 CASES_INPUT_DIR 或 ./cases-input 生成案例库数据与 .md 镜像
 npm run data       # 从已发布案例重算节奏统计（口径 E）
 npm run build      # 构建到 docs/；顺序：cases → data → build
 npm run indexnow   # 部署后向 IndexNow 推送收录
