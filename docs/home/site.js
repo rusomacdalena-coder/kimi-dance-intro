@@ -10,22 +10,20 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   const win = /Win/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent); root.dataset.os = win ? 'win' : 'mac';
   if (win) for (const [m, w] of [['.get [data-for="mac"]', '.get [data-for="win"]'], ['[data-card="mac"] .btn', '[data-card="win"] .btn']]) { $(m).classList.replace('btn--p', 'btn--d'); $(w).classList.replace('btn--d', 'btn--p'); }
   const fallbacks = $$('[data-copy-fallback]');
-  const nearestFallback = (from) => {
-    const local = from?.closest('.hero, .down, [data-down]')?.querySelector('[data-copy-fallback]');
-    if (local && getComputedStyle(local).display !== 'none') return local;
-    return fallbacks.find((box) => getComputedStyle(box).display !== 'none') || fallbacks[0];
-  };
+  const nearestFallback = (from) => from?.closest('.hero, .down, [data-down]')?.querySelector('[data-copy-fallback]') || fallbacks[0];
   const showCopyResult = (ok, url, from) => {
-    toast(ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制下面的地址');
+    const current = nearestFallback(from);
+    toast(ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制这个地址');
     fallbacks.forEach((box) => {
-      box.hidden = ok;
+      const active = !ok && box === current;
+      box.hidden = !active;
       const status = $('[data-copy-status]', box);
       const input = $('[data-copy-url]', box);
-      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败。请长按或选中下面的地址，手动复制。';
+      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败。请长按或选中这个地址，手动复制。';
       if (input) input.value = url;
     });
     if (!ok) {
-      const input = $('[data-copy-url]', nearestFallback(from));
+      const input = $('[data-copy-url]', current);
       if (input) { input.focus(); input.select(); }
     }
   };
@@ -58,7 +56,7 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
     const w = where(), d = w - st.y; st.y = Math.abs(d) < .0004 ? w : st.y + d * (1 - Math.exp(-dt * 16)); // 滚轮一格一格的，让镜头平滑地跟上
     st.frame(t, dt); bar(); if (!calm || !st.film.ready || st.drag) wake(); };
   const wake = () => { if (!raf && live) raf = requestAnimationFrame(loop); };
-  new IntersectionObserver(([e]) => { live = e.isIntersecting; last = 0; if (live) wake(); }).observe(reel);
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; last = 0; if (live) wake(); else { st.y = where(); bar(); } }).observe(reel);
   const fit = () => { st.clear = Math.min(.8, ($('.note').getBoundingClientRect().bottom + scrollY - reel.offsetTop) / innerHeight); wake(); }; fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit); 
   // 开场：画面到得快，就先快切再出字；到得慢，先出字，画面到了再淡进来
   const words1 = calm || st.quick ? [] : [...$$('.hero h1 b, .hero .lead, .hero .get, .hero .note, .tag'), nav].map((e, i) => { const a = e.animate(i < 2 ? [{ transform: 'translateY(112%)' }, { transform: 'none' }] : (e === nav ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }]), { duration: 900, easing: EXPO, fill: 'backwards' }); a.pause(); return a; });
@@ -66,11 +64,11 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   const late = setTimeout(() => { st.quick = true; rise(0); }, 1500);
   st.film.load('/home/img/', innerWidth * devicePixelRatio > 1500).then(() => { clearTimeout(late); if (!st.quick) reel.classList.add('cut'); reel.classList.add('ready'); st.begin(); rise(1000); wake(); });
   // 顶栏的颜色跟着底下的颜色走；「放进来的是视频，」在吃胶片那一段出现
-  const bar = () => { const y = st.y, top = 34, r = paper.getBoundingClientRect(), q = price.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top) || (q.top < top && q.bottom > top);
+  const bar = () => { const y = where(), top = 34, r = paper.getBoundingClientRect(), q = price.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top) || (q.top < top && q.bottom > top);
     nav.classList.toggle('mix', !calm && y > 1.72 && y < 2.29); nav.classList.toggle('on', y >= 2.29 || (calm && scrollY > 24)); nav.classList.toggle('ink', cream);
     for (const e of words) { const b = e.getBoundingClientRect(); e.style.opacity = calm ? '' : Math.min(1, Math.max(0, (b.bottom - 58) / 70)); } tag.style.opacity = calm ? '' : Math.max(0, 1 - y * 5); tag.style.visibility = !calm && y > .2 ? 'hidden' : '';
     const o = calm ? 0 : Math.min(1, Math.max(0, (y - .92) / .16)) * (1 - Math.min(1, Math.max(0, (y - 1.78) / .12))); half.style.opacity = o; half.style.visibility = o > 0 ? 'visible' : 'hidden'; half.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, (y - .92) / .2))) * 26}px)`; };
-  addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar); bar();
+  addEventListener('scroll', () => { if (!live) st.y = where(); bar(); }, { passive: true }); addEventListener('resize', bar); addEventListener('hashchange', bar); addEventListener('popstate', bar); bar();
   $('[data-hold]').addEventListener('click', (e) => { st.hold = !st.hold; press(e.currentTarget, st.hold, '继续播放', '暂停播放'); });
   // 胶片可以拖
   let g = null; const X = (e) => e.clientX / innerHeight * 4.32;
@@ -108,7 +106,7 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 
 /* 价格：拖一拖就知道一部剧多少钱 */
 {
-  const e = $('#eps'), m = $('#mins'), sum = $('[data-sum]'), set = () => { for (const x of [e, m]) x.style.setProperty('--v', (x.value - x.min) / (x.max - x.min) * 100 + '%'); const t = e.value * m.value; $('[data-eps]').textContent = e.value + ' 集'; $('[data-mins]').textContent = m.value + ' 分钟'; sum.textContent = '¥' + t; $('[data-pts]').textContent = `${t} 分钟，${t * 10} 积分`; };
+  const e = $('#eps'), m = $('#mins'), sum = $('[data-sum]'), set = () => { for (const x of [e, m]) x.style.setProperty('--v', (x.value - x.min) / (x.max - x.min) * 100 + '%'); const t = e.value * m.value; $('[data-eps]').textContent = e.value + ' 集'; $('[data-mins]').textContent = m.value + ' 分钟'; sum.textContent = '共 ' + t + ' 元'; $('[data-pts]').textContent = `${t} 分钟，${t * 10} 积分`; };
   $('[data-calc]').addEventListener('input', set); $('[data-calc]').addEventListener('submit', (x) => x.preventDefault()); set();
 }
 

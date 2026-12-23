@@ -168,6 +168,7 @@ body {
   }
   .nav.menu-open nav { display: flex; min-height: calc(100dvh - 58px); }
   .nav nav a { padding: 12px; }
+  .nav.menu-open nav a:focus-visible, .nav.menu-open .nav-menu:focus-visible, .nav.menu-open .btn--s:focus-visible, .nav.menu-open .lock:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .lock img { height: 30px; }
   .brand-main { padding-top: 88px; }
   .brand-page { padding-bottom: 128px; }

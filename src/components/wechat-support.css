@@ -203,6 +203,17 @@
   body:has(.reel) .wechat-support { bottom: calc(20px + env(safe-area-inset-bottom)); }
   body.hero-in-view:has(.reel) .wechat-support { bottom: calc(78px + env(safe-area-inset-bottom)); }
   body:has(.brand-page) .wechat-support { bottom: calc(20px + env(safe-area-inset-bottom)); }
+  body:has(.wechat-support) { scroll-padding-bottom: 88px; }
+  body:has(.reel) .shots,
+  body:has(.reel) .faq,
+  body:has(.reel) .down,
+  body:has(.reel) .price,
+  body:has(.brand-page) .brand-main,
+  body:has(.brand-page) .brand-foot { padding-bottom: 96px; }
+  body:has(.reel) .shots { margin-right: 56px; overflow-x: auto; }
+  body:has(.reel) .price-in,
+  body:has(.reel) .faq-in,
+  body:has(.brand-page) .article-prose { padding-right: 52px; }
 }
 body:has(.nav.menu-open) .wechat-support { visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
