@@ -38,9 +38,10 @@ import './wechat-support.css'
   const toggle = document.querySelector<HTMLButtonElement>('#wechat-toggle')!
   const panel = document.querySelector<HTMLDialogElement>('#wechat-panel')!
   const mobile = window.matchMedia('(max-width: 760px)')
+  const homeCollapsed = () => mobile.matches || !!document.querySelector('.reel')
 
   toggle.addEventListener('click', () => {
-    if (!mobile.matches || panel.open) return
+    if (!homeCollapsed() || panel.open) return
     panel.showModal()
     toggle.setAttribute('aria-expanded', 'true')
   })

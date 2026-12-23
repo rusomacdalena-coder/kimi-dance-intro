@@ -1,25 +1,27 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro'
 import { BETA_MAILTO } from '../lib/links.mjs'
+import {
+  MAC_URL,
+  MAC_SHA256,
+  MAC_SIZE,
+  MAC_FILENAME,
+  WIN_URL,
+  WIN_SHA256,
+  WIN_SIZE,
+  WIN_FILENAME,
+  MAC_VERSION,
+  WIN_VERSION,
+  SOFTWARE_VERSION,
+} from '../lib/downloads.mjs'
 
 const DATE_MODIFIED = '2026-12-02'
-
-const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.4.27-macOS.dmg'
-const MAC_SHA256 = '21947ac30e7b987dbc1c66432b854ff526411d82bd745c8c5fc9268903dfed8e'
-const MAC_SIZE = '约 72 MB'
-const MAC_FILENAME = 'Kimidance-0.4.27-macOS.dmg'
-
-const WIN_URL =
-  'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
-const WIN_SHA256 = 'c0e23eadf069beb673b3df4423a6542ba9e8582da4790cd107665fd2a01b4561'
-const WIN_SIZE = '约 123 MB'
-const WIN_FILENAME = 'Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
 
 const softwareApp = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Kimidance 积米律动',
-  softwareVersion: '0.4.27 (macOS) / 0.4.26 (Windows)',
+  softwareVersion: SOFTWARE_VERSION,
   operatingSystem: ['macOS', 'Windows'],
   applicationCategory: 'MultimediaApplication',
   inLanguage: 'zh-CN',
@@ -65,7 +67,7 @@ const softwareApp = {
       </svg>
       <div class="text-lg font-bold text-cream">Mac</div>
       <div class="text-xs text-muted-foreground leading-relaxed">
-        版本 0.4.27 · {MAC_SIZE}<br />
+        版本 {MAC_VERSION} · {MAC_SIZE}<br />
         仅支持 Apple 芯片（M1 及之后）的 Mac<br />
         建议 macOS 14 及以上
       </div>
@@ -73,7 +75,7 @@ const softwareApp = {
         href={MAC_URL}
         class="btn-primary mt-2"
       >
-        下载 macOS 版 0.4.27
+        下载 macOS 版 {MAC_VERSION}
       </a>
     </div>
 
@@ -85,7 +87,7 @@ const softwareApp = {
       </svg>
       <div class="text-lg font-bold text-cream">Windows</div>
       <div class="text-xs text-muted-foreground leading-relaxed">
-        版本 0.4.26 · {WIN_SIZE}<br />
+        版本 {WIN_VERSION} · {WIN_SIZE}<br />
         Windows 10 / 11（64 位）<br />
         安装到当前用户，通常无需管理员权限
       </div>
@@ -93,7 +95,7 @@ const softwareApp = {
         href={WIN_URL}
         class="btn-primary mt-2"
       >
-        下载 Windows 版 0.4.26
+        下载 Windows 版 {WIN_VERSION}
       </a>
     </div>
   </div>
