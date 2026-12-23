@@ -37,7 +37,9 @@ export default defineConfig({
         // 2026-09-08 工具对比页下架（判断层「官网收缩第一包」B1）
         !page.endsWith('/compare/ai-lapian-tools/') &&
         // 2026-09-08 关于页下架（判断层「官网收缩第二包」第 3 部分）
-        !page.endsWith('/about/'),
+        !page.endsWith('/about/') &&
+        // 2026-12-23 取消邀请码宣传；/invite/ 仅保留旧链接兼容
+        !page.endsWith('/invite/'),
     }),
   ],
 })

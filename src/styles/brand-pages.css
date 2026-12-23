@@ -12,7 +12,7 @@
   --cream: #f1e8d8;
   --black: #17130d;
   --amber: #dcaa62;
-  --serif: "KD Title", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --expo: cubic-bezier(.16, 1, .3, 1);
@@ -27,6 +27,7 @@ body {
 }
 
 .brand-page { min-height: 100vh; background: var(--bg); color: var(--ink); }
+.article-prose h2, .article-prose h3, .text-editorial { font-family: var(--serif); }
 .brand-main { padding: 112px var(--pad) 96px; }
 .brand-updated { margin-top: 56px; font-size: 12px; color: var(--ink3); }
 .brand-foot { border-top: 1px solid var(--line); padding: 32px var(--pad); }
@@ -84,6 +85,17 @@ body {
   color: inherit;
 }
 .nav nav a:hover { opacity: 1; background: rgba(255, 240, 216, .1); }
+.nav-menu {
+  display: none;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 240, 216, .1);
+  color: var(--cream);
+  font: 600 14px/38px var(--sans);
+  cursor: pointer;
+}
 
 .btn {
   position: relative;
@@ -140,10 +152,25 @@ body {
 
 @media (max-width: 680px) {
   :root { --pad: 20px; }
-  .nav { height: 58px; gap: 12px; }
-  .nav nav { display: none; }
+  .nav { height: 58px; gap: 10px; }
+  .nav-menu { display: inline-flex; align-items: center; }
+  .nav nav {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px var(--pad) 16px;
+    background: #0d0c0a;
+    border-bottom: 1px solid rgba(255, 240, 216, .07);
+  }
+  .nav.menu-open nav { display: flex; min-height: calc(100dvh - 58px); }
+  .nav nav a { padding: 12px; }
   .lock img { height: 30px; }
   .brand-main { padding-top: 88px; }
+  .brand-page { padding-bottom: 128px; }
   .btn-primary, .btn-secondary { width: 100%; }
   .btn--s { width: auto; }
 }

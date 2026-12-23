@@ -7,11 +7,12 @@ interface Props {
 const { fixed = false } = Astro.props
 ---
 
-<header class:list={['nav', 'on', { 'nav--static': !fixed }]}>
+<header class:list={['nav', 'on', { 'nav--static': !fixed }]} data-nav>
   <a class="lock" href="/" aria-label="积米律动">
     <img src="/brand/lockup-on-dark.svg" alt="Kimidance" />
   </a>
-  <nav aria-label="主导航">
+  <button class="nav-menu" type="button" data-menu aria-expanded="false" aria-controls="site-menu">菜单</button>
+  <nav id="site-menu" aria-label="主导航">
     <a href="/#sample">样例</a>
     <a href="/#price">价格</a>
     <a href="/cases/">案例</a>
@@ -19,3 +20,22 @@ const { fixed = false } = Astro.props
   </nav>
   <a class="btn btn--s" href="/download/">下载</a>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]')
+  const button = document.querySelector<HTMLButtonElement>('[data-menu]')
+  const menu = document.querySelector<HTMLElement>('#site-menu')
+  const close = () => {
+    header?.classList.remove('menu-open')
+    button?.setAttribute('aria-expanded', 'false')
+  }
+  button?.addEventListener('click', () => {
+    const open = !header?.classList.contains('menu-open')
+    header?.classList.toggle('menu-open', open)
+    button.setAttribute('aria-expanded', open ? 'true' : 'false')
+  })
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', close))
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') close()
+  })
+</script>

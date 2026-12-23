@@ -9,7 +9,41 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 {
   const win = /Win/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent); root.dataset.os = win ? 'win' : 'mac';
   if (win) for (const [m, w] of [['.get [data-for="mac"]', '.get [data-for="win"]'], ['[data-card="mac"] .btn', '[data-card="win"] .btn']]) { $(m).classList.replace('btn--p', 'btn--d'); $(w).classList.replace('btn--d', 'btn--p'); }
-  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('已复制，发到电脑上打开'); } catch { toast(b.dataset.copy); } }));
+  const fallbacks = $$('[data-copy-fallback]');
+  const nearestFallback = (from) => {
+    const local = from?.closest('.hero, .down, [data-down]')?.querySelector('[data-copy-fallback]');
+    if (local && getComputedStyle(local).display !== 'none') return local;
+    return fallbacks.find((box) => getComputedStyle(box).display !== 'none') || fallbacks[0];
+  };
+  const showCopyResult = (ok, url, from) => {
+    toast(ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制下面的地址');
+    fallbacks.forEach((box) => {
+      box.hidden = ok;
+      const status = $('[data-copy-status]', box);
+      const input = $('[data-copy-url]', box);
+      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败。请长按或选中下面的地址，手动复制。';
+      if (input) input.value = url;
+    });
+    if (!ok) {
+      const input = $('[data-copy-url]', nearestFallback(from));
+      if (input) { input.focus(); input.select(); }
+    }
+  };
+  const copyUrl = async (url, from) => {
+    try { await navigator.clipboard.writeText(url); showCopyResult(true, url, from); }
+    catch { showCopyResult(false, url, from); }
+  };
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', () => copyUrl(b.dataset.copy, b)));
+  $$('[data-copy-again]').forEach((b) => b.addEventListener('click', () => copyUrl($('[data-copy-url]', b.parentElement)?.value || 'https://kimidance.com/download/', b)));
+}
+
+/* 手机菜单 */
+{
+  const nav = $('[data-nav]'), button = $('[data-menu]'), menu = $('#site-menu');
+  const close = () => { nav?.classList.remove('menu-open'); button?.setAttribute('aria-expanded', 'false'); };
+  button?.addEventListener('click', () => { const open = !nav.classList.contains('menu-open'); nav.classList.toggle('menu-open', open); button.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 }
 
 /* 首屏 */

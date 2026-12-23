@@ -8,14 +8,14 @@
 }
 /* 新首页按设计还原：电脑端也收起客服卡片，避免挡住「AI 生成」、人物筛选和下载区图形。 */
 @media (width > 760px) {
-  body:has(.reel) .wechat-card { display: none; }
-  body:has(.reel) .wechat-support { top: auto; bottom: 78px; right: 24px; }
-  body:has(.reel) .wechat-support button,
-  body:has(.reel) .wechat-support header { display: flex; align-items: center; }
-  body:has(.reel) .wechat-support button { justify-content: center; }
-  body:has(.reel) #wechat-toggle,
-  body:has(.reel) .wechat-save a { background: #faf7f2; color: #211e1b; font-weight: 600; }
-  body:has(.reel) #wechat-toggle {
+  body:is(:has(.reel), :has(.brand-page)) .wechat-card { display: none; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support { top: auto; bottom: 78px; right: 24px; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support button,
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support header { display: flex; align-items: center; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support button { justify-content: center; }
+  body:is(:has(.reel), :has(.brand-page)) #wechat-toggle,
+  body:is(:has(.reel), :has(.brand-page)) .wechat-save a { background: #faf7f2; color: #211e1b; font-weight: 600; }
+  body:is(:has(.reel), :has(.brand-page)) #wechat-toggle {
     display: flex;
     font-size: 14px;
     height: 44px;
@@ -24,7 +24,7 @@
     border-radius: 99px;
     box-shadow: 0 4px 20px #0004;
   }
-  body:has(.reel) #wechat-panel {
+  body:is(:has(.reel), :has(.brand-page)) #wechat-panel {
     position: fixed;
     inset: auto 24px 80px auto;
     margin: 0;
@@ -36,20 +36,20 @@
     color: #faf7f2;
     box-shadow: 0 8px 30px #0006;
   }
-  body:has(.reel) #wechat-panel::backdrop { background: #0006; }
-  body:has(.reel) .wechat-support header { gap: 11px; margin: 0 0 16px; }
-  body:has(.reel) .wechat-support header strong { display: block; font-size: 17px; line-height: 23px; }
-  body:has(.reel) .wechat-support small { display: block; font-size: 12px; line-height: 19px; color: #c6bfb8; }
-  body:has(.reel) #wechat-close {
+  body:is(:has(.reel), :has(.brand-page)) #wechat-panel::backdrop { background: #0006; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support header { gap: 11px; margin: 0 0 16px; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support header strong { display: block; font-size: 17px; line-height: 23px; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-support small { display: block; font-size: 12px; line-height: 19px; color: #c6bfb8; }
+  body:is(:has(.reel), :has(.brand-page)) #wechat-close {
     width: 36px;
     height: 36px;
     border-radius: 50%;
     color: #c6bfb8;
     margin-left: auto;
   }
-  body:has(.reel) .wechat-code { width: 220px; margin: auto; border-radius: 12px; }
-  body:has(.reel) .wechat-save p { text-align: center; font-size: 14px; margin-top: 15px; color: #e4dfd9; }
-  body:has(.reel) .wechat-save a {
+  body:is(:has(.reel), :has(.brand-page)) .wechat-code { width: 220px; margin: auto; border-radius: 12px; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-save p { text-align: center; font-size: 14px; margin-top: 15px; color: #e4dfd9; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-save a {
     display: block;
     margin: 17px auto 0;
     width: 220px;
@@ -133,12 +133,14 @@
     display: flex;
     font-size: 14px;
     height: 44px;
-    padding: 0 16px 0 14px;
-    gap: 7px;
+    width: 44px;
+    padding: 0;
+    gap: 0;
     border-radius: 99px;
     box-shadow: 0 4px 20px #0004;
     transition: transform .15s;
   }
+  .wechat-toggle-label { display: none; }
   #wechat-toggle:hover { background: white; }
   #wechat-toggle:active { transform: scale(.955); }
   #wechat-panel {
@@ -198,8 +200,11 @@
   }
 }
 @media (max-width: 760px) {
-  body:has(.reel) .wechat-support { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body:has(.reel) .wechat-support { bottom: calc(20px + env(safe-area-inset-bottom)); }
+  body.hero-in-view:has(.reel) .wechat-support { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body:has(.brand-page) .wechat-support { bottom: calc(20px + env(safe-area-inset-bottom)); }
 }
+body:has(.nav.menu-open) .wechat-support { visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   #wechat-toggle, #wechat-panel, #wechat-panel::backdrop { transition: none; }
 }

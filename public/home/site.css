@@ -16,6 +16,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 } ul, ol { list-style: none }
 h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: 0; text-wrap: balance }
+.wechat-card h2 { font-family: var(--sans) }
 h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.25; font-feature-settings: "palt" } h2 span { display: inline-block }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px }
 button { font: inherit; color: inherit }
@@ -56,10 +57,18 @@ img, video { display: block; max-width: 100%; height: auto }
 .mk { display: block; height: 34px; width: auto; overflow: visible }
 .word { display: block; height: 34px; width: auto; overflow: visible }
 .nav nav { display: flex; gap: 6px }
+.nav.menu-open { z-index: 40; mix-blend-mode: normal; color: var(--ink); opacity: 1 !important } .nav.menu-open::before { opacity: 1 }
 .nav nav a { padding: 8px 12px; border-radius: 8px; font-size: 15px; line-height: 22px; text-decoration: none; opacity: .86; transition: background-color 120ms ease, opacity 120ms ease }
 .nav nav a:hover { opacity: 1; background: rgba(255, 240, 216, .1) }
 .nav.ink nav a:hover { background: rgba(23, 19, 13, .08) }
 .nav.ink .btn--s { background: var(--black); color: var(--cream); box-shadow: none }
+.nav-menu { display: none; height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(255, 240, 216, .1); color: inherit; font: 600 14px/38px var(--sans); cursor: pointer }
+.nav.ink .nav-menu { background: rgba(23, 19, 13, .08) }
+.copy-fallback { display: grid; gap: 10px; margin-top: 16px; max-width: 28rem }
+.copy-fallback[hidden] { display: none !important }
+.copy-fallback p { font-size: 14px; line-height: 22px; color: var(--ink2) }
+.copy-fallback input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--ink); font: 14px/22px var(--sans) }
+.down .copy-fallback { margin-top: 20px }
 
 /* 首屏 */
 .reel { position: relative; height: 330vh }
@@ -198,7 +207,7 @@ html[data-os="win"] [data-card="win"] { order: -1 }
 /* 手机 */
 @media (max-width: 680px) {
   :root { --pad: 20px } .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards .btn { display: none }
-  html { scroll-padding-top: 70px } .nav { height: 58px; gap: 12px } .nav nav { display: none } .mk, .word { height: 30px }
+  html { scroll-padding-top: 70px } .nav { height: 58px; gap: 10px } .nav-menu { display: inline-flex; align-items: center } .nav nav { display: none; position: absolute; top: 58px; left: 0; right: 0; flex-direction: column; gap: 4px; padding: 12px var(--pad) 16px; background: #0d0c0a; border-bottom: 1px solid rgba(255, 240, 216, .07) } .nav.menu-open nav { display: flex; min-height: calc(100dvh - 58px) } .nav.ink.menu-open nav { background: rgba(241, 232, 216, .96) } .nav nav a { padding: 12px } .mk, .word { height: 30px }
   .reel { height: 290vh } .hero { padding-top: 92px } .hero h1 { font-size: clamp(26px, 8vw, 46px) } .lead { margin-top: 12px; font-size: 16px; line-height: 26px } .get { margin-top: 20px } .note { margin-top: 14px } .tag { top: calc(100svh - 58px); font-size: 13px } .half { top: 92px }
   .paper { --c: calc((100vw - 41px) / 12); --r: calc(var(--c) + 9px); --fs: calc(var(--c) * .62); padding-bottom: 110px } .paper-top { display: grid; margin-bottom: 24px } .seg { justify-self: start }
   .desk { grid-template-columns: minmax(0, 1fr); row-gap: 18px } .sheet { width: calc(var(--c) * 12 + 1px) } .peek { position: sticky; z-index: 2; top: 58px; display: flex; gap: 18px; align-items: center; margin-inline: -20px; padding: 14px 29px; background: linear-gradient(180deg, var(--cream) 82%, transparent) } .frame { width: 84px; aspect-ratio: 3 / 4; flex: none } .frame b { width: 14px; height: 14px; border-width: 2px } .peek figcaption { display: grid; margin: 0 }
@@ -207,8 +216,8 @@ html[data-os="win"] [data-card="win"] { order: -1 }
   .price { padding-block: 76px } .price h2 { font-size: 17vw } .price-in { grid-template-columns: minmax(0, 1fr); margin-top: 32px } .sum b { font-size: 48px }
   .cases { padding-block: 90px 70px } .cases-top { display: grid } .cases li a { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n n" "k k" "h h" "s t"; gap: 4px 14px; padding-block: 18px } .cases li a > span { grid-area: k; justify-self: start } .cases li em { text-align: left } .holes { margin-block: 8px }
   .faq { padding-bottom: 90px } .faq-in { gap: 24px } summary { font-size: 17px } details p { padding-right: 0 }
-  .down { padding-block: 60px 0 } .cards { margin-top: 28px } .card { grid-template-columns: minmax(0, 1fr); padding: 20px } .down-more { display: grid; gap: 20px; justify-items: start } .maw { position: static; display: block; height: 320px; margin: 36px 0 -52px auto; transform: translateX(26px) }
-  .foot-in { grid-template-columns: minmax(0, 1fr) } .foot-wx { grid-template-columns: 104px minmax(0, 1fr) }
+  .down { padding-block: 60px 0 } .cards { margin-top: 28px } .card { grid-template-columns: minmax(0, 1fr); padding: 20px } .down-more { display: grid; gap: 20px; justify-items: start } .copy-fallback.only-phone:not([hidden]) { display: grid } .maw { position: static; display: block; height: 320px; margin: 36px 0 -52px auto; transform: translateX(26px) }
+  .foot-in { grid-template-columns: minmax(0, 1fr); padding-bottom: 128px } .foot-wx { grid-template-columns: 104px minmax(0, 1fr) }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important }
