@@ -14,6 +14,8 @@
 - 2026-12-01：macOS 0.4.26 官方安装包 SHA-256 改为 `ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c`。已修：`src/pages/download.astro`、`docs/download/index.html`、`tests/download-availability.test.mjs`、`tests/service-outage-notice.test.mjs`。报告 `reports/update-macos-sha256.md`。未合并，未发版，用户未在 https://kimidance.com/download/ 拿到。提交 `9eafa3ef81d0b316f40be37ac6058a284c420255`。审查请求：https://github.com/rusomacdalena-coder/kimi-dance-intro/pull/8 。分支 `cursor/update-macos-sha256-0e1a`。
 - 2026-12-02：上一条「未合并」已过时。现核 `git log -1`：`main` 顶端是 `023a9d2`「Merge pull request #8: 更新官网 macOS 0.4.26 安装包 SHA-256」，与 `origin/main` 一致。
 - 2026-12-02：官网 macOS 下载改为 0.4.27。已修：`src/pages/download.astro`、`docs/download/index.html`、`tests/download-availability.test.mjs`、`tests/download-pause.test.mjs`、`tests/service-outage-notice.test.mjs`。报告 `reports/update-macos-0.4.27.md`。未合并，未发版，用户未在 https://kimidance.com/download/ 拿到。提交 `a6493381aff7eaa6e0f535a0a39348bce40c2abc`。分支 `cursor/macos-0-4-27-download-4a03`。`npm test` 10 条通过（2026-12-02，本地 `node --test tests/*.test.mjs`）。官方包现核：`curl -sI https://api.kimidance.com/downloads/Kimidance-0.4.27-macOS.dmg` 为 HTTP 200，`Content-Length: 75914239`，`Last-Modified: Wed, 02 Dec 2026 08:52:07 GMT`。同一天完整下载后 `sha256sum` 为 `21947ac30e7b987dbc1c66432b854ff526411d82bd745c8c5fc9268903dfed8e`，字节数 75,914,239。Windows 0.4.26 未改。`src/pages/invite.astro` 未改。审查请求：https://github.com/rusomacdalena-coder/kimi-dance-intro/pull/10 。未合并。
+- 2026-12-23：上一条「未合并」已过时。现核 `git log`：`ee5202a`「Merge pull request #10: 将官网 macOS 下载更新为 0.4.27」已在 `main`。其后还有 `3e59894` 微信客服悬浮入口、`a5b46c2` 电脑端右上角常驻微信客服二维码。开工时工作区干净，`main` 与 `origin/main` 同为 `a5b46c21d335013170e0a3104c10dc8bbbc3620b`，无未提交改动。
+- 2026-12-23：按设计压缩包 `Z:\飞书\down\积米律动 给CTO 12月23日 新画面.zip` 还原官网首页，并统一下载页、案例库、什么是拉片、邀请页、404 的新标志和 favicon。已修：提交 `1ffb0274cc558071e8c80ba2e2e2b0b63cadc704`，分支 `cursor/site-ui-redesign-be00`。未合并，未发版，用户未在 https://kimidance.com 拿到。`npm test` 16 条通过。本地预览 http://127.0.0.1:4321/ 。审查请求：https://github.com/rusomacdalena-coder/kimi-dance-intro/pull/12 。
 
 # 已定决策（附理由）
 
@@ -32,6 +34,11 @@
 - 2026-11-30：上一条 2026-11-29 里「下载页正文『客户端下载暂时关闭，服务正在修复，请稍后再试。』仍留着」已过时。这句已从 `src/pages/download.astro`、`src/pages/invite.astro` 和 `public/llms-full.txt` 去掉。
 - 2026-12-01：官网公布的 macOS 0.4.26 SHA-256 改为 `ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c`。理由：东京正式机上的 `https://api.kimidance.com/downloads/Kimidance-0.4.26-macOS.dmg` 已换成新文件。2026-12-01 现核 `Content-Length` 75,857,788，`sha256sum` 与新值一致，`Last-Modified` 为 Tue, 01 Dec 2026 08:38:30 GMT。2026-11-30 已定决策里的旧值 `6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925` 和 75,937,829 字节保留，那是当时的文件。Windows 校验值、两个文件名、版本 0.4.26、下载地址、公测期邀请码句子不改。页面「约 72 MB」不改：75,857,788 字节仍是约 72 MiB。
 - 2026-12-02：官网 macOS 安装包改为 `Kimidance-0.4.27-macOS.dmg`，地址 `https://api.kimidance.com/downloads/Kimidance-0.4.27-macOS.dmg`，SHA-256 `21947ac30e7b987dbc1c66432b854ff526411d82bd745c8c5fc9268903dfed8e`。页面「约 72 MB」不改：75,914,239 字节仍是约 72 MiB，与当时 0.4.26 页同一舍入口径。`softwareVersion` 改为 `0.4.27 (macOS) / 0.4.26 (Windows)`。`DATE_MODIFIED` 与「最后更新于」改为 2026-12-02，因为这次改的是下载页公布的 Mac 包。Windows URL、文件名 `Kimidance-Windows-Setup-0.4.26-r1-x64.exe`、SHA-256 `c0e23eadf069beb673b3df4423a6542ba9e8582da4790cd107665fd2a01b4561`、「约 123 MB」、「下载 Windows 版 0.4.26」、「版本 0.4.26」、校验命令、FAQ、SmartScreen 原文不改。`src/pages/invite.astro` 没有 Mac 0.4.26 文件名或校验值，不改。不合并 `main`，不跑 IndexNow。2026-12-01 已定决策里的 macOS 0.4.26 SHA-256 `ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c` 保留，那是当时的文件。
+- 2026-12-23：首页按交付包新画面还原。下载页继续写「公测期，采用邀请码注册」，不跟首页一起拿掉邀请码。理由：PRD 把「注册还要不要邀请码」列为还要定的事，本单不改业务政策。
+- 2026-12-23：首页和下载页的版本号、大小、官方下载地址改由 `src/lib/downloads.mjs` 共用。理由：交付说明要求两处用同一份数据。
+- 2026-12-23：首页样例脚注改为「台词不经 AI 改写。语音识别的错字可能存在，投稿前请人工核对。」Windows 核对句把「不放心的话」改成「若要先核对」。理由：仓库宣传红线禁止「放心」，展开式必须带错字核对句。
+- 2026-12-23：新首页电脑端把微信客服收成右下角按钮，点开才出二维码，并抬到「AI 生成」标识上方。理由：展开卡片会挡住设计稿里的「AI 生成」、人物筛选和下载区图形。页脚仍保留设计稿里的客服二维码和「新用户再领 50 积分」。
+- 2026-12-23：不合并 `main`，不跑 IndexNow，不部署线上。理由：本单明确不要发布。
 
 # 试过但失败的路
 
@@ -39,3 +46,4 @@
 - 2026-11-26：曾在 `src/layouts/ArticleLayout.astro` 里无条件包一层 `div`。没开声明的案例库构建结果多了一个空 `div`。已撤回，原因：只有下载页传入 `serviceOutageNotice` 时才需要这层顶栏。
 - 2026-11-30：邀请页「下载客户端」曾用暂停前的 Tailwind 工具类 `inline-flex`、`px-7`、`!text-primary-foreground`、`!no-underline`。构建后 `docs/_astro/_slug_.DTIl23Tl.css` 换成新哈希，案例库等 HTML 只改了样式文件名。已撤回，原因：这些类只为按钮补样式；下载页按钮本来就用已有的 `btn-primary`。邀请页按钮改用 `btn-primary` 后，样式文件名回到 `_slug_.DTIl23Tl.css`。
 - 2026-12-01：`npx astro build` 在 `docs/index.html` 的「kimidance.com · 积米律动」里、汉字「积」和「米」之间插入两个空字节。已撤回，原因：与 2026-11-29 已定决策相同，空字节来自 React 流式渲染，本单只改 macOS SHA-256。`docs/index.html` 已还原到 `a073489`。`docs/download/index.html` 只改了 macOS SHA-256 那一行。
+- 2026-12-23：曾把新首页的微信客服展开卡片放到右下角。已撤回，原因：挡住首屏「AI 生成」、样例人物筛选和下载区积米鲨图形。
