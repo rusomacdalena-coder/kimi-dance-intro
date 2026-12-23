@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    /* Warm charcoal palette — matches mockup atmosphere */
-    --background: 20 10% 5%;
-    --foreground: 35 28% 96%;
-    --card: 20 8% 10%;
-    --card-foreground: 35 24% 94%;
-    --primary: 32 80% 55%;
-    --primary-foreground: 30 30% 98%;
-    --secondary: 20 6% 13%;
-    --secondary-foreground: 35 12% 78%;
-    --muted: 20 7% 16%;
-    --muted-foreground: 32 13% 76%;
-    --accent: 20 7% 16%;
-    --accent-foreground: 35 15% 85%;
+    /* 跟新版首页同一套：黑底、稿纸色、琥珀 */
+    --background: 40 13% 4.5%;
+    --foreground: 36 33% 94%;
+    --card: 36 14% 7%;
+    --card-foreground: 36 33% 94%;
+    --primary: 36 62% 62%;
+    --primary-foreground: 36 28% 7%;
+    --secondary: 30 8% 10%;
+    --secondary-foreground: 34 18% 75%;
+    --muted: 30 8% 12%;
+    --muted-foreground: 34 12% 66%;
+    --accent: 30 8% 12%;
+    --accent-foreground: 36 20% 82%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 28 10% 24%;
-    --input: 20 7% 17%;
-    --ring: 32 80% 55%;
-    --radius: 0.5rem;
+    --border: 36 6% 16%;
+    --input: 30 8% 12%;
+    --ring: 36 62% 62%;
+    --radius: 0.75rem;
 
     /* Editorial extras */
     --warm-glow: 30 60% 12%;
-    --cream: 36 36% 96%;
+    --cream: 38 42% 90%;
   }
 }
 
@@ -39,11 +39,11 @@
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
       'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
       sans-serif;
+    background: #0d0c0a;
+    color: #f5f1ea;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background:
-      linear-gradient(180deg, hsl(20 10% 6%) 0%, hsl(20 10% 4.5%) 100%);
   }
   html {
     scroll-behavior: smooth;
@@ -58,9 +58,9 @@
 
   /* Editorial headline — large serif-like feel */
   .text-editorial {
-    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC',
+    font-family: 'KD Title', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC',
       Georgia, 'Times New Roman', serif;
-    color: hsl(var(--cream));
+    color: #f1e8d8;
     letter-spacing: 0;
     text-shadow: 0 1px 18px hsl(35 30% 90% / 0.08);
   }
@@ -99,34 +99,26 @@
     font-size: 0.7rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: hsl(30 78% 61%);
+    color: #dcaa62;
     font-weight: 700;
   }
 
   .copy-readable {
-    color: hsl(32 15% 80%);
+    color: #c9c1b5;
     line-height: 1.75;
     font-weight: 450;
   }
 
   .surface-glass {
-    background:
-      linear-gradient(180deg, hsl(24 10% 15% / 0.8), hsl(20 10% 10% / 0.62));
-    border: 1px solid hsl(35 32% 86% / 0.17);
-    box-shadow:
-      0 24px 80px hsl(0 0% 0% / 0.3),
-      inset 0 1px 0 hsl(35 35% 98% / 0.12);
-    backdrop-filter: blur(12px) saturate(132%);
+    background: #151310;
+    border: 1px solid #2a2825;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 216, .06);
   }
 
   .surface-glass-soft {
-    background:
-      linear-gradient(180deg, hsl(22 10% 14% / 0.68), hsl(20 10% 9% / 0.5));
-    border: 1px solid hsl(35 30% 86% / 0.14);
-    box-shadow:
-      0 18px 54px hsl(0 0% 0% / 0.2),
-      inset 0 1px 0 hsl(35 35% 98% / 0.1);
-    backdrop-filter: blur(10px) saturate(126%);
+    background: #151310;
+    border: 1px solid #2a2825;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 216, .05);
   }
 
   .preview-frame {
@@ -183,13 +175,13 @@
     @apply text-cream font-semibold;
   }
   .article-prose a {
-    color: hsl(32 70% 60%);
+    color: #dcaa62;
     text-decoration: underline;
     text-underline-offset: 4px;
-    text-decoration-color: hsl(32 70% 60% / 0.4);
+    text-decoration-color: rgba(220, 170, 98, .4);
   }
   .article-prose a:hover {
-    text-decoration-color: hsl(32 70% 60%);
+    text-decoration-color: #dcaa62;
   }
   .article-prose table {
     @apply w-full text-sm my-6 border-collapse;
@@ -226,28 +218,28 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    height: 50px;
+    height: 52px;
     min-height: 44px;
-    padding: 0 20px;
-    border-radius: 14px;
-    font-size: 17px;
+    padding: 0 24px;
+    border-radius: 12px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 1;
     text-decoration: none !important;
-    box-shadow: none;
-    background-image: none;
     white-space: nowrap;
-    transition: opacity 120ms ease;
+    transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 160ms ease;
   }
   .btn-primary {
-    background: #f9f8f5;
-    color: #131313 !important;
+    background: linear-gradient(180deg, #fffaf0, #f3e8d3 55%, #ead9ba);
+    color: #17130d !important;
     border: 0;
+    box-shadow: inset 0 1px 0 #fff, 0 3px 0 #a4824d, 0 14px 30px -10px rgba(220, 170, 98, .5);
   }
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.08);
-    color: #f9f8f5 !important;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, #37322c, #2a2723);
+    color: #f5f1ea !important;
+    border: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 216, .16), 0 3px 0 #171512, 0 0 0 1px rgba(255, 240, 216, .05);
   }
   .btn-primary:active,
   .btn-secondary:active {

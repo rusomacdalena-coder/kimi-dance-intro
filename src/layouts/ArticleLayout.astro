@@ -23,15 +23,15 @@ const {
 ---
 
 <Base title={title} description={description} ogImage={ogImage} ogType="article" jsonLd={jsonLd} noindex={noindex}>
-  <div class="min-h-screen bg-background text-foreground">
+  <div class="brand-page">
     <ArticleTopNav fixed />
 
-    <main class="pt-28 pb-24 px-6 bg-warm-gradient">
+    <main class="brand-main">
       <article class="article-prose">
         <slot />
         {
           dateModified && (
-            <p class="text-xs text-muted-foreground/50 mt-14">
+            <p class="brand-updated">
               最后更新于 {dateModified}
             </p>
           )
@@ -39,18 +39,16 @@ const {
       </article>
     </main>
 
-    <footer class="border-t border-border py-8 px-4 md:px-6">
-      <div
-        class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground"
-      >
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="/what-is-ai-lapian/" class="hover:text-cream transition-colors">AI 拉片</a>
+    <footer class="brand-foot">
+      <div class="brand-foot-in">
+        <div class="brand-foot-links">
+          <a href="/what-is-ai-lapian/">什么是拉片</a>
           <span>·</span>
-          <a href="/cases/" class="hover:text-cream transition-colors">案例库</a>
+          <a href="/cases/">案例库</a>
           <span>·</span>
-          <a href="/download/" class="hover:text-cream transition-colors">下载</a>
+          <a href="/download/">下载</a>
           <span>·</span>
-          <a href="mailto:oliverzhu929598@gmail.com" class="hover:text-cream transition-colors">oliverzhu929598@gmail.com</a>
+          <a href="mailto:oliverzhu929598@gmail.com">oliverzhu929598@gmail.com</a>
         </div>
         <div>kimidance.com · 积米律动 · Get your hands dirty</div>
       </div>

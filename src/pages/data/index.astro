@@ -13,8 +13,23 @@ const TARGET = '/#sample'
     <meta http-equiv="refresh" content={`0;url=${TARGET}`} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href="https://kimidance.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #0d0c0a; color: #f5f1ea; font: 16px/1.7 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+      .nav { display: flex; align-items: center; height: 68px; padding: 0 24px; border-bottom: 1px solid rgba(255, 240, 216, .07); }
+      .nav img { display: block; height: 34px; width: auto; }
+      main { padding: 96px 24px; }
+      a { color: #dcaa62; }
+    </style>
   </head>
   <body>
-    <p>本页已下架，正在跳转到<a href={TARGET}>产出示例</a>。</p>
+    <header class="nav">
+      <a href="/" aria-label="积米律动"><img src="/brand/lockup-on-dark.svg" alt="Kimidance" /></a>
+    </header>
+    <main>
+      <p>本页已下架，正在跳转到<a href={TARGET}>产出示例</a>。</p>
+    </main>
   </body>
 </html>

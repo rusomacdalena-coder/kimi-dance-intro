@@ -36,3 +36,30 @@ test('download and article pages use the new favicon and lockup', async () => {
     assert.doesNotMatch(html, /\/jimisha\.png/)
   }
 })
+
+test('inner pages share the homepage nav labels and download button', async () => {
+  const pages = [
+    '../docs/download/index.html',
+    '../docs/cases/index.html',
+    '../docs/what-is-ai-lapian/index.html',
+    '../docs/invite/index.html',
+  ]
+
+  for (const path of pages) {
+    const html = await readFile(new URL(path, import.meta.url), 'utf8')
+    assert.match(html, /aria-label="主导航"/)
+    assert.match(html, />样例</)
+    assert.match(html, />价格</)
+    assert.match(html, />案例</)
+    assert.match(html, />常见问题</)
+    assert.match(html, /class="btn btn--s" href="\/download\/">下载</)
+    assert.doesNotMatch(html, />产出示例</)
+    assert.doesNotMatch(html, /class="btn btn--s" href="[^"]*">申请邀请码</)
+  }
+
+  const download = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
+  const cases = await readFile(new URL('../docs/cases/index.html', import.meta.url), 'utf8')
+  assert.match(download, /公测期，采用邀请码注册/)
+  assert.match(download, /写邮件申请邀请码/)
+  assert.match(cases, /申请邀请码/)
+})

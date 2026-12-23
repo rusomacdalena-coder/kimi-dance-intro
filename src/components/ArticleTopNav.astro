@@ -1,48 +1,21 @@
 ---
-import { BETA_MAILTO } from '../lib/links.mjs'
-
 interface Props {
   /** 没有声明时，导航保持原来的固定顶栏。 */
   fixed?: boolean
 }
 
 const { fixed = false } = Astro.props
-
-const navLinks = [
-  { label: '产出示例', href: '/#sample' },
-  { label: '案例库', href: '/cases/' },
-  { label: '下载', href: '/download/' },
-]
 ---
 
-<nav
-  class={
-    fixed
-      ? 'fixed top-0 inset-x-0 z-50 bg-background/95 border-b border-border'
-      : 'bg-background/95 border-b border-border'
-  }
->
-  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center" aria-label="积米律动">
-      <img src="/brand/lockup-on-dark.svg" alt="Kimidance" class="h-[34px] w-auto" />
-    </a>
-    <div class="hidden md:flex items-center gap-8">
-      {
-        navLinks.map((l) => (
-          <a
-            href={l.href}
-            class="text-sm text-muted-foreground hover:text-cream transition-colors"
-          >
-            {l.label}
-          </a>
-        ))
-      }
-      <a href={BETA_MAILTO} class="btn-primary btn-sm">
-        申请邀请码
-      </a>
-    </div>
-    <a href={BETA_MAILTO} class="md:hidden btn-primary btn-sm">
-      申请邀请码
-    </a>
-  </div>
-</nav>
+<header class:list={['nav', 'on', { 'nav--static': !fixed }]}>
+  <a class="lock" href="/" aria-label="积米律动">
+    <img src="/brand/lockup-on-dark.svg" alt="Kimidance" />
+  </a>
+  <nav aria-label="主导航">
+    <a href="/#sample">样例</a>
+    <a href="/#price">价格</a>
+    <a href="/cases/">案例</a>
+    <a href="/#faq">常见问题</a>
+  </nav>
+  <a class="btn btn--s" href="/download/">下载</a>
+</header>
