@@ -111,7 +111,7 @@ test('download page publishes the authorized Windows 0.4.26-r1 release', async (
   assert.match(built, /和杀毒软件报毒不是一回事/)
   assert.match(built, /核对 SHA-256/)
   assert.match(built, /PowerShell/)
-  assert.match(built, /对不上或拿不准，先不要安装/)
+  assert.match(built, /若未出现安全警告，请按照安装向导完成安装。如遇安全警告、杀毒软件报毒或无法确认安装包安全性，请暂停安装并联系官方客服。/)
   assert.doesNotMatch(built, /仍要运行/)
   assert.doesNotMatch(built, /更多信息/)
   assert.doesNotMatch(built, /白名单/)

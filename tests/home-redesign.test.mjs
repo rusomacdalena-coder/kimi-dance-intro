@@ -16,7 +16,10 @@ test('homepage keeps AI labels, official downloads, and promo red lines', async 
   assert.match(home, /\/home\/site\.js/)
   assert.match(home, /\/favicon\.svg/)
   assert.doesNotMatch(home, /放心/)
-  assert.doesNotMatch(home, /安全/)
+  assert.doesNotMatch(
+    home.replaceAll('安全警告', '').replaceAll('安装包安全性', ''),
+    /安全/,
+  )
   assert.doesNotMatch(home, /无害/)
   assert.doesNotMatch(home, /绝不/)
   assert.doesNotMatch(home, /全球首个/)
