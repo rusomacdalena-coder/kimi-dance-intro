@@ -227,6 +227,7 @@ body.support-foot-visible:not(:has(.foot-wx)) .wechat-support { bottom: calc(92p
   html:has(#wechat-panel[open]) { overflow: hidden; }
   body:is(:has(.reel), :has(.brand-page)) .wechat-card { display: none; }
   body:is(:has(.reel), :has(.brand-page)) .wechat-support { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); right: 16px; }
+  body.hero-in-view:has(.reel) .wechat-support { bottom: calc(78px + env(safe-area-inset-bottom)); }
   body:is(:has(.reel), :has(.brand-page)) .wechat-support button,
   body:is(:has(.reel), :has(.brand-page)) .wechat-support header { display: flex; align-items: center; }
   body:is(:has(.reel), :has(.brand-page)) .wechat-support button { justify-content: center; }

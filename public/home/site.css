@@ -223,9 +223,10 @@ html[data-os="win"] [data-card="win"] { order: -1 }
   .foot-in { grid-template-columns: minmax(0, 1fr); padding-bottom: 128px } .foot-wx { grid-template-columns: 104px minmax(0, 1fr) }
 }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards .btn { display: none }
+  .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards, .cards .btn { display: none }
   .down-more { display: grid; gap: 20px; justify-items: start }
   .copy-fallback.only-phone:not([hidden]) { display: grid }
+  .tag { right: calc(var(--pad) + 56px) }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important }
