@@ -26,10 +26,12 @@ import './wechat-support.css'
         </svg>
       </button>
     </header>
-    <img class="wechat-code" src="/wechat-support.png" width="780" height="780" alt="Lydia 的微信客服二维码" />
-    <div class="wechat-save">
-      <p>保存后，在微信「扫一扫」中选择相册</p>
-      <a href="/wechat-support.png" download="积米律动-微信客服.png">保存二维码</a>
+    <div class="wechat-panel-body">
+      <img class="wechat-code" src="/wechat-support.png" width="780" height="780" alt="Lydia 的微信客服二维码" />
+      <div class="wechat-save">
+        <p>保存后，在微信「扫一扫」中选择相册</p>
+        <a href="/wechat-support.png" download="积米律动-微信客服.png">保存二维码</a>
+      </div>
     </div>
   </dialog>
 </aside>
@@ -37,7 +39,7 @@ import './wechat-support.css'
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('#wechat-toggle')!
   const panel = document.querySelector<HTMLDialogElement>('#wechat-panel')!
-  const mobile = window.matchMedia('(max-width: 760px)')
+  const mobile = window.matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)')
   const homeCollapsed = () => mobile.matches || !!document.querySelector('.reel, .brand-page')
 
   toggle.addEventListener('click', () => {
@@ -48,13 +50,18 @@ import './wechat-support.css'
 
   panel.querySelector('#wechat-close')!.addEventListener('click', () => panel.close())
   panel.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'))
-  mobile.addEventListener('change', () => panel.close())
 
   const reel = document.querySelector('.reel')
   if (reel) {
     const syncHero = (inView: boolean) => document.body.classList.toggle('hero-in-view', inView)
     syncHero(true)
     new IntersectionObserver(([entry]) => syncHero(entry.isIntersecting), { threshold: 0.08 }).observe(reel)
+  }
+
+  const foot = document.querySelector('.foot, .brand-foot')
+  if (foot) {
+    const syncFoot = (inView: boolean) => document.body.classList.toggle('support-foot-visible', inView)
+    new IntersectionObserver(([entry]) => syncFoot(entry.isIntersecting), { threshold: 0.08 }).observe(foot)
   }
 
   // A modal backdrop click targets the dialog itself.

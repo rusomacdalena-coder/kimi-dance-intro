@@ -35,7 +35,12 @@ const { fixed = false } = Astro.props
     button.setAttribute('aria-expanded', open ? 'true' : 'false')
   })
   menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', close))
+  header?.querySelectorAll('.btn--s, .lock').forEach((link) => link.addEventListener('click', close))
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close()
   })
+  window.addEventListener('hashchange', close)
+  window.addEventListener('popstate', close)
+  window.addEventListener('resize', close)
+  window.addEventListener('orientationchange', close)
 </script>

@@ -87,6 +87,7 @@ body {
 .nav nav a:hover { opacity: 1; background: rgba(255, 240, 216, .1); }
 .nav-menu {
   display: none;
+  flex: none;
   height: 38px;
   padding: 0 14px;
   border: 0;
@@ -94,6 +95,7 @@ body {
   background: rgba(255, 240, 216, .1);
   color: var(--cream);
   font: 600 14px/38px var(--sans);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -153,7 +155,8 @@ body {
 @media (max-width: 680px) {
   :root { --pad: 20px; }
   .nav { height: 58px; gap: 10px; }
-  .nav-menu { display: inline-flex; align-items: center; }
+  .nav-menu { display: inline-flex; align-items: center; white-space: nowrap; flex: none; }
+  .btn--s { flex: none; }
   .nav nav {
     display: none;
     position: absolute;
@@ -174,4 +177,9 @@ body {
   .brand-page { padding-bottom: 128px; }
   .btn-primary, .btn-secondary { width: 100%; }
   .btn--s { width: auto; }
+}
+@media (max-width: 360px) {
+  .nav { gap: 8px; padding-inline: 12px; }
+  .nav-menu { padding: 0 12px; }
+  .btn--s { padding: 0 12px; }
 }

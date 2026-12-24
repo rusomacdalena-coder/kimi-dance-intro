@@ -41,7 +41,12 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   const close = () => { nav?.classList.remove('menu-open'); button?.setAttribute('aria-expanded', 'false'); };
   button?.addEventListener('click', () => { const open = !nav.classList.contains('menu-open'); nav.classList.toggle('menu-open', open); button.setAttribute('aria-expanded', open ? 'true' : 'false'); });
   menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  nav?.querySelectorAll('.btn--s, .lock').forEach((link) => link.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  addEventListener('hashchange', close);
+  addEventListener('popstate', close);
+  addEventListener('resize', close);
+  addEventListener('orientationchange', close);
 }
 
 /* 首屏 */
