@@ -206,7 +206,7 @@ html[data-os="win"] [data-card="win"] { order: -1 }
   .desk { grid-template-columns: 220px calc(var(--c) * 16 + 2px); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--c) * 16 + 1px) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
   .soft-in { grid-template-columns: minmax(0, 1fr); gap: 36px } .soft ol { grid-template-columns: repeat(3, minmax(0, 1fr)) } .faq-in { grid-template-columns: minmax(0, 1fr) } .price-in { gap: 40px 48px } .down { padding-bottom: 0 } .maw { position: static; display: block; height: 440px; margin: 10px -70px -72px auto }
 }
-@media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } .sum { grid-template-columns: minmax(0, 1fr); gap: 6px 0 } .sum b { font-size: 40px; text-align: left } .sum span:last-child { text-align: left } }
+@media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } .sum { grid-template-columns: minmax(0, 1fr); gap: 6px 0 } .sum b { font-size: 40px; text-align: left } .sum span:last-child { text-align: left } .cases li a { grid-template-areas: "n n n" "k s t" "h h h" } .cases li a > span { grid-area: k; justify-self: start } }
 /* 手机 */
 @media (max-width: 680px) {
   :root { --pad: 20px } .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards .btn { display: none }

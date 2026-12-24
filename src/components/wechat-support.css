@@ -119,6 +119,15 @@
 @media (width > 760px) and (max-height: 420px) {
   .wechat-support { top: 8px; max-height: calc(100dvh - 16px); overflow: auto; }
 }
+/* 中等宽度带文字的浮钮会压住演示说明和案例镜头数，空间不够时收成图标。 */
+@media (width > 760px) and (max-width: 1365px) {
+  body:has(.reel) #wechat-toggle {
+    width: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  body:has(.reel) .wechat-toggle-label { display: none; }
+}
 
 /* Phones keep the tap-to-open sheet and image download. */
 @media (max-width: 760px) {
