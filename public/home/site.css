@@ -201,9 +201,16 @@ html[data-os="win"] [data-card="win"] { order: -1 }
 .foot-wx { display: grid; grid-template-columns: 116px auto; gap: 20px; align-items: center } .foot-wx img { border-radius: 12px } .foot-wx b { display: block; font-size: 15px; color: var(--ink2) }
 .toast { position: fixed; z-index: 40; left: 50%; bottom: 32px; padding: 12px 20px; border-radius: 12px; background: var(--cream); color: var(--black); font-size: 15px; line-height: 22px; font-weight: 600; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); translate: -50% 90px; opacity: 0; visibility: hidden; transition: translate 380ms var(--spring), opacity 200ms ease, visibility 0s 380ms } .toast.on { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s }
 
+/* 三列样例在约 1209 宽才放得下，不够时先把人物筛选改到稿纸上方 */
+@media (max-width: 1208px) {
+  .desk { grid-template-columns: 220px calc(var(--c) * 16 + 2px); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--c) * 16 + 1px) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
+}
+/* 中等宽度图例靠右，给右下角客服图标留位 */
+@media (width > 760px) and (max-width: 1365px) {
+  .cases-top p { padding-right: 56px }
+}
 /* 平板 */
 @media (max-width: 1100px) {
-  .desk { grid-template-columns: 220px calc(var(--c) * 16 + 2px); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--c) * 16 + 1px) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
   .soft-in { grid-template-columns: minmax(0, 1fr); gap: 36px } .soft ol { grid-template-columns: repeat(3, minmax(0, 1fr)) } .faq-in { grid-template-columns: minmax(0, 1fr) } .price-in { gap: 40px 48px } .down { padding-bottom: 0 } .maw { position: static; display: block; height: 440px; margin: 10px -70px -72px auto }
 }
 @media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } .sum { grid-template-columns: minmax(0, 1fr); gap: 6px 0 } .sum b { font-size: 40px; text-align: left } .sum span:last-child { text-align: left } .cases li a { grid-template-areas: "n n n" "k s t" "h h h" } .cases li a > span { grid-area: k; justify-self: start } }

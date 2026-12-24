@@ -121,12 +121,16 @@
 }
 /* 中等宽度带文字的浮钮会压住演示说明和案例镜头数，空间不够时收成图标。 */
 @media (width > 760px) and (max-width: 1365px) {
-  body:has(.reel) #wechat-toggle {
+  body:is(:has(.reel), :has(.brand-page)) #wechat-toggle {
     width: 44px;
     padding: 0;
     gap: 0;
   }
-  body:has(.reel) .wechat-toggle-label { display: none; }
+  body:is(:has(.reel), :has(.brand-page)) .wechat-toggle-label { display: none; }
+  body:has(.brand-page) .brand-main {
+    padding-right: max(var(--pad), 88px);
+    padding-bottom: 140px;
+  }
 }
 
 /* Phones keep the tap-to-open sheet and image download. */
