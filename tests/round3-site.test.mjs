@@ -75,6 +75,25 @@ test('price uses yuan units and keeps the conversion copy', async () => {
   assert.match(home, /语音识别的错字可能存在，投稿前请人工核对/)
 })
 
+test('Windows install copy separates system prompt from antivirus and does not bypass warnings', async () => {
+  const home = await read('docs/index.html')
+  const download = await read('docs/download/index.html')
+  for (const page of [home, download]) {
+    assert.match(page, /Windows 已保护你的电脑|已保护你的电脑/)
+    assert.match(page, /杀毒软件/)
+    assert.match(page, /SHA-256/)
+    assert.match(page, /拿不准/)
+    assert.doesNotMatch(page, /仍要运行/)
+    assert.doesNotMatch(page, /更多信息/)
+    assert.doesNotMatch(page, /白名单/)
+    assert.doesNotMatch(page, /加入信任/)
+    assert.doesNotMatch(page, /关闭杀毒/)
+  }
+  assert.match(home, /PowerShell/)
+  assert.match(download, /Get-FileHash -Algorithm SHA256/)
+  assert.match(download, /只从本页的下载按钮获取安装包/)
+})
+
 test('download installers stay on the published 0.4.27 and 0.4.26 files', async () => {
   const download = await read('docs/download/index.html')
   const home = await read('docs/index.html')
