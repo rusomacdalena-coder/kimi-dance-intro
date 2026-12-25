@@ -1,25 +1,26 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro'
-import { BETA_MAILTO } from '../lib/links.mjs'
+import {
+  MAC_URL,
+  MAC_SHA256,
+  MAC_SIZE,
+  MAC_FILENAME,
+  WIN_URL,
+  WIN_SHA256,
+  WIN_SIZE,
+  WIN_FILENAME,
+  MAC_VERSION,
+  WIN_VERSION,
+  SOFTWARE_VERSION,
+} from '../lib/downloads.mjs'
 
 const DATE_MODIFIED = '2026-12-02'
-
-const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.4.27-macOS.dmg'
-const MAC_SHA256 = '21947ac30e7b987dbc1c66432b854ff526411d82bd745c8c5fc9268903dfed8e'
-const MAC_SIZE = '约 72 MB'
-const MAC_FILENAME = 'Kimidance-0.4.27-macOS.dmg'
-
-const WIN_URL =
-  'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
-const WIN_SHA256 = 'c0e23eadf069beb673b3df4423a6542ba9e8582da4790cd107665fd2a01b4561'
-const WIN_SIZE = '约 123 MB'
-const WIN_FILENAME = 'Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
 
 const softwareApp = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Kimidance 积米律动',
-  softwareVersion: '0.4.27 (macOS) / 0.4.26 (Windows)',
+  softwareVersion: SOFTWARE_VERSION,
   operatingSystem: ['macOS', 'Windows'],
   applicationCategory: 'MultimediaApplication',
   inLanguage: 'zh-CN',
@@ -28,14 +29,14 @@ const softwareApp = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'CNY',
-    description: '公测期邀请制，注册即赠送体验积分',
+    description: '公测中，注册送 100 积分',
   },
 }
 ---
 
 <ArticleLayout
   title="下载积米律动 Kimidance — macOS 与 Windows 客户端"
-  description="下载积米律动（Kimidance）AI 拉片工具 macOS 与 Windows 客户端。公测期凭邀请码注册，赠送体验积分。台词按原音原样保留、不经 AI 改写；语音识别的错字可能存在，投稿前请人工核对。"
+  description="下载积米律动（Kimidance）AI 拉片工具 macOS 与 Windows 客户端。公测中。注册送 100 积分，够拆 10 分钟视频。台词按原音原样保留、不经 AI 改写；语音识别的错字可能存在，投稿前请人工核对。"
   jsonLd={[softwareApp]}
   dateModified={DATE_MODIFIED}
 >
@@ -45,14 +46,12 @@ const softwareApp = {
   </h1>
 
   <p>
-    积米律动目前处于<strong>公测期，采用邀请码注册</strong>。macOS 与 Windows 客户端均已开放下载，你可以先<a
-      href={BETA_MAILTO}>写邮件申请邀请码</a
-    >——通过后凭码注册即赠送体验积分。
+    公测中。注册送 100 积分，够拆 10 分钟视频。macOS 与 Windows 客户端均已开放下载。
   </p>
 
   <div class="kd-label mt-10">—— 使用须知</div>
   <p>
-    积米律动是一个拉片学习工具。你上传的视频，版权属于原作者或版权方；工具输出的剧本、叙事分析和分镜表，仅供个人学习、研究和教学参考，请勿用于商业发行、署名投稿或任何侵犯原作品权利的用途。使用本工具即表示你已了解并同意以上说明。
+    积米律动是一个拉片学习工具。你上传的视频，版权属于原作者或版权方；工具输出的剧本和分镜表，仅供个人学习、研究和教学参考，请勿用于商业发行、署名投稿或任何侵犯原作品权利的用途。使用本工具即表示你已了解并同意以上说明。
   </p>
 
   <!-- 平台下载卡片 -->
@@ -65,7 +64,7 @@ const softwareApp = {
       </svg>
       <div class="text-lg font-bold text-cream">Mac</div>
       <div class="text-xs text-muted-foreground leading-relaxed">
-        版本 0.4.27 · {MAC_SIZE}<br />
+        版本 {MAC_VERSION} · {MAC_SIZE}<br />
         仅支持 Apple 芯片（M1 及之后）的 Mac<br />
         建议 macOS 14 及以上
       </div>
@@ -73,7 +72,7 @@ const softwareApp = {
         href={MAC_URL}
         class="btn-primary mt-2"
       >
-        下载 macOS 版 0.4.27
+        下载 macOS 版 {MAC_VERSION}
       </a>
     </div>
 
@@ -85,15 +84,15 @@ const softwareApp = {
       </svg>
       <div class="text-lg font-bold text-cream">Windows</div>
       <div class="text-xs text-muted-foreground leading-relaxed">
-        版本 0.4.26 · {WIN_SIZE}<br />
+        版本 {WIN_VERSION} · {WIN_SIZE}<br />
         Windows 10 / 11（64 位）<br />
         安装到当前用户，通常无需管理员权限
       </div>
       <a
         href={WIN_URL}
-        class="btn-primary mt-2"
+        class="btn-secondary mt-2"
       >
-        下载 Windows 版 0.4.26
+        下载 Windows 版 {WIN_VERSION}
       </a>
     </div>
   </div>
@@ -118,17 +117,13 @@ const softwareApp = {
     <code>%LOCALAPPDATA%\Programs\Kimidance</code> 已不存在，再运行新安装包。卸载不会删除你的成品文件目录，但仍建议先备份。首次安装的新用户不受影响，直接往下看。
   </div>
   <p>
-    双击安装器后若出现"Windows 已保护你的电脑"，点"更多信息"，再点"仍要运行"。这是因为安装包未做代码签名，SmartScreen
-    对所有未签名程序都这样提示。下载后可用下面的 SHA-256 核对文件是否与官方发布一致。
+    只从本页的下载按钮获取安装包。Windows 用户建议先按本页"校验安装包完整性"核对 SHA-256。"Windows
+    已保护你的电脑"是 Windows 的提示，和杀毒软件报毒不是一回事。
   </p>
   <ol>
-    <li>双击下载的 <code>.exe</code>；</li>
-    <li>
-      如果出现蓝色的<strong>"Windows 已保护你的电脑"</strong>窗口，点左下角<strong>"更多信息"</strong>，再点<strong
-        >"仍要运行"</strong
-      >；
-    </li>
-    <li>按提示完成安装，桌面和开始菜单会出现 Kimidance 图标。</li>
+    <li>确认安装包来自本页下载按钮，并按下面说明核对 SHA-256；</li>
+    <li>双击这个 <code>.exe</code>；</li>
+    <li>若未出现安全警告，请按照安装向导完成安装。如遇安全警告、杀毒软件报毒或无法确认安装包安全性，请暂停安装并联系官方客服。</li>
   </ol>
   <p>
     绝大多数 Windows 10 / 11 电脑<strong>双击即装，全程不需要管理员权限</strong>，程序装在当前用户目录下（<code
@@ -153,8 +148,8 @@ const softwareApp = {
 
   <h2>校验安装包完整性</h2>
   <p>
-    下载完成后可比对 SHA-256 校验值，确认文件与官方发布完全一致。<strong>Windows 用户建议做一次</strong
-    >——安装包未签名，这是你自己确认"下载到的确实是官方文件"最直接的办法。
+    下载完成后，先看文件是不是从本页下载按钮保存下来的。Windows 用户在搜索栏输入 PowerShell 并打开，把下面
+    Windows 那一段命令复制进去，按回车。看输出的 Hash 是否和本页写出的校验值一致。<strong>Windows 用户建议做一次</strong>。
   </p>
   <pre class="overflow-x-auto"><code># macOS（终端）
 shasum -a 256 ~/Downloads/{MAC_FILENAME}
@@ -163,13 +158,13 @@ shasum -a 256 ~/Downloads/{MAC_FILENAME}
 Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_FILENAME}"
 # Hash 应为：{WIN_SHA256}</code></pre>
   <p class="text-sm">
-    PowerShell 输出的是大写，网页上是小写，<strong>大小写不影响</strong>，逐位一致即可。对不上就别装，重新下载或来邮件问我们。
+    PowerShell 输出的是大写，网页上是小写，<strong>大小写不影响</strong>，要逐位一致。有一位对不上，就无法确认安装包安全性，请暂停安装并联系官方客服。
   </p>
 
   <h2>快速开始</h2>
   <ol>
-    <li><a href={BETA_MAILTO}>申请邀请码</a>（收到申请后人工审核，通过后联系你）；</li>
-    <li>打开客户端，凭邀请码注册账号——注册即赠送体验积分；</li>
+    <li>下载并安装客户端；</li>
+    <li>打开客户端注册账号——注册送 100 积分，够拆 10 分钟视频；</li>
     <li>登录后导入一部短剧或长视频；</li>
     <li>等待处理完成，在任务历史中打开成品文件夹。</li>
   </ol>
@@ -186,15 +181,17 @@ Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_FILENAME}"
   </p>
   <h3>Windows 为什么会弹"Windows 已保护你的电脑"？</h3>
   <p>
-    因为安装包未做代码签名，SmartScreen 对所有未签名程序都这样提示。点"更多信息"，再点"仍要运行"即可继续安装；下载后可用上面的
-    SHA-256 核对文件是否与官方发布一致。我们会在下载量积累后评估是否购买证书。
+    这是 Windows 在打开安装包前给出的提示，不是杀毒软件报毒。若未出现安全警告，请按照安装向导完成安装。如遇安全警告、杀毒软件报毒或无法确认安装包安全性，请暂停安装并联系官方客服。请先确认文件来自本页官方下载，再按上面的步骤核对
+    SHA-256。
   </p>
   <h3>杀毒软件报毒 / 直接删掉了安装包怎么办？</h3>
   <p>
-    未签名的新程序可能被杀毒软件拦截。请先核对 SHA-256 确认文件与官方发布一致，再决定是否在杀毒软件里把该文件或 Kimidance 安装目录加入信任（白名单）并重新安装。如果你不确定，把报毒的软件名称和提示截图发邮件给我们。
+    这和 Windows 的安全提示不是一回事。杀毒软件报毒时，请暂停安装并联系官方客服。请先核对本页 SHA-256。对不上就删除文件，重新从本页下载。把杀毒软件名称和提示截图发给官方客服。
   </p>
   <h3>公司电脑装不了，要给 IT 什么信息？</h3>
-  <p>程序名 Kimidance（积米律动）；安装包 <code>{WIN_FILENAME}</code>；SHA-256 <code>{WIN_SHA256}</code></p>
+  <p>程序名 Kimidance（积米律动）；安装包 <code>{WIN_FILENAME}</code>。</p>
+  <p>SHA-256</p>
+  <pre class="overflow-x-auto"><code>{WIN_SHA256}</code></pre>
   <p>
     安装位置：<code>%LOCALAPPDATA%\Programs\Kimidance</code>（当前用户目录，无需管理员权限）。不安装服务、驱动或计划任务，不设置开机自启；注册表仅写入 HKCU。
   </p>

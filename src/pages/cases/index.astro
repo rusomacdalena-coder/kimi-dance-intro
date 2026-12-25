@@ -1,7 +1,6 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro'
 import { cases } from '../../data/cases'
-import { BETA_MAILTO } from '../../lib/links.mjs'
 
 const DATE_MODIFIED = '2026-09-08'
 
@@ -32,7 +31,7 @@ const collectionPage = {
   <div class="tldr-box">
     <div class="label-caps mb-3">公开尺度</div>
     <p class="copy-readable text-sm my-0">
-      <strong>每一页是一部剧被积米律动拆开之后的样子：分镜速查表节选（最多 10 行）和叙事分析节选。</strong>不放完整剧本，不放成段台词。想看剧本长什么样，<a href="/#sample">去首页看《时光和你都很美》的十行</a>。
+      <strong>每一页是一部剧被积米律动拆开之后的样子：分镜表节选（最多 10 行）和案例里已有的分析摘录。</strong>不放完整剧本，不放成段台词。想看剧本长什么样，<a href="/#sample">去首页看剧本和分镜表样例</a>。
     </p>
   </div>
 
@@ -44,7 +43,7 @@ const collectionPage = {
           首批 5-10 部短剧案例会优先发布叙事结构图、切镜节奏、关键钩子位置、情绪曲线与分镜表摘要。素材进入投放区后，本页会自动生成对应案例卡片和 Markdown 镜像。
         </p>
         <p>
-          想先了解工具产出格式，可以查看<a href="/#sample">首页产出示例</a>，或阅读<a href="/what-is-ai-lapian/">什么是 AI 拉片</a>。
+          想先了解工具产出格式，可以查看<a href="/#sample">首页样例</a>，或阅读<a href="/what-is-ai-lapian/">什么是 AI 拉片</a>。
         </p>
       </div>
     ) : (
@@ -72,13 +71,13 @@ const collectionPage = {
 
   <div class="tldr-box text-center">
     <p class="copy-readable text-sm mb-5">
-      想把自己的视频变成同样的叙事分析和分镜摘要？
+      想把自己的视频变成同样的剧本和分镜表？
     </p>
     <a
-      href={BETA_MAILTO}
+      href="/download/"
       class="btn-primary"
     >
-      申请邀请码
+      下载客户端
     </a>
   </div>
 </ArticleLayout>

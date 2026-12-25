@@ -1,6 +1,5 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro'
-import { BETA_MAILTO } from '../../lib/links.mjs'
 
 const DATE_MODIFIED = '2026-07-07'
 
@@ -36,6 +35,7 @@ const article = {
   </div>
 
   <h2>拉片表的最小字段</h2>
+  <div class="table-scroll">
   <table>
     <thead>
       <tr>
@@ -87,13 +87,14 @@ const article = {
       </tr>
     </tbody>
   </table>
+  </div>
 
   <h2>推荐 CSV 表头</h2>
   <p>如果你手动做拉片，可以直接从这组表头开始：</p>
   <pre class="rounded-2xl surface-glass-soft p-4 overflow-x-auto text-xs"><code>镜头号,起始时间,结束时间,时长(s),景别,运镜,场景ID,场景地点,角色,台词,画面描述,情绪,宏情绪,叙事功能</code></pre>
 
   <p>
-    积米律动导出的 <code>breakdown.csv</code> 也使用类似结构。区别是它会从视频自动切镜、转写台词、标注情绪和叙事功能，再输出给你人工复核。
+    积米律动导出的分镜表 CSV 也使用类似结构。区别是它会从视频自动切镜、转写台词、标注情绪和叙事功能，再输出给你人工复核。
   </p>
 
   <h2>短剧拉片要额外盯什么</h2>
@@ -117,13 +118,13 @@ const article = {
 
   <div class="tldr-box text-center">
     <p class="copy-readable text-sm mb-5">
-      想把手工拉片表自动化成三件套？
+      想把视频自动拆成剧本和分镜表？
     </p>
     <a
-      href={BETA_MAILTO}
-      class="inline-block px-8 py-3 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-colors"
+      href="/download/"
+      class="btn-primary"
     >
-      申请内测 &rarr;
+      下载客户端
     </a>
   </div>
 </ArticleLayout>

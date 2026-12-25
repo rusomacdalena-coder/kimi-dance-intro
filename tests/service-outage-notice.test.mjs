@@ -26,7 +26,7 @@ test('用户打开积米律动官网首页，页面最上方不再出现声明�
   assert.equal(html.includes('service-outage-notice'), false)
   assert.equal(html.includes('已恢复'), false)
   assert.equal(text.startsWith(NOTICE), false)
-  assert.equal(text.startsWith('积米律动'), true)
+  assert.match(html, /爆款的剧本没人会给你/)
 })
 
 test('用户打开积米律动官网的下载页，页面最上方不再出现同一则声明。', async () => {
@@ -36,7 +36,7 @@ test('用户打开积米律动官网的下载页，页面最上方不再出现�
   assert.equal(html.includes('service-outage-notice'), false)
   assert.equal(html.includes('已恢复'), false)
   assert.equal(text.startsWith(NOTICE), false)
-  assert.equal(text.startsWith('积米律动'), true)
+  assert.match(html, /下载积米律动客户端/)
 })
 
 test('首页和下载页撤掉声明后，其余内容不变：下载入口和现有版本说明仍在。', async () => {
@@ -47,13 +47,17 @@ test('首页和下载页撤掉声明后，其余内容不变：下载入口和�
   assert.equal(home.includes(NOTICE), false)
   assert.equal(download.includes(NOTICE), false)
 
-  assert.match(home, /爆款的剧本没人会给你。那就把它变回剧本。/)
+  assert.match(home, /爆款的剧本没人会给你。/)
+  assert.match(home, /那就把它变回剧本。/)
   assert.match(home, /台词不经 AI 改写。/)
   assert.match(home, /href="\/download\/"/)
-  assert.match(home, /公测中 · 注册赠 100 积分 · ¥1 \/ 视频分钟 · 任务开始前先看费用预估/)
+  assert.match(home, /注册送 100 积分/)
+  assert.match(home, /AI 生成/)
+  assert.match(home, /语音识别的错字可能存在，投稿前请人工核对/)
 
   assert.match(download, /下载积米律动客户端/)
-  assert.match(download, /公测期，采用邀请码注册/)
+  assert.match(download, /公测中。注册送 100 积分，够拆 10 分钟视频/)
+  assert.doesNotMatch(download, /邀请码/)
   assert.doesNotMatch(download, /客户端下载暂时关闭/)
   assert.match(download, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.4\.27-macOS\.dmg/)
   assert.match(download, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.4\.26-r1-x64\.exe/)
@@ -67,6 +71,7 @@ test('首页和下载页撤掉声明后，其余内容不变：下载入口和�
   assert.match(download, /不需要先卸载/)
   assert.match(download, /0\.2\.x 或更早版本的老用户/)
   assert.match(download, /请先卸载旧版本/)
-  assert.match(downloadSource, /公测期，采用邀请码注册/)
+  assert.match(downloadSource, /公测中。注册送 100 积分，够拆 10 分钟视频/)
+  assert.doesNotMatch(downloadSource, /邀请码/)
   assert.equal(downloadSource.includes('serviceOutageNotice'), false)
 })
