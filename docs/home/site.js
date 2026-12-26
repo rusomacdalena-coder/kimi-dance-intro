@@ -64,6 +64,23 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   panels.forEach((g) => {
     const k = g.dataset.genre;
     const sheet = $('[data-sheet]', g), L = $$('p', sheet), still = $('[data-still]', g), no = $('[data-no]', g), info = $('[data-info]', g);
+    const colsNow = () => (innerWidth <= 680 ? 12 : innerWidth <= 860 ? 14 : innerWidth <= 1208 ? 16 : 20);
+    const padSheet = () => {
+      const cols = colsNow();
+      L.forEach((p) => {
+        p.querySelectorAll('.pad').forEach((n) => n.remove());
+        let n = 0;
+        p.querySelectorAll('.ch').forEach((ch) => { n += ch.classList.contains('ch2') ? 2 : 1; });
+        for (let i = (cols - (n % cols)) % cols; i > 0; i--) {
+          const s = document.createElement('span');
+          s.className = 'ch pad';
+          s.setAttribute('aria-hidden', 'true');
+          p.appendChild(s);
+        }
+      });
+    };
+    padSheet();
+    addEventListener('resize', padSheet);
     const rows = $$('.shots tbody tr', g), meta = rows.map((r) => [r.cells[2].textContent, r.cells[3].textContent]);
     const imgs = rows.map((r) => r.querySelector('img').dataset.src);
     const st = state[k] = { on: null, auto: !calm2, timer: 0, now: 1 };
