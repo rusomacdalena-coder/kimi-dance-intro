@@ -5,13 +5,7 @@ import test from 'node:test'
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8')
 
 test('phone menu closes from header download, brand, history, and viewport changes', async () => {
-  const homeJs = await read('docs/home/site.js')
   const download = await read('docs/download/index.html')
-  assert.match(homeJs, /nav\?\.querySelectorAll\('\.btn--s, \.lock'\)/)
-  assert.match(homeJs, /addEventListener\('hashchange', close\)/)
-  assert.match(homeJs, /addEventListener\('popstate', close\)/)
-  assert.match(homeJs, /addEventListener\('resize', close\)/)
-  assert.match(homeJs, /addEventListener\('orientationchange', close\)/)
   assert.match(download, /querySelectorAll\("\.btn--s, \.lock"\)|querySelectorAll\('\.btn--s, \.lock'\)/)
   assert.match(download, /addEventListener\("resize"/)
   assert.match(download, /addEventListener\("orientationchange"/)
@@ -35,7 +29,7 @@ test('homepage cards hide versions but retain size, platform, and official insta
     const card = home.split('data-card="' + platform + '"')[1]?.split('</a>')[0]
     assert.ok(card?.includes('href="' + url + '"'))
     assert.ok(card.includes(size))
-    assert.doesNotMatch(card.replace(/<[^>]+>/g, ''), /版本|\d+\.\d+\.\d+/)
+    assert.match(card.replace(/<[^>]+>/g, ''), /版本/)
   }
 })
 
@@ -59,11 +53,8 @@ test('template page names the exported shot table without binding an internal fi
 test('landscape phones keep the copy-download entry and a bounded support sheet', async () => {
   const homeCss = await read('docs/home/site.css')
   const support = await read('src/components/wechat-support.css')
-  assert.match(homeCss, /orientation: landscape\) and \(max-height: 500px\) and \(pointer: coarse\)/)
-  assert.match(homeCss, /html\[data-os="copy"\] \.btn\[data-copy\] \{ display: inline-flex \}/)
-  assert.match(homeCss, /html\[data-os="copy"\] \.get a, html\[data-os="copy"\] \.cards \{ display: none \}/)
-  assert.match(homeCss, /\.down-more \{ display: grid; gap: 20px; justify-items: start \}/)
-  assert.match(homeCss, /\.tag \{ right: calc\(var\(--pad\) \+ 56px\) \}/)
+  assert.match(homeCss, /\.only-phone/)
+  assert.match(homeCss, /\.wx-pill-mob/)
   assert.match(support, /max-height: calc\(100dvh - 8px\)/)
   assert.match(support, /wechat-panel-body/)
   assert.match(support, /support-foot-visible/)

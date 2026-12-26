@@ -31,10 +31,13 @@ test('choose the installer before first paint using the platform, independently 
   }
 })
 
-test('the sample switch, disclaimer and FAQ share a right gutter for the support button', async () => {
+test('homepage support QR stays hidden until the price section, then sits under the nav', async () => {
+  const home = await read('index.html')
   const css = await read('home/site.css')
-  assert.match(css, /\.paper-top, \.paper-foot \{[^}]*margin-right: max\(0px, var\(--support-inset\) - var\(--pad\)\)/)
-  assert.match(css, /\.faq-in \{[^}]*padding-right: max\(var\(--pad\), var\(--support-inset\)\)/)
-  assert.match(css, /@media \(max-width: 1365px\) \{ :root \{ --support-inset: 80px/)
-  assert.match(css, /@media \(max-width: 760px\) \{ :root \{ --support-inset: 72px/)
+  const js = await read('home/site.js')
+  assert.match(home, /data-wx-float/)
+  assert.match(home, /扫码找客服/)
+  assert.match(css, /\.wx-float \{[^}]*top: 82px/)
+  assert.match(js, /getElementById\('price'\)/)
+  assert.match(js, /r\.top < window\.innerHeight \* 0\.6/)
 })
