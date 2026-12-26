@@ -3,11 +3,12 @@
 ## 当前状态
 
 - 2026-12-26：仓库根目录原先没有 `PROGRESS.md`。本次以 `git log` 与工作区实物为准开工。文件说：无交接本。实况：`main` 在 `b49c19a`（已合并 PR #16）。
-- 已修（未发版、用户未拿到）：首页换成 Oliver 拍板的 v4 高保真稿。分支 `cursor/homepage-v4-bb8f`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `1c1c40f859a6028ebb5d97e627414eb75ee55302`。
-- 已修（未发版、用户未拿到）：按 PR #17 Codex 审查修了 4 处：复制下载链接改回绝对地址；下载按钮按平台而不是宽度切换；样例三列在 1208px 以下先收起人物筛选；客服挂件跨 680px 断点时清掉错误的 folded/open 状态。提交 `12a4ced95ddd8ac0bae10a14d777c75b92065b67`。
-- 已修（未发版、用户未拿到）：首页三步演示视频和封面已换成 5 积分/分钟版本。`public/home/clip/demo.mp4`、`public/home/clip/demo.webp` 及对应 `docs/home/clip/` 文件。提交 `558a6777f7d858ccfebebd4a1ca7bd5f5dea2fb9`。
-- 已发版：否。本分支只开 PR，不合并 `main`。
-- 用户已拿到：否。
+- 已修：首页换成 Oliver 拍板的 v4 高保真稿。分支 `cursor/homepage-v4-bb8f`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `1c1c40f859a6028ebb5d97e627414eb75ee55302`。
+- 已修：按 PR #17 Codex 审查修了 4 处：复制下载链接改回绝对地址；下载按钮按平台而不是宽度切换；样例三列在 1208px 以下先收起人物筛选；客服挂件跨 680px 断点时清掉错误的 folded/open 状态。提交 `12a4ced95ddd8ac0bae10a14d777c75b92065b67`。
+- 已修：首页三步演示视频和封面已换成 5 积分/分钟版本。`public/home/clip/demo.mp4`、`public/home/clip/demo.webp` 及对应 `docs/home/clip/` 文件。提交 `558a6777f7d858ccfebebd4a1ca7bd5f5dea2fb9`。
+- 已发版：是。2026-12-26 `rusomacdalena-coder` 合并 PR #17。`origin/main` 现为 `558938924fbe5ee12502ce91e5bf3fe69d72f365`（Merge pull request #17）。
+- 用户已拿到：是。2026-12-26 12:32 UTC 核过 https://kimidance.com/ ：页面含「把任何片子」和「¥59」，不含旧标题「爆款的剧本没人会给你」。https://kimidance.com/home/clip/demo.mp4 SHA-256 `e71a80b14828f38265d63088f90b4c61ecc1bc9c02514f8340b7ebf3f44f7326`；https://kimidance.com/home/clip/demo.webp SHA-256 `a6d4a694779695e334bbf0ada90482313bc57e38ce4d8738e43e8a6ce61d6cbe`。
+- 仍待替换：样例区左侧剧照、以及三步演示拖入框小图，当前仍是便利店/雨夜画面。
 
 ## 已定决策
 
