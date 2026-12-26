@@ -340,8 +340,8 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
     </div>
     <div>
       <details open><summary>我的电脑能用吗？</summary><p>Mac 要用 Apple 芯片的（M1 及以后），建议 macOS 14 以上，不支持 Intel 芯片的 Mac。Windows 要 64 位的 Windows 10 或 11。</p></details>
-      <details><summary>Windows 弹出“已保护你的电脑”，还能装吗？</summary><p>能装。弹这个窗口，是因为安装包还没有做代码签名。点“更多信息”，再点“仍要运行”。不放心的话，先到<a href="/download/">下载页</a>核对文件的校验值，对得上就是我们发的原版。</p></details>
-      <details><summary>杀毒软件把安装包拦了，怎么办？</summary><p>先核对校验值。对得上，就把 Kimidance 加入信任，再装一次。拿不准，就把杀毒软件的名字和提示截图发给客服。</p></details>
+      <details><summary>Windows 弹出“已保护你的电脑”，还能装吗？</summary><p>先暂停安装。Windows 安装包尚未签名，可能触发系统提示。请到<a href="/download/">下载页</a>核对 SHA-256，并联系官方客服确认。</p></details>
+      <details><summary>杀毒软件把安装包拦了，怎么办？</summary><p>请暂停安装，把杀毒软件的名称和安全警告截图发给官方客服。</p></details>
       <details><summary>拆出来的剧本能拿去用吗？</summary><p>只能用来学习、研究和教学参考。视频的版权属于原作者或版权方，不要拿去发行、署名投稿，也不要用来侵犯原作品的权利。</p></details>
       <details><summary>公司电脑装不了，要给 IT 什么信息？</summary><p>程序名、安装位置、要联网的地址和校验值，都写在<a href="/download/">下载页</a>，把链接发给 IT 就行。</p></details>
       <details><summary>怎么卸载？做好的剧本会丢吗？</summary><p>Windows 在“设置、应用、已安装的应用”里找到 Kimidance，点卸载。Mac 把它从“应用程序”拖到废纸篓。做好的剧本和分镜表存在你自己选的文件夹里，不会跟着删掉，但建议先备份。</p></details>
@@ -354,8 +354,8 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
   <div class="wrap down-in">
     <h2><span>下载桌面端</span></h2>
     <div class="cards">
-      <div class="card" data-card="mac"><div><h3>Mac</h3><p>版本 {MAC_VERSION}，{MAC_SIZE}。要 Apple 芯片（M1 及以后），建议 macOS 14 以上。已通过 Apple 公证。</p></div><a class="btn btn--p" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a></div>
-      <div class="card" data-card="win"><div><h3>Windows</h3><p>版本 {WIN_VERSION}，{WIN_SIZE}。要 64 位的 Windows 10 或 11，一般不需要管理员权限。</p></div><a class="btn btn--d" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a></div>
+      <div class="card" data-card="mac"><div><h3>Mac</h3><p>版本 {MAC_VERSION}，{MAC_SIZE}。仅限 Apple 芯片，需 macOS 13 或更高版本。ZIP 包尚未通过 Apple 公证。</p></div><a class="btn btn--p" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a></div>
+      <div class="card" data-card="win"><div><h3>Windows</h3><p>版本 {WIN_VERSION}，{WIN_SIZE}。适用于 64 位 Windows 10 或 11，安装包尚未签名。</p></div><a class="btn btn--d" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a></div>
     </div>
     <p class="down-more"><button class="btn btn--p only-phone" type="button" data-copy="https://kimidance.com/download/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 5.500V3h7.500v7.500h-2.500M3 5.500h7.500V13H3z"/></svg><span>复制下载链接</span></button><a href="/download/">安装步骤和文件校验值</a></p>
   </div>
