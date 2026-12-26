@@ -3,6 +3,7 @@
 日期：2026-12-26。未合并 `main`，未部署，未跑 IndexNow。用户还没在 https://kimidance.com 拿到这一版。
 
 分支：`cursor/replace-contact-email-f675`
+提交：`a4fbce712328cc8087819fb96edc0d08fdb705b0`
 
 ## 验收三句（原文，未改）
 
