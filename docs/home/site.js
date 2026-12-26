@@ -11,9 +11,9 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 
 /* 按访客的系统，把对的下载按钮排在前面 */
 {
-  const win = /Win/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent); root.dataset.os = win ? 'win' : 'mac';
+  const win = root.dataset.os === 'win';
   if (win) for (const [m, w] of [['.get [data-for="mac"]', '.get [data-for="win"]'], ['[data-card="mac"] .btn', '[data-card="win"] .btn']]) { $(m).classList.replace('btn--p', 'btn--d'); $(w).classList.replace('btn--d', 'btn--p'); }
-  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('已复制，发到电脑上打开'); } catch { toast(b.dataset.copy); } }));
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => { const url = new URL(b.dataset.copy, 'https://kimidance.com').href; try { await navigator.clipboard.writeText(url); toast('已复制，发到电脑上打开'); } catch { toast(url); } }));
 }
 
 /* 首屏 */
@@ -136,17 +136,23 @@ if (!calm) {
   function syncPill() {
     pill.setAttribute('aria-expanded', mq.matches ? (box.classList.contains('open') ? 'true' : 'false') : (box.classList.contains('folded') ? 'false' : 'true'));
   }
+  function syncMode() {
+    if (mq.matches) box.classList.remove('folded');
+    else box.classList.remove('open');
+    syncPill();
+  }
   fold.addEventListener('click', function () {
     if (mq.matches) { box.classList.remove('open'); }
     else { box.classList.add('folded'); }
     syncPill(); pill.focus();
   });
   pill.addEventListener('click', function () {
-    if (mq.matches) { box.classList.toggle('open'); }
+    if (mq.matches) { box.classList.remove('folded'); box.classList.toggle('open'); }
     else { box.classList.remove('folded'); }
     syncPill();
   });
   window.addEventListener('scroll', check, { passive: true });
   window.addEventListener('resize', check);
-  check(); syncPill();
+  mq.addEventListener('change', syncMode);
+  check(); syncMode();
 })();

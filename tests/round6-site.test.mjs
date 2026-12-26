@@ -53,7 +53,8 @@ test('template page names the exported shot table without binding an internal fi
 test('landscape phones keep the copy-download entry and a bounded support sheet', async () => {
   const homeCss = await read('docs/home/site.css')
   const support = await read('src/components/wechat-support.css')
-  assert.match(homeCss, /\.only-phone/)
+  assert.match(homeCss, /html\[data-os="copy"\] \.btn\[data-copy\] \{ display: inline-flex \}/)
+  assert.match(homeCss, /html\[data-os="copy"\] \.get \[data-for\], html\[data-os="copy"\] \.cards \.btn \{ display: none \}/)
   assert.match(homeCss, /\.wx-pill-mob/)
   assert.match(support, /max-height: calc\(100dvh - 8px\)/)
   assert.match(support, /wechat-panel-body/)

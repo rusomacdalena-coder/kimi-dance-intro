@@ -40,4 +40,7 @@ test('homepage support QR stays hidden until the price section, then sits under 
   assert.match(css, /\.wx-float \{[^}]*top: 82px/)
   assert.match(js, /getElementById\('price'\)/)
   assert.match(js, /r\.top < window\.innerHeight \* 0\.6/)
+  assert.match(js, /mq\.addEventListener\('change', syncMode\)/)
+  assert.match(js, /box\.classList\.remove\('folded'\)/)
+  assert.doesNotMatch(js, /root\.dataset\.os = win \? 'win' : 'mac'/)
 })

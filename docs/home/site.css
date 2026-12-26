@@ -74,6 +74,10 @@ img, video { display: block; max-width: 100%; height: auto }
 .lead { margin-top: 18px; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink2) }
 .get { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px }
 html[data-os="win"] .get [data-for="win"] { order: -1 }
+html[data-os="copy"] .get [data-for], html[data-os="copy"] .cards .btn { display: none }
+html[data-os="copy"] .get .only-phone, html[data-os="copy"] .btn[data-copy] { display: inline-flex }
+html[data-os="copy"] .only-desk { display: none }
+html[data-os="copy"] .only-phone { display: revert }
 .note { margin-top: 20px; font-size: 14px; color: var(--ink3) }
 .tag { position: absolute; z-index: 2; top: calc(100vh - 66px); right: var(--pad); display: flex; align-items: center; gap: 4px; padding: 0 3px 0 14px; border-radius: 13px; background: rgba(13, 12, 10, .7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 14px; line-height: 42px; color: var(--ink2) }
 .tag span::before { content: ""; display: inline-block; width: 10px; height: 8px; margin-right: 8px; border-radius: 2px; background: var(--amber) }
@@ -189,15 +193,19 @@ html[data-os="win"] [data-card="win"] { order: -1 }
 .foot-wx { display: grid; grid-template-columns: 116px auto; gap: 20px; align-items: center } .foot-wx img { border-radius: 12px } .foot-wx b { display: block; font-size: 15px; color: var(--ink2) }
 .toast { position: fixed; z-index: 40; left: 50%; bottom: 32px; padding: 12px 20px; border-radius: 12px; background: var(--cream); color: var(--black); font-size: 15px; line-height: 22px; font-weight: 600; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); translate: -50% 90px; opacity: 0; visibility: hidden; transition: translate 380ms var(--spring), opacity 200ms ease, visibility 0s 380ms } .toast.on { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s }
 
+/* 三列样例在约 1209 宽才放得下，不够时先把人物筛选改到稿纸上方 */
+@media (max-width: 1208px) {
+  .desk { grid-template-columns: 220px calc(var(--c) * 16 + 2px); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--c) * 16 + 1px) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
+}
 /* 平板 */
 @media (max-width: 1100px) {
-  .desk { grid-template-columns: 220px calc(var(--c) * 16 + 2px); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--c) * 16 + 1px) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
   .soft-in { grid-template-columns: minmax(0, 1fr); gap: 36px } .soft ol { grid-template-columns: repeat(3, minmax(0, 1fr)) } .faq-in { grid-template-columns: minmax(0, 1fr) } .price-in { gap: 40px 48px } .down { padding-bottom: 0 } .maw { position: static; display: block; height: 440px; margin: 10px -70px -72px auto }
 }
 @media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } }
 /* 手机 */
 @media (max-width: 680px) {
-  :root { --pad: 20px } .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards .btn { display: none }
+  :root { --pad: 20px } .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk { display: none }
+  html[data-os="mac"] .only-phone, html[data-os="win"] .only-phone, html[data-os="mac"] .btn.only-phone, html[data-os="win"] .btn.only-phone { display: none }
   html { scroll-padding-top: 70px } .nav { height: 58px; gap: 12px } .nav nav { display: none } .mk, .word { height: 30px }
   .reel { height: 290vh } .hero { padding-top: 92px } .hero h1 { font-size: clamp(26px, 8vw, 46px) } .lead { margin-top: 12px; font-size: 16px; line-height: 26px } .get { margin-top: 20px } .note { margin-top: 14px } .tag { top: calc(100svh - 58px); font-size: 13px } .half { top: 92px }
   .paper { --c: calc((100vw - 41px) / 12); --r: calc(var(--c) + 9px); --fs: calc(var(--c) * .62); padding-bottom: 110px } .paper-top { display: grid; margin-bottom: 24px } .seg { justify-self: start }
@@ -321,7 +329,7 @@ html[data-os="win"] [data-card="win"] { order: -1 }
   .wx-float .wx-pill { display: inline-flex; position: relative }
   .wx-float.open .wx-card { display: grid }
   .wx-pill-desk { display: none } .wx-pill-mob { display: inline }
-  .wx-float.folded .wx-card { display: none }
+  .wx-float.folded:not(.open) .wx-card { display: none }
   .price-compare { grid-template-columns: minmax(0, 1fr); padding: 18px 20px }
   .faq-side { position: static; gap: 18px }
   .faq-wx { grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 14px; padding: 16px }
