@@ -61,16 +61,15 @@ test('copy fallback stays in the current section and retry can hide it', async (
   assert.doesNotMatch(js, /请手动复制下面的地址/)
 })
 
-test('price uses yuan units and keeps the conversion copy', async () => {
+test('public pages keep pricing in the client', async () => {
   const home = await read('docs/index.html')
   const js = await read('docs/home/site.js')
-  assert.match(home, /拆 1 分钟，/)
-  assert.match(home, /1 元。/)
-  assert.match(home, /共 160 元/)
-  assert.match(home, /1 元是 10 积分/)
-  assert.match(js, /共 ' \+ t \+ ' 元'/)
-  assert.doesNotMatch(home, /1 块钱/)
-  assert.doesNotMatch(home, /¥160/)
+  const llms = await read('docs/llms.txt')
+  const download = await read('docs/download/index.html')
+  for (const page of [home, download, llms]) {
+    assert.doesNotMatch(page, /#price|id="price"|data-calc|\d+\s*元|[¥￥]\s*\d|"price"\s*:/)
+  }
+  assert.doesNotMatch(js, /data-calc|data-sum|#price/)
   assert.match(home, /台词不经 AI 改写/)
   assert.match(home, /语音识别的错字可能存在，投稿前请人工核对/)
 })

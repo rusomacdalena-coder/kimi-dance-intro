@@ -42,17 +42,15 @@ test('about redirect lands on the homepage usage note, and 404 is noindex', asyn
   assert.doesNotMatch(notFound, /https:\/\/kimidance\.com\/404\//)
 })
 
-test('homepage exposes a mobile menu, copy fallback, and design-draft price', async () => {
+test('homepage exposes a mobile menu, copy fallback, and trial details', async () => {
   const home = await read('docs/index.html')
   const js = await read('docs/home/site.js')
   const css = await read('docs/home/site.css')
 
   assert.match(home, /data-menu/)
   assert.match(home, /data-copy-fallback/)
-  assert.match(home, /共 160 元/)
-  assert.match(home, /拆 1 分钟，/)
-  assert.match(home, /1 元。/)
-  assert.match(home, /公测中。注册送 100 积分，够拆 10 分钟视频/)
+  assert.match(home, /注册送 100 积分，够拆 10 分钟视频/)
+  assert.match(home, /具体费用在客户端查看/)
   assert.doesNotMatch(home, /邀请码/)
   assert.match(js, /复制失败，请手动复制这个地址/)
   assert.match(js, /data-copy-again/)

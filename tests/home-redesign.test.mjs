@@ -52,7 +52,7 @@ test('inner pages share the homepage nav labels and download button', async () =
     const html = await readFile(new URL(path, import.meta.url), 'utf8')
     assert.match(html, /aria-label="主导航"/)
     assert.match(html, />样例</)
-    assert.match(html, />价格</)
+    assert.doesNotMatch(html, />价格<|#price/)
     assert.match(html, />案例</)
     assert.match(html, />常见问题</)
     assert.match(html, /class="btn btn--s" href="\/download\/">下载</)
