@@ -11,7 +11,7 @@
 - 用户已拿到：否。
 - 2026-12-26：已修（未发版、用户未拿到）：v0.6.0 官网分钟口径、四处 UX、DESIGN.md。分支 `cursor/v060-website-minutes-ux-c866`。提交 `6e29c390820867b8f71ec4742f78aec3af1091e4`。进度补记另提一次。
 - 2026-12-26：开工核对。文件说：`main` 在 `99df6df`（已合并 PR #17、PR #19）。实况：`main` 在 `ec7c25e`（已合并 PR #20，v0.6.0 分钟口径已进 main）。
-- 2026-12-26：已修（未发版、用户未拿到）：首页稿纸改成一字一格，手机镜头卡片不再盖住剧本。分支 `cursor/manuscript-grid-align-7949`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 hash 待补。
+- 2026-12-26：已修（未发版、用户未拿到）：首页稿纸改成一字一格，手机镜头卡片不再盖住剧本。分支 `cursor/manuscript-grid-align-7949`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `f05e66537075baf6ee4fae81111142ad92b678e6`。
 
 ## 已定决策
 

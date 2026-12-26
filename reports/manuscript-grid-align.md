@@ -25,6 +25,10 @@
 - 无头 Chrome 打开构建后的首页：360 / 375 / 390 / 412 / 1440 宽度下，格子内字形无跨线，镜头卡片不与正文重叠，控制台 0 错误，横向溢出 0。回退字体 `WenQuanYi Micro Hei` 下同样无跨线。
 - 截图：`/opt/cursor/artifacts/manuscript-360.png`、`manuscript-390.png`、`manuscript-390-scrolled-viewport.png`、`manuscript-1440.png`。
 
+## 提交
+
+- 功能提交：`f05e66537075baf6ee4fae81111142ad92b678e6`
+
 ## 未做
 
 - 未合并 `main`。
