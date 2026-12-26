@@ -90,6 +90,7 @@ html[data-os="copy"] .down-more { display: grid; gap: 20px; justify-items: start
 .nogl .film { display: none } .nogl .stage::before { content: ""; position: absolute; inset: 0; background: url(/home/img/reel-still.webp) 72% 100% / cover no-repeat; opacity: calc(1 - var(--m, 0) * 1.5) } .film:active { cursor: grabbing } .bite { pointer-events: none }
 .hero { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: clamp(112px, 17vh, 176px) var(--pad) 0; pointer-events: none }
 .hero > * { pointer-events: auto } .hero h1, .hero p { pointer-events: none }
+.hero h1, .hero h1 *, .hero .lead { -webkit-user-select: none; user-select: none }
 .hero h1 { font-size: clamp(38px, 5.1vw, 72px); line-height: 1.22 }
 .hero h1 span { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em } .hero h1 b { display: block; font-weight: inherit }
 .lead { margin-top: 18px; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink2) }
