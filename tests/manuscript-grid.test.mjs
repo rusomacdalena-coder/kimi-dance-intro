@@ -15,6 +15,7 @@ test('manuscript sheet uses one cell per character and keeps shot cards off the 
   assert.doesNotMatch(home, /积分/)
   assert.match(css, /\.sheet \.ch/)
   assert.match(css, /grid-template-columns: repeat\(var\(--cols\)/)
+  assert.match(css, /align-content: start/)
   assert.match(css, /outline: 1px solid var\(--g\)/)
   assert.doesNotMatch(css, /letter-spacing: calc\(var\(--c\) - var\(--fs\)\)/)
   assert.match(css, /\.peek \{ position: relative; top: auto; z-index: 1;/)

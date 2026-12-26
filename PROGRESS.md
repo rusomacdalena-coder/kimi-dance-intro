@@ -12,6 +12,7 @@
 - 2026-12-26：已修（未发版、用户未拿到）：v0.6.0 官网分钟口径、四处 UX、DESIGN.md。分支 `cursor/v060-website-minutes-ux-c866`。提交 `6e29c390820867b8f71ec4742f78aec3af1091e4`。进度补记另提一次。
 - 2026-12-26：开工核对。文件说：`main` 在 `99df6df`（已合并 PR #17、PR #19）。实况：`main` 在 `ec7c25e`（已合并 PR #20，v0.6.0 分钟口径已进 main）。
 - 2026-12-26：已修（未发版、用户未拿到）：首页稿纸改成一字一格，手机镜头卡片不再盖住剧本。分支 `cursor/manuscript-grid-align-7949`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `f05e66537075baf6ee4fae81111142ad92b678e6`。
+- 2026-12-26：已修（未发版、用户未拿到）：人物筛选后稿纸行被预留高度拉开。`.sheet` 与 `.sheet p` 改为 `align-content: start`。提交 hash 待补。
 
 ## 已定决策
 
@@ -27,6 +28,7 @@
 - 2026-12-26：首页 Design Tokens 锁在 `public/home/site.css` 的 `:root`，说明书在仓库根目录 `DESIGN.md`。理由：首页主样式就是这份静态 CSS，不是 `src/styles/site.css`。
 - 2026-12-26：稿纸对齐不再靠 `letter-spacing: calc(var(--c) - var(--fs))` 去凑格子。每个汉字和标点单独占一个 `.ch` 格子，场号 `1-1` 占两格。理由：字宽、回退字体和手机字号调整都会让字距方案漂出格线。
 - 2026-12-26：手机宽度下镜头卡片改为 `position: relative; top: auto`，不再吸顶。理由：吸顶卡片会盖住稿纸正文；只改 `position` 而不清掉桌面留下的 `top: 104px`，相对定位仍会把卡片下移盖住第一行。
+- 2026-12-26：稿纸网格使用 `align-content: start`。理由：人物筛选会把 `.sheet` 的 `minHeight` 锁在未筛选高度；默认 stretch 会把剩下的台词行拉开。
 
 ## 试过但失败的路
 

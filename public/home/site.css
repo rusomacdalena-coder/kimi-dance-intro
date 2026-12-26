@@ -120,9 +120,9 @@ html[data-os="copy"] .only-phone { display: revert }
 .frame b:nth-of-type(3) { left: -9px; bottom: -9px; border-right: 0; border-top: 0; border-bottom-left-radius: var(--radius-sm)} .frame b:nth-of-type(4) { right: -9px; bottom: -9px; border-left: 0; border-top: 0; border-bottom-right-radius: var(--radius-sm)}
 .peek figcaption { display: flex; justify-content: space-between; margin-top: 20px; font-size: 14px; color: #6a5a43 } .peek figcaption b { color: var(--black) }
 /* 每个字占一格：格子由网格本身画出，不靠字距去凑 */
-.sheet { --g: rgba(164, 92, 28, .3); position: relative; z-index: 0; display: grid; gap: var(--gap); width: calc(var(--cols) * var(--c));
+.sheet { --g: rgba(164, 92, 28, .3); position: relative; z-index: 0; display: grid; align-content: start; align-items: start; gap: var(--gap); width: calc(var(--cols) * var(--c));
   font: 400 var(--fs)/1 var(--script); letter-spacing: 0; color: #2b2015; font-kerning: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
-.sheet p { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: var(--gap); margin: 0; padding: 0; cursor: default }
+.sheet p { display: grid; align-content: start; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: var(--gap); margin: 0; padding: 0; cursor: default }
 .sheet .ch { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: auto; min-width: 0; aspect-ratio: 1 / 1;
   outline: 1px solid var(--g); outline-offset: -1px; font: inherit; font-size: var(--fs); line-height: 1; letter-spacing: 0; overflow: hidden }
 .sheet .ch2 { grid-column: span 2; aspect-ratio: 2 / 1; letter-spacing: 1px }
