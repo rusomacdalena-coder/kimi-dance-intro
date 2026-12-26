@@ -1,0 +1,10 @@
+/* 避免拖选页面文案。保留手动复制下载链接和校验命令的备用入口。 */
+html, body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, [data-manual-copy] {
+  -webkit-user-select: text;
+  user-select: text;
+}
