@@ -22,11 +22,21 @@
     --border: 36 6% 16%;
     --input: 30 8% 12%;
     --ring: 36 62% 62%;
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    /* Editorial extras */
+    /* Editorial extras — 与 DESIGN.md 锁定色板一致 */
     --warm-glow: 30 60% 12%;
     --cream: 38 42% 90%;
+    --bg-dark: #0e0d0b;
+    --bg-dark-2: #141311;
+    --paper: #f4ede2;
+    --gold: #e2b368;
+    --white: #f5efe6;
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+    --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+    --radius-xs: 4px; --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-pill: 999px;
+    --fs-display: clamp(36px, 4.4vw, 64px); --fs-h2: clamp(32px, 4vw, 52px); --fs-h3: 22px;
+    --fs-body: 16px; --fs-sm: 14px; --fs-caption: 12px; --fs-mono: 13px;
   }
 }
 
@@ -39,8 +49,8 @@
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
       'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
       sans-serif;
-    background: #0d0c0a;
-    color: #f5f1ea;
+    background: #0e0d0b;
+    color: #f5efe6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

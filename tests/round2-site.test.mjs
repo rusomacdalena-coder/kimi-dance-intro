@@ -48,7 +48,7 @@ test('homepage exposes a mobile menu, copy fallback, and trial details', async (
   const css = await read('docs/home/site.css')
 
   assert.match(home, /先看拆出来的效果/)
-  assert.match(home, /免费试拆 6 分钟/)
+  assert.match(home, /免费试拆 10 分钟/)
   assert.match(home, /data-copy/)
   assert.doesNotMatch(home, /邀请码/)
   assert.match(js, /已复制，发到电脑上打开/)

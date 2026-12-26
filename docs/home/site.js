@@ -36,8 +36,13 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   const late = setTimeout(() => { st.quick = true; rise(0); }, 1500);
   st.film.load('/home/img/', innerWidth * devicePixelRatio > 1500).then(() => { clearTimeout(late); if (!st.quick) reel.classList.add('cut'); reel.classList.add('ready'); st.begin(); rise(1000); wake(); });
   // 顶栏的颜色跟着底下的颜色走；「放进来的是视频，」在吃胶片那一段出现
-  const bar = () => { const y = st.y, top = 34, r = paper.getBoundingClientRect(), q = price.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top) || (q.top < top && q.bottom > top);
-    nav.classList.toggle('mix', !calm && y > 1.72 && y < 2.29); nav.classList.toggle('on', y >= 2.29 || (calm && scrollY > 24)); nav.classList.toggle('ink', cream);
+  const bar = () => { const y = st.y;
+    const probe = 34;
+    let theme = 'dark';
+    document.querySelectorAll('section[data-theme], footer[data-theme]').forEach((sec) => { const b = sec.getBoundingClientRect(); if (b.top <= probe && b.bottom > probe) theme = sec.dataset.theme; });
+    const cream = theme === 'light' || theme === 'gold';
+    nav.dataset.theme = theme;
+    nav.classList.toggle('mix', !calm && y > 1.72 && y < 2.29); nav.classList.toggle('on', y >= 2.29 || (calm && scrollY > 24) || theme !== 'dark' || scrollY > 24); nav.classList.toggle('ink', cream);
     for (const e of words) { const b = e.getBoundingClientRect(); e.style.opacity = calm ? '' : Math.min(1, Math.max(0, (b.bottom - 58) / 70)); } tag.style.opacity = calm ? '' : Math.max(0, 1 - y * 5); tag.style.visibility = !calm && y > .2 ? 'hidden' : '';
     const o = calm ? 0 : Math.min(1, Math.max(0, (y - .92) / .16)) * (1 - Math.min(1, Math.max(0, (y - 1.78) / .12))); half.style.opacity = o; half.style.visibility = o > 0 ? 'visible' : 'hidden'; half.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, (y - .92) / .2))) * 26}px)`; };
   addEventListener('scroll', () => { if (!live) st.y = where(); bar(); }, { passive: true }); addEventListener('resize', bar); bar();
@@ -131,7 +136,16 @@ if (!calm) {
   }
   function check() {
     var r = price.getBoundingClientRect();
-    setShown(r.top < window.innerHeight * 0.6);
+    var foot = document.querySelector('[data-foot-wx]');
+    var faqWx = document.querySelector('[data-faq-wx]');
+    var inView = function (el) {
+      if (!el) return false;
+      var b = el.getBoundingClientRect();
+      return b.top < window.innerHeight && b.bottom > 0;
+    };
+    var otherQr = inView(foot) || inView(faqWx);
+    setShown(r.top < window.innerHeight * 0.6 && !otherQr);
+    box.classList.toggle('hide-for-foot', otherQr);
   }
   function syncPill() {
     pill.setAttribute('aria-expanded', mq.matches ? (box.classList.contains('open') ? 'true' : 'false') : (box.classList.contains('folded') ? 'false' : 'true'));
@@ -154,5 +168,10 @@ if (!calm) {
   window.addEventListener('scroll', check, { passive: true });
   window.addEventListener('resize', check);
   mq.addEventListener('change', syncMode);
+  var footWx = document.querySelector('[data-foot-wx]');
+  var faqWx = document.querySelector('[data-faq-wx]');
+  if (footWx) new IntersectionObserver(check, { threshold: 0.01 }).observe(footWx);
+  if (faqWx) new IntersectionObserver(check, { threshold: 0.01 }).observe(faqWx);
+  if (mq.matches) { box.classList.remove('open'); box.classList.add('folded'); }
   check(); syncMode();
 })();

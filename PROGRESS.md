@@ -3,11 +3,13 @@
 ## 当前状态
 
 - 2026-12-26：仓库根目录原先没有 `PROGRESS.md`。本次以 `git log` 与工作区实物为准开工。文件说：无交接本。实况：`main` 在 `b49c19a`（已合并 PR #16）。
+- 2026-12-26：开工核对。文件说：`main` 在 `b49c19a`（PR #16），首页 v4 未发版。实况：`main` 在 `99df6df`（已合并 PR #17 首页 v4、PR #19 双端下载 0.6.0）。`src/lib/downloads.mjs` 已是 macOS / Windows 0.6.0 及对应 SHA-256。
 - 已修（未发版、用户未拿到）：首页换成 Oliver 拍板的 v4 高保真稿。分支 `cursor/homepage-v4-bb8f`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `1c1c40f859a6028ebb5d97e627414eb75ee55302`。
 - 已修（未发版、用户未拿到）：按 PR #17 Codex 审查修了 4 处：复制下载链接改回绝对地址；下载按钮按平台而不是宽度切换；样例三列在 1208px 以下先收起人物筛选；客服挂件跨 680px 断点时清掉错误的 folded/open 状态。提交 `12a4ced95ddd8ac0bae10a14d777c75b92065b67`。
 - 已修（未发版、用户未拿到）：首页三步演示视频和封面已换成 5 积分/分钟版本。`public/home/clip/demo.mp4`、`public/home/clip/demo.webp` 及对应 `docs/home/clip/` 文件。提交 `558a6777f7d858ccfebebd4a1ca7bd5f5dea2fb9`。
 - 已发版：否。本分支只开 PR，不合并 `main`。
 - 用户已拿到：否。
+- 2026-12-26：已修（未发版、用户未拿到）：v0.6.0 官网分钟口径、四处 UX、DESIGN.md。分支 `cursor/v060-website-minutes-ux-c866`。提交 `6e29c390820867b8f71ec4742f78aec3af1091e4`。进度补记另提一次。
 
 ## 已定决策
 
@@ -18,6 +20,9 @@
 - 2026-12-26：思源宋体子集按 v4 标题和剧本文案重裁。理由：旧 `title.woff2` / `script.woff2` 缺「何」「沈」「曼」等字。完整字库来自 SIL OFL 的 Source Han Serif SC 2.003。
 - 2026-12-26：首页下载动作继续按 `data-os` 判断，不按视口宽度判断。理由：iPad 和横屏手机即使宽于 680px 也不能直接装桌面安装包；窄窗口里的 Mac / Windows 仍应看到安装包按钮。
 - 2026-12-26：首页演示视频改用 Oliver 拍板的 5 积分/分钟版本。`demo.mp4` SHA-256 `e71a80b14828f38265d63088f90b4c61ecc1bc9c02514f8340b7ebf3f44f7326`，`demo.webp` SHA-256 `a6d4a694779695e334bbf0ada90482313bc57e38ce4d8738e43e8a6ce61d6cbe`。理由：旧片画面仍是 10 积分/分钟。
+- 2026-12-26：对外文案统一为「分钟 / 时长」，全站不出现「积分」。新用户注册试拆 10 分钟；加客服 Lydia 再送 10 分钟；加油包 ¥15 / 30 分钟、¥50 / 100 分钟、永久有效。理由：v0.6.0 产品口径。
+- 2026-12-26：本 PR 不改 `src/lib/downloads.mjs` 里现有 0.6.0 安装包 URL / SHA-256，只在文件顶部留 TODO，合并前由人工再核对。理由：任务要求保留当前可点链接，等桌面端发版时再落入最终包。
+- 2026-12-26：首页 Design Tokens 锁在 `public/home/site.css` 的 `:root`，说明书在仓库根目录 `DESIGN.md`。理由：首页主样式就是这份静态 CSS，不是 `src/styles/site.css`。
 
 ## 试过但失败的路
 

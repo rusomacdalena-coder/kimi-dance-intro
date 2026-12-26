@@ -3,15 +3,25 @@
 @font-face { font-family: "KD Script"; font-weight: 400; font-display: swap; src: url(/home/font/script.woff2) format("woff2") }
 
 :root {
-  --bg: #0d0c0a;
-  --bg2: #151310;
+  --bg-dark: #0e0d0b;
+  --bg-dark-2: #141311;
+  --paper: #f4ede2;
+  --gold: #e2b368;
+  --white: #f5efe6;
+  --bg: #0e0d0b;
+  --bg2: #141311;
   --line: #2a2825;
-  --ink: #f5f1ea;
+  --ink: #f5efe6;
   --ink2: #c9c1b5;
   --ink3: #9b9389;
-  --cream: #f1e8d8;
+  --cream: #f4ede2;
   --black: #17130d;
-  --amber: #dcaa62;
+  --amber: #e2b368;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --radius-xs: 4px; --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-pill: 999px;
+  --fs-display: clamp(36px, 4.4vw, 64px); --fs-h2: clamp(32px, 4vw, 52px); --fs-h3: 22px;
+  --fs-body: 16px; --fs-sm: 14px; --fs-caption: 12px; --fs-mono: 13px;
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --spring: cubic-bezier(.34, 1.56, .64, 1);

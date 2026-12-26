@@ -1,3 +1,4 @@
+// TODO before merging v0.6.0: update version, size, url, and sha256 for macOS & Windows 0.6.0 installers
 // 首页和下载页共用的安装包数据。改版本时只改这一处。
 export const MAC_VERSION = '0.6.0'
 export const WIN_VERSION = '0.6.0'

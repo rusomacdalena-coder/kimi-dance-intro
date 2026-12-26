@@ -29,7 +29,7 @@ const softwareApplication = {
 
 const title = '积米律动｜把任何片子，直接拆成剧本和分镜'
 const description =
-  '积米律动是 AI 拉片工具。把任何片子，直接拆成剧本和分镜。短剧、漫剧、影视长片都能拆，自动出文学剧本、分镜速查表和叙事节奏分析。台词不经 AI 改写，免费试拆 6 分钟。支持 Mac 和 Windows。'
+  '积米律动是 AI 拉片工具。把任何片子，直接拆成剧本和分镜。短剧、漫剧、影视长片都能拆，自动出文学剧本、分镜速查表和叙事节奏分析。台词不经 AI 改写，免费试拆 10 分钟。支持 Mac 和 Windows。'
 const canonical = 'https://kimidance.com/'
 const ogImage = 'https://kimidance.com/home/img/og.jpg'
 ---
@@ -81,11 +81,11 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 <main>
 
 <!-- 首屏：胶片 → 被积米鲨吃掉 → 屏幕变成稿纸。动画在 stage.js -->
-<section class="reel" id="top" data-reel>
+<section class="reel" id="top" data-reel data-theme="dark">
   <div class="stage" aria-hidden="true"><canvas class="film" data-film></canvas><canvas class="bite" data-bite></canvas></div>
   <div class="hero">
     <h1><span><b>把任何片子，</b></span><span><b>直接拆成剧本和分镜</b></span></h1>
-    <p class="lead">短剧、漫剧、影视长片都能拆。<br class="only-phone">自动出文学剧本、分镜速查表和叙事节奏分析，台词不经 AI 改写，下载即免费试拆 6 分钟</p>
+    <p class="lead">短剧、漫剧、影视长片都能拆。<br class="only-phone">自动出文学剧本、分镜速查表和叙事节奏分析，台词不经 AI 改写，下载即免费试拆 10 分钟</p>
     <div class="get" data-get>
       <a class="btn btn--p" data-for="mac" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a>
       <a class="btn btn--d" data-for="win" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a>
@@ -97,7 +97,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 </section>
 
 <!-- 稿纸：导出效果，真人短剧 / AI 漫剧 两套演示片段 -->
-<section class="paper" id="sample">
+<section class="paper" id="sample" data-theme="light">
   <div class="wrap">
     <div class="paper-top">
       <h2><span class="sr">扔进去一部片子，</span>拆出来的就是剧本、分镜表和节奏分析</h2>
@@ -141,29 +141,51 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
         <table>
           <thead><tr><th scope="col">镜头</th><th scope="col">时间</th><th scope="col">景别</th><th scope="col">运镜</th><th scope="col">画面</th><th scope="col">台词</th><th scope="col">情绪</th><th scope="col">叙事功能</th></tr></thead>
           <tbody>
-          <tr><th scope="row"><img data-src="/home/img/reel-city.webp" width="40" height="71" alt="" loading="lazy">001</th><td class="t">00:00<br>00:04</td><td>全景</td><td>固定</td><td>会议室长桌两侧坐满董事</td><td></td><td>紧张</td><td>钩子</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">002</th><td class="t">00:04<br>00:08</td><td>近景</td><td>推</td><td>沈曼把股权转让协议推到顾沉面前</td><td>沈曼：这份协议，今天必须签。</td><td>强硬</td><td>冲突</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-girl.webp" width="40" height="71" alt="" loading="lazy">003</th><td class="t">00:08<br>00:12</td><td>近景</td><td>固定</td><td>顾沉按住协议，抬头看沈曼</td><td>顾沉：董事会还没表决，你没有资格替我签。</td><td>对抗</td><td>冲突</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-city.webp" width="40" height="71" alt="" loading="lazy">004</th><td class="t">00:12<br>00:16</td><td>特写</td><td>推</td><td>手机屏幕上的转账记录</td><td>沈曼：你名下的账户，上周转走了八千万。</td><td>逼问</td><td>升级</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">005</th><td class="t">00:16<br>00:20</td><td>近景</td><td>固定</td><td>顾沉看着手机屏幕</td><td>顾沉：那是项目款，不是我私人拿走的。</td><td>辩解</td><td>对抗</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-girl.webp" width="40" height="71" alt="" loading="lazy">006</th><td class="t">00:20<br>00:24</td><td>中景</td><td>移</td><td>助理站到桌边，手里拿着文件夹</td><td>助理：顾总，财务已经把流水送到法务了。</td><td>紧张</td><td>升级</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">007</th><td class="t">00:24<br>00:28</td><td>近景</td><td>固定</td><td>顾沉站起来，把协议推回去</td><td>顾沉：要查就当众查。查清楚之前，这份协议我不签。</td><td>坚定</td><td>对抗</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-city.webp" width="40" height="71" alt="" loading="lazy">008</th><td class="t">00:28<br>00:33</td><td>近景</td><td>固定</td><td>沈曼靠在椅背上，看着顾沉</td><td>沈曼：你以为拖到明天，董事会还会站在你这边？</td><td>施压</td><td>冲突</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-girl.webp" width="40" height="71" alt="" loading="lazy">009</th><td class="t">00:33<br>00:37</td><td>中景</td><td>固定</td><td>会议室的门被敲响，助理回头</td><td></td><td>意外</td><td>转折</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">010</th><td class="t">00:37<br>00:41</td><td>近景</td><td>固定</td><td>顾沉抬手，示意门口的人先等</td><td>先别开门，让他把话说完。</td><td>克制</td><td>悬念</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-city.webp" width="40" height="71" alt="" loading="lazy">001</th><td class="t">00:00–00:04</td><td>全景</td><td>固定</td><td>会议室长桌两侧坐满董事</td><td></td><td>紧张</td><td>钩子</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">002</th><td class="t">00:04–00:08</td><td>近景</td><td>推</td><td>沈曼把股权转让协议推到顾沉面前</td><td>沈曼：这份协议，今天必须签。</td><td>强硬</td><td>冲突</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-girl.webp" width="40" height="71" alt="" loading="lazy">003</th><td class="t">00:08–00:12</td><td>近景</td><td>固定</td><td>顾沉按住协议，抬头看沈曼</td><td>顾沉：董事会还没表决，你没有资格替我签。</td><td>对抗</td><td>冲突</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-city.webp" width="40" height="71" alt="" loading="lazy">004</th><td class="t">00:12–00:16</td><td>特写</td><td>推</td><td>手机屏幕上的转账记录</td><td>沈曼：你名下的账户，上周转走了八千万。</td><td>逼问</td><td>升级</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">005</th><td class="t">00:16–00:20</td><td>近景</td><td>固定</td><td>顾沉看着手机屏幕</td><td>顾沉：那是项目款，不是我私人拿走的。</td><td>辩解</td><td>对抗</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-girl.webp" width="40" height="71" alt="" loading="lazy">006</th><td class="t">00:20–00:24</td><td>中景</td><td>移</td><td>助理站到桌边，手里拿着文件夹</td><td>助理：顾总，财务已经把流水送到法务了。</td><td>紧张</td><td>升级</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">007</th><td class="t">00:24–00:28</td><td>近景</td><td>固定</td><td>顾沉站起来，把协议推回去</td><td>顾沉：要查就当众查。查清楚之前，这份协议我不签。</td><td>坚定</td><td>对抗</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-city.webp" width="40" height="71" alt="" loading="lazy">008</th><td class="t">00:28–00:33</td><td>近景</td><td>固定</td><td>沈曼靠在椅背上，看着顾沉</td><td>沈曼：你以为拖到明天，董事会还会站在你这边？</td><td>施压</td><td>冲突</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-girl.webp" width="40" height="71" alt="" loading="lazy">009</th><td class="t">00:33–00:37</td><td>中景</td><td>固定</td><td>会议室的门被敲响，助理回头</td><td></td><td>意外</td><td>转折</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-couple.webp" width="40" height="71" alt="" loading="lazy">010</th><td class="t">00:37–00:41</td><td>近景</td><td>固定</td><td>顾沉抬手，示意门口的人先等</td><td>先别开门，让他把话说完。</td><td>克制</td><td>悬念</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="rhythm" id="p-rhythm-live" role="tabpanel" aria-labelledby="t-rhythm-live" hidden>
-        <ol class="rh-list">
-        <li><span class="rh-t">00:00–00:04</span><b>开场</b><span>第一个镜头交代会议室和在座的董事，冲突还没开始</span></li>
-        <li><span class="rh-t">00:04–00:12</span><b>冲突出现</b><span>沈曼要求当天签协议，顾沉拒绝，双方立场在两句台词里说清</span></li>
-        <li><span class="rh-t">00:12–00:24</span><b>冲突升级</b><span>沈曼拿出转账记录，助理说流水已送到法务，争执从签不签变成查账</span></li>
-        <li><span class="rh-t">00:24–00:33</span><b>正面对抗</b><span>顾沉推回协议，要求当众查账；沈曼用董事会施压</span></li>
-        <li><span class="rh-t">00:33–00:41</span><b>悬念收尾</b><span>门外有人敲门，这一段停在门口，冲突没有结束</span></li>
-        </ol>
-        <p class="rh-sum">这一段以近景对峙为主，两个特写分别落在协议和转账记录上。冲突从签字开始，经过查账升级，结尾用敲门留下悬念</p>
+        <div class="rh-grid">
+          <div class="rh-main">
+            <ol class="rh-list">
+            <li><span class="rh-t">00:00–00:04</span><b>开场</b><span>第一个镜头交代会议室和在座的董事，冲突还没开始</span></li>
+            <li><span class="rh-t">00:04–00:12</span><b>冲突出现</b><span>沈曼要求当天签协议，顾沉拒绝，双方立场在两句台词里说清</span></li>
+            <li><span class="rh-t">00:12–00:24</span><b>冲突升级</b><span>沈曼拿出转账记录，助理说流水已送到法务，争执从签不签变成查账</span></li>
+            <li><span class="rh-t">00:24–00:33</span><b>正面对抗</b><span>顾沉推回协议，要求当众查账；沈曼用董事会施压</span></li>
+            <li><span class="rh-t">00:33–00:41</span><b>悬念收尾</b><span>门外有人敲门，这一段停在门口，冲突没有结束</span></li>
+            </ol>
+            <div class="rh-bars" aria-label="冲突强度">
+              <div class="rh-bar" style="--h: 22%"><i></i><span>开场</span></div>
+              <div class="rh-bar" style="--h: 42%"><i></i><span>冲突出现</span></div>
+              <div class="rh-bar" style="--h: 64%"><i></i><span>冲突升级</span></div>
+              <div class="rh-bar" style="--h: 88%"><i></i><span>正面对抗</span></div>
+              <div class="rh-bar" style="--h: 56%"><i></i><span>悬念收尾</span></div>
+            </div>
+            <p class="rh-sum">这一段以近景对峙为主，两个特写分别落在协议和转账记录上。冲突从签字开始，经过查账升级，结尾用敲门留下悬念</p>
+          </div>
+          <aside class="rh-card">
+            <h3>本段结构速览</h3>
+            <dl>
+              <div><dt>总时长</dt><dd>约 41 秒</dd></div>
+              <div><dt>镜头数</dt><dd>10</dd></div>
+              <div><dt>角色数</dt><dd>3</dd></div>
+              <div><dt>核心冲突转折点</dt><dd>转账记录把争执从签协议推进到当众查账</dd></div>
+              <div><dt>镜头语言总结</dt><dd>近景对峙为主，特写落在协议和转账记录上</dd></div>
+              <div><dt>适用参考场景</dt><dd>都市情感短剧的开场对峙与悬念收束</dd></div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </div>
 
@@ -205,29 +227,51 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
         <table>
           <thead><tr><th scope="col">镜头</th><th scope="col">时间</th><th scope="col">景别</th><th scope="col">运镜</th><th scope="col">画面</th><th scope="col">台词</th><th scope="col">情绪</th><th scope="col">叙事功能</th></tr></thead>
           <tbody>
-          <tr><th scope="row"><img data-src="/home/img/reel-frontier.webp" width="40" height="71" alt="" loading="lazy">001</th><td class="t">00:00<br>00:04</td><td>全景</td><td>固定</td><td>山门前，两名弟子拦住陆尘</td><td></td><td>压迫</td><td>钩子</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-luopan.webp" width="40" height="71" alt="" loading="lazy">002</th><td class="t">00:04<br>00:08</td><td>中景</td><td>固定</td><td>执事站在台阶上，低头看陆尘</td><td>执事：外门弟子，没有资格进内门试炼。</td><td>轻蔑</td><td>冲突</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-immortal.webp" width="40" height="71" alt="" loading="lazy">003</th><td class="t">00:08<br>00:12</td><td>近景</td><td>推</td><td>陆尘抬头看向山门</td><td>陆尘：三年前你们把我的名册划掉了。今天我自己来取。</td><td>不甘</td><td>对抗</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-fox.webp" width="40" height="71" alt="" loading="lazy">004</th><td class="t">00:12<br>00:16</td><td>特写</td><td>固定</td><td>一道光落在台阶上</td><td>执事：再往前一步，就按门规处置。</td><td>威胁</td><td>升级</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-frontier.webp" width="40" height="71" alt="" loading="lazy">005</th><td class="t">00:16<br>00:20</td><td>近景</td><td>固定</td><td>陆尘向前迈了一步</td><td>陆尘：门规写的是实力，不是出身。</td><td>坚定</td><td>对抗</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-koi.webp" width="40" height="71" alt="" loading="lazy">006</th><td class="t">00:20<br>00:24</td><td>中景</td><td>移</td><td>旁边的弟子低声说话</td><td>弟子：他身上没有灵力，拦他做什么。</td><td>轻视</td><td>铺垫</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-immortal.webp" width="40" height="71" alt="" loading="lazy">007</th><td class="t">00:24<br>00:29</td><td>特写</td><td>推</td><td>陆尘掌心亮起一道光</td><td></td><td>震惊</td><td>反转</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-fox.webp" width="40" height="71" alt="" loading="lazy">008</th><td class="t">00:29<br>00:33</td><td>全景</td><td>拉</td><td>台阶上的禁制裂开</td><td>执事：这不可能。你的灵根三年前就被废了。</td><td>震惊</td><td>反转</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-luopan.webp" width="40" height="71" alt="" loading="lazy">009</th><td class="t">00:33<br>00:37</td><td>近景</td><td>固定</td><td>陆尘看着执事</td><td>陆尘：废掉的是你们记下的那一页。</td><td>冷静</td><td>反击</td></tr>
-          <tr><th scope="row"><img data-src="/home/img/reel-frontier.webp" width="40" height="71" alt="" loading="lazy">010</th><td class="t">00:37<br>00:41</td><td>全景</td><td>固定</td><td>山门后亮起灯光</td><td>钟响了，里面的人已经知道了。</td><td>紧张</td><td>悬念</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-frontier.webp" width="40" height="71" alt="" loading="lazy">001</th><td class="t">00:00–00:04</td><td>全景</td><td>固定</td><td>山门前，两名弟子拦住陆尘</td><td></td><td>压迫</td><td>钩子</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-luopan.webp" width="40" height="71" alt="" loading="lazy">002</th><td class="t">00:04–00:08</td><td>中景</td><td>固定</td><td>执事站在台阶上，低头看陆尘</td><td>执事：外门弟子，没有资格进内门试炼。</td><td>轻蔑</td><td>冲突</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-immortal.webp" width="40" height="71" alt="" loading="lazy">003</th><td class="t">00:08–00:12</td><td>近景</td><td>推</td><td>陆尘抬头看向山门</td><td>陆尘：三年前你们把我的名册划掉了。今天我自己来取。</td><td>不甘</td><td>对抗</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-fox.webp" width="40" height="71" alt="" loading="lazy">004</th><td class="t">00:12–00:16</td><td>特写</td><td>固定</td><td>一道光落在台阶上</td><td>执事：再往前一步，就按门规处置。</td><td>威胁</td><td>升级</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-frontier.webp" width="40" height="71" alt="" loading="lazy">005</th><td class="t">00:16–00:20</td><td>近景</td><td>固定</td><td>陆尘向前迈了一步</td><td>陆尘：门规写的是实力，不是出身。</td><td>坚定</td><td>对抗</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-koi.webp" width="40" height="71" alt="" loading="lazy">006</th><td class="t">00:20–00:24</td><td>中景</td><td>移</td><td>旁边的弟子低声说话</td><td>弟子：他身上没有灵力，拦他做什么。</td><td>轻视</td><td>铺垫</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-immortal.webp" width="40" height="71" alt="" loading="lazy">007</th><td class="t">00:24–00:29</td><td>特写</td><td>推</td><td>陆尘掌心亮起一道光</td><td></td><td>震惊</td><td>反转</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-fox.webp" width="40" height="71" alt="" loading="lazy">008</th><td class="t">00:29–00:33</td><td>全景</td><td>拉</td><td>台阶上的禁制裂开</td><td>执事：这不可能。你的灵根三年前就被废了。</td><td>震惊</td><td>反转</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-luopan.webp" width="40" height="71" alt="" loading="lazy">009</th><td class="t">00:33–00:37</td><td>近景</td><td>固定</td><td>陆尘看着执事</td><td>陆尘：废掉的是你们记下的那一页。</td><td>冷静</td><td>反击</td></tr>
+          <tr><th scope="row"><img data-src="/home/img/reel-frontier.webp" width="40" height="71" alt="" loading="lazy">010</th><td class="t">00:37–00:41</td><td>全景</td><td>固定</td><td>山门后亮起灯光</td><td>钟响了，里面的人已经知道了。</td><td>紧张</td><td>悬念</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="rhythm" id="p-rhythm-comic" role="tabpanel" aria-labelledby="t-rhythm-comic" hidden>
-        <ol class="rh-list">
-        <li><span class="rh-t">00:00–00:04</span><b>开场</b><span>第一个镜头交代山门和拦路的弟子，主角被挡在台阶下</span></li>
-        <li><span class="rh-t">00:04–00:12</span><b>冲突出现</b><span>执事以外门弟子为由拒绝陆尘，陆尘说出三年前名册被划掉</span></li>
-        <li><span class="rh-t">00:12–00:24</span><b>冲突升级</b><span>执事用门规威胁，旁边的弟子看不起陆尘，压低主角的处境</span></li>
-        <li><span class="rh-t">00:24–00:37</span><b>反转</b><span>陆尘掌心发光，禁制裂开，执事发现他的灵根没有被废</span></li>
-        <li><span class="rh-t">00:37–00:41</span><b>悬念收尾</b><span>山门后钟响，这一段停在门内的人知道了这件事</span></li>
-        </ol>
-        <p class="rh-sum">这一段先压低主角：被拦、被威胁、被看不起。第 7 个镜头开始反转，主角亮出实力。结尾用钟声留下悬念</p>
+        <div class="rh-grid">
+          <div class="rh-main">
+            <ol class="rh-list">
+            <li><span class="rh-t">00:00–00:04</span><b>开场</b><span>第一个镜头交代山门和拦路的弟子，主角被挡在台阶下</span></li>
+            <li><span class="rh-t">00:04–00:12</span><b>冲突出现</b><span>执事以外门弟子为由拒绝陆尘，陆尘说出三年前名册被划掉</span></li>
+            <li><span class="rh-t">00:12–00:24</span><b>冲突升级</b><span>执事用门规威胁，旁边的弟子看不起陆尘，压低主角的处境</span></li>
+            <li><span class="rh-t">00:24–00:37</span><b>正面对抗</b><span>陆尘掌心发光，禁制裂开，执事发现他的灵根没有被废</span></li>
+            <li><span class="rh-t">00:37–00:41</span><b>悬念收尾</b><span>山门后钟响，这一段停在门内的人知道了这件事</span></li>
+            </ol>
+            <div class="rh-bars" aria-label="冲突强度">
+              <div class="rh-bar" style="--h: 24%"><i></i><span>开场</span></div>
+              <div class="rh-bar" style="--h: 46%"><i></i><span>冲突出现</span></div>
+              <div class="rh-bar" style="--h: 62%"><i></i><span>冲突升级</span></div>
+              <div class="rh-bar" style="--h: 90%"><i></i><span>正面对抗</span></div>
+              <div class="rh-bar" style="--h: 58%"><i></i><span>悬念收尾</span></div>
+            </div>
+            <p class="rh-sum">这一段先压低主角：被拦、被威胁、被看不起。第 7 个镜头开始反转，主角亮出实力。结尾用钟声留下悬念</p>
+          </div>
+          <aside class="rh-card">
+            <h3>本段结构速览</h3>
+            <dl>
+              <div><dt>总时长</dt><dd>约 41 秒</dd></div>
+              <div><dt>镜头数</dt><dd>10</dd></div>
+              <div><dt>角色数</dt><dd>3</dd></div>
+              <div><dt>核心冲突转折点</dt><dd>掌心发光、禁制裂开，执事发现灵根并未被废</dd></div>
+              <div><dt>镜头语言总结</dt><dd>先压低主角处境，再用特写和全景完成反转</dd></div>
+              <div><dt>适用参考场景</dt><dd>玄幻漫剧的逆袭反转与悬念收束</dd></div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </div>
 
@@ -236,7 +280,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 </section>
 
 <!-- 软件演示 -->
-<section class="soft">
+<section class="soft" data-theme="dark">
   <div class="wrap soft-in">
     <div class="soft-say">
       <h2><span>选好片子，</span><span>三步就能拆完</span></h2>
@@ -255,10 +299,10 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 </section>
 
 <!-- 价格 -->
-<section class="price" id="price">
+<section class="price" id="price" data-theme="gold">
   <div class="wrap">
     <h2>价格</h2>
-    <p class="price-lead">先免费试拆 6 分钟，觉得顺手再充。所有会员均为一次性付费，不自动续费</p>
+    <p class="price-lead">先免费试拆 10 分钟，觉得顺手再充。所有会员均为一次性付费，不自动续费</p>
     <div class="plans">
       <div class="plan">
         <h3>个人月卡</h3>
@@ -267,6 +311,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
         <p class="plan-unit">约 ¥0.20/分钟</p>
         <p class="plan-dramas">约拆 3 部百分钟短剧，平均不到 ¥20/部</p>
         <ul><li>一次性付费，不自动续费</li><li>当月分钟数到期清零</li></ul>
+        <a class="btn btn--d plan-cta" href="#download">下载桌面端开通</a>
       </div>
       <div class="plan plan--rec">
         <p class="plan-badge">推荐</p>
@@ -276,6 +321,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
         <p class="plan-unit">约 ¥0.15/分钟</p>
         <p class="plan-dramas">约拆 10 部百分钟短剧，平均 ¥15/部</p>
         <ul><li>一次性付费，不自动续费</li><li>当月分钟数到期清零</li></ul>
+        <a class="btn btn--p plan-cta" href="#download">立即下载试用</a>
       </div>
       <div class="plan">
         <h3>创始年卡</h3>
@@ -284,6 +330,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
         <p class="plan-unit">共 6,000 分钟/年，约 ¥0.10/分钟</p>
         <p class="plan-dramas">全年约拆 60 部百分钟短剧，平均 ¥10/部</p>
         <ul><li>一次性付费，不自动续费</li><li>当月分钟数到期清零</li></ul>
+        <a class="btn btn--d plan-cta" href="#download">下载桌面端开通</a>
       </div>
     </div>
     <div class="price-compare">
@@ -293,25 +340,24 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
     <div class="addons">
       <div class="addon">
         <h3>免费试拆</h3>
-        <p class="addon-price"><b>¥0</b><span>6 分钟</span></p>
-        <p>60 积分，邮箱激活即领，30 天有效</p>
+        <p class="addon-price"><b>¥0</b><span>10 分钟</span></p>
+        <p>注册即送 10 分钟，邮箱激活即领</p>
       </div>
       <div class="addon addon--pack">
         <h3>按量加油包</h3>
-        <p class="addon-price"><b>¥15</b><span>30 分钟（150 积分）</span><b>¥50</b><span>100 分钟（500 积分）</span></p>
-        <p>5 积分/分钟 = ¥0.50/分钟，永不过期</p>
+        <p class="addon-price"><b>¥15</b><span>/ 30 分钟</span><b>¥50</b><span>/ 100 分钟</span></p>
+        <p>永久有效</p>
       </div>
     </div>
     <div class="price-notes">
-      <p>老用户按量单价由 10 积分/分钟降至 5 积分/分钟，原有余额自动翻倍</p>
-      <p>未完成的任务冻结积分全额退回，已完成的照常扣费</p>
+      <p>未完成的任务冻结时长全额退回，已完成的照常扣减</p>
       <p>选好片子就显示要花多少，点了开始才扣。同时用的人多时任务会排队，请稍等</p>
     </div>
   </div>
 </section>
 
 <!-- 案例 -->
-<section class="cases" id="cases">
+<section class="cases" id="cases" data-theme="dark">
   <div class="wrap">
     <div class="cases-top"><h2><span>已经拆过六部片子，</span><br><span>一共 13087 个镜头。</span></h2><p><i class="hole"></i>一个齿孔是 25 个镜头</p></div>
     <ul>
@@ -326,7 +372,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 </section>
 
 <!-- 常见问题 -->
-<section class="faq" id="faq">
+<section class="faq" id="faq" data-theme="light">
   <div class="wrap faq-in">
     <div class="faq-side">
       <h2>常见问题</h2>
@@ -334,7 +380,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
         <img src="/home/img/wechat.svg" width="132" height="132" alt="微信客服 Lydia 二维码">
         <div>
           <b>没找到你想问的？直接找人聊</b>
-          <p>微信扫一扫，加客服 Lydia。使用中遇到问题直接问，新用户加客服可领 50 积分</p>
+          <p>微信扫一扫，加客服 Lydia。使用中遇到问题直接问，新用户加客服再领 10 分钟</p>
         </div>
       </aside>
     </div>
@@ -350,7 +396,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 </section>
 
 <!-- 下载 -->
-<section class="down" id="download" data-down>
+<section class="down" id="download" data-down data-theme="dark">
   <div class="wrap down-in">
     <h2><span>下载桌面端</span></h2>
     <div class="cards">
@@ -365,14 +411,14 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 
 </main>
 
-<footer class="foot">
+<footer class="foot" data-theme="dark">
   <div class="wrap foot-in">
     <div class="foot-law" id="about">
       <h2>使用须知</h2>
       <p>积米律动是一个拉片学习工具。你上传的视频，版权属于原作者或版权方；拆出来的剧本和分镜表，仅供个人学习、研究和教学参考，请勿用于商业发行、署名投稿或任何侵犯原作品权利的用途。使用本工具即表示你已了解并同意以上说明。</p>
       <p class="foot-links"><a href="/what-is-ai-lapian/">什么是拉片</a><a href="/cases/">案例库</a><a href="/download/">下载</a><a href="mailto:oliver@kimidance.com">oliver@kimidance.com</a></p>
     </div>
-    <div class="foot-wx"><img src="/home/img/wechat.svg" width="116" height="116" alt="微信客服二维码"><p><b>有问题直接找人</b>微信扫一扫，加客服 Lydia。<br>使用中遇到问题可以直接问，新用户加客服可领 50 积分</p></div>
+    <div class="foot-wx" data-foot-wx><img src="/home/img/wechat.svg" width="116" height="116" alt="微信客服二维码"><p><b>有问题直接找人</b>微信扫一扫，加客服 Lydia。<br>使用中遇到问题可以直接问，新用户加客服再领 10 分钟</p></div>
   </div>
 </footer>
 
@@ -383,7 +429,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
     <button type="button" class="wx-fold" data-wx-fold aria-label="收起客服二维码">收起</button>
     <img src="/home/img/wechat.svg" width="116" height="116" alt="微信客服 Lydia 二维码">
     <b>有问题直接找人</b>
-    <span>微信扫客服 Lydia<br>新用户领 50 积分</span>
+    <span>微信扫客服 Lydia<br>新用户再领 10 分钟</span>
   </div>
   <button type="button" class="wx-pill" data-wx-pill aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h14v9H8.5L5 16.5v-3H3z"/></svg><span class="wx-pill-desk">客服微信</span><span class="wx-pill-mob">扫码找客服</span></button>
 </aside>

@@ -4,11 +4,11 @@ import test from 'node:test'
 
 const read = path => readFile(new URL('../' + path, import.meta.url))
 
-test('电脑端直接展示微信客服二维码及新用户积分提示', async () => {
+test('电脑端直接展示微信客服二维码及新用户时长提示', async () => {
   const html = (await read('docs/index.html')).toString()
   assert.match(html, /data-wx-float/)
   assert.match(html, /微信客服 Lydia 二维码/)
-  assert.match(html, /新用户领 50 积分/)
+  assert.match(html, /新用户再领 10 分钟/)
   assert.match(html, /class="faq-wx"/)
   assert.match(html, /class="foot-wx"/)
 })
