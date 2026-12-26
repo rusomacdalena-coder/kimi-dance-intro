@@ -65,7 +65,7 @@ test('inner pages share the homepage nav labels and download button', async () =
 
   const download = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
   const cases = await readFile(new URL('../docs/cases/index.html', import.meta.url), 'utf8')
-  assert.match(download, /公测中。注册送 100 积分，够拆 10 分钟视频/)
+  assert.match(download, /公测中。注册送 10 分钟，够拆约 5 集短剧/)
   assert.doesNotMatch(download, /邀请码/)
   assert.match(cases, /下载客户端/)
   assert.doesNotMatch(cases, /申请邀请码/)

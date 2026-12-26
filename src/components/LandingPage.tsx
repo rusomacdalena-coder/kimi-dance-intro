@@ -105,7 +105,7 @@ function Hero() {
             </a>
           </div>
           <p className="mt-4 text-xs md:text-sm text-muted-foreground">
-            公测中 · 注册赠 100 积分 · ¥1 / 视频分钟 · 任务开始前先看费用预估
+            公测中 · 注册送 10 分钟 · 任务开始前先看费用预估
           </p>
         </div>
         <div>

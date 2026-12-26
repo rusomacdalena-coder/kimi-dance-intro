@@ -32,8 +32,8 @@ test('homepage menu keeps dark text on the cream open panel and overlay follows 
   const ink = css.match(/--ink:\s*(#[0-9a-fA-F]{6})/)
 
   assert.ok(black && ink, 'menu colors must stay readable from the built CSS')
-  const lightOnDark = contrastRatio(hexRgb(ink[1]), hexRgb('#0d0c0a'))
-  const darkOnCream = contrastRatio(hexRgb(black[1]), hexRgb('#f1e8d8'))
+  const lightOnDark = contrastRatio(hexRgb(ink[1]), hexRgb('#0e0d0b'))
+  const darkOnCream = contrastRatio(hexRgb(black[1]), hexRgb('#f4ede2'))
   assert.ok(darkOnCream >= 4.5, `ink menu text contrast ${darkOnCream.toFixed(2)}`)
   assert.ok(lightOnDark >= 4.5, `dark menu text contrast ${lightOnDark.toFixed(2)}`)
   assert.match(css, /\.nav\.ink \{ color: var\(--black\) \}/)
