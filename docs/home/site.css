@@ -11,6 +11,10 @@
   --spring: cubic-bezier(.34, 1.56, .64, 1); --expo: cubic-bezier(.16, 1, .3, 1);
   --pad: max(24px, calc((100vw - clamp(1200px, 72vw, 1400px)) / 2));
 }
+/* 侧边留出客服按钮宽度、右边距和点击间隙，已有的页面边距不重复计算。 */
+:root { --support-inset: 160px }
+@media (max-width: 1365px) { :root { --support-inset: 80px } }
+@media (max-width: 760px) { :root { --support-inset: 72px } }
 * { box-sizing: border-box; min-width: 0 }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100% }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip }
@@ -25,7 +29,12 @@ img, video { display: block; max-width: 100%; height: auto }
 [hidden] { display: none !important }
 .wrap { padding-inline: var(--pad) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.only-phone, .btn.only-phone { display: none }
+/* 窗口宽度只决定排版。手机、平板和不支持的系统可复制电脑下载页链接。 */
+.narrow-break, .copy-note, .btn[data-copy] { display: none }
+html[data-os="copy"] .desktop-note, html[data-os="copy"] .get a, html[data-os="copy"] .cards { display: none }
+html[data-os="copy"] .copy-note { display: inline }
+html[data-os="copy"] .btn[data-copy] { display: inline-flex }
+html[data-os="copy"] .down-more { display: grid; gap: 20px; justify-items: start }
 
 /* 按钮：三档，和软件里的一样有厚度 */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 24px; border: 0; border-radius: 12px; font: 600 16px/20px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 260ms var(--spring), box-shadow 160ms ease, background-color 120ms ease }
@@ -67,7 +76,7 @@ img, video { display: block; max-width: 100%; height: auto }
 .nav.ink .btn--s { background: var(--black); color: var(--cream); box-shadow: none }
 .nav-menu { display: none; flex: none; height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(255, 240, 216, .1); color: inherit; font: 600 14px/38px var(--sans); white-space: nowrap; cursor: pointer }
 .nav.ink .nav-menu { background: rgba(23, 19, 13, .08) }
-.copy-fallback { display: grid; gap: 10px; margin-top: 16px; max-width: 28rem }
+.copy-fallback { margin-right: max(0px, var(--support-inset) - var(--pad)); display: grid; gap: 10px; margin-top: 16px; max-width: 28rem }
 .copy-fallback[hidden] { display: none !important }
 .copy-fallback p { font-size: 14px; line-height: 22px; color: var(--ink2) }
 .copy-fallback input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--ink); font: 14px/22px var(--sans) }
@@ -99,12 +108,13 @@ html[data-os="win"] .get [data-for="win"] { order: -1 }
 .paper::before { content: ""; position: absolute; z-index: -1; inset: 16vh 0 0; background: var(--cream) }
 /* 稿纸的下边是一排齿孔，回到放映厅 */
 .paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 20px; background: radial-gradient(circle, transparent, transparent), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='20'%3E%3Crect x='10' width='26' height='20' rx='5' fill='%230d0c0a'/%3E%3C/svg%3E") 50% 0 / 46px 20px repeat-x }
+.paper-top, .paper-foot { margin-right: max(0px, var(--support-inset) - var(--pad)) }
 .paper-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px }
 .seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 104px; flex: none; padding: 4px; border-radius: 13px; background: rgba(23, 19, 13, .09) }
 .seg i { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 104px; border-radius: 10px; background: var(--black); transition: transform 380ms cubic-bezier(.34, 1.35, .64, 1) }
 .seg button { position: relative; height: 40px; border: 0; background: none; font: 600 15px/20px var(--sans); color: #6a5a43; cursor: pointer; transition: color 160ms ease }
 .seg button[aria-selected="true"] { color: var(--cream) } .seg:has(button:last-child[aria-selected="true"]) i { transform: translateX(104px) }
-.desk { display: grid; grid-template-columns: 286px calc(var(--c) * 20 + 2px) minmax(120px, 1fr); justify-content: space-between; gap: 0 clamp(28px, 4vw, 56px); align-items: start }
+.desk { display: grid; grid-template-columns: 286px calc(var(--c) * 20 + 2px) minmax(max-content, 1fr); justify-content: space-between; gap: 0 clamp(28px, 4vw, 56px); align-items: start }
 .peek { position: sticky; top: 104px }
 .frame { position: relative; aspect-ratio: 9 / 15; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 24px 48px -20px rgba(60, 38, 8, .55) }
@@ -138,7 +148,7 @@ td.t { font: 500 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; c
 .paper-foot { max-width: 900px; margin-top: 40px; font-size: 14px; color: #6a5a43 }
 
 /* 软件演示 */
-.soft { padding-block: 130px 140px }
+.soft { padding-block: 130px 0 }
 .soft-in { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 64px; align-items: center }
 .soft ol { display: grid; gap: 6px; margin: 36px 0 0 -18px }
 .soft li button { position: relative; display: grid; gap: 4px; width: 100%; padding: 16px 18px 18px; border: 0; border-radius: 14px; background: none; text-align: left; color: var(--ink3); cursor: pointer; transition: color 200ms ease, background-color 200ms ease }
@@ -151,20 +161,6 @@ td.t { font: 500 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; c
 .win figcaption { margin-top: 14px; padding-right: 72px; font-size: 13px; line-height: 20px; text-align: right; color: var(--ink3) }
 @media (hover: none) { .win-hold { opacity: 1 } }
 
-/* 价格 */
-.price { padding-block: 104px 108px; background: linear-gradient(170deg, #efc47c, #dfa454 52%, #cf8c3b); color: var(--black) }
-.price h2 { font-size: clamp(46px, 8.6vw, 124px); line-height: 1.12; letter-spacing: -.01em }
-.price-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px 88px; margin-top: 60px; align-items: start }
-.field { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding-block: 14px 18px; font-size: 16px } .field output { font-weight: 600 } .field input { grid-column: 1 / -1 }
-input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 28px; margin: 0; background: none; cursor: grab } input[type="range"]:active { cursor: grabbing }
-input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--black) var(--v, 50%), rgba(23, 19, 13, .24) var(--v, 50%)) }
-input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--black) var(--v, 50%), rgba(23, 19, 13, .24) var(--v, 50%)) }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 28px; margin-top: -11px; border-radius: 9px; background: linear-gradient(180deg, #fffaf0, #f0e2c8); box-shadow: inset 0 1px 0 #fff, 0 3px 0 #7d5518, 0 8px 16px -4px rgba(80, 46, 4, .5); transition: transform 200ms var(--spring) } input[type="range"]:active::-webkit-slider-thumb { transform: translateY(2px) scale(.96) }
-input[type="range"]::-moz-range-thumb { width: 34px; height: 28px; border: 0; border-radius: 9px; background: linear-gradient(180deg, #fffaf0, #f0e2c8); box-shadow: inset 0 1px 0 #fff, 0 3px 0 #7d5518 }
-.price :focus-visible { outline-color: var(--black) }
-.sum { display: grid; grid-template-columns: minmax(5.5em, 1fr) auto; align-items: baseline; gap: 0 16px; margin-top: 12px; padding-top: 20px; border-top: 2px solid var(--black) } .sum span:first-child { white-space: nowrap } .sum b { font: 600 56px/1.15 var(--serif); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap } .sum span:last-child { grid-column: 1 / -1; text-align: right; font-size: 15px }
-.price dl { display: grid; gap: 28px } .price dt { font-size: 20px; line-height: 30px; font-weight: 700 } .price dd { margin-top: 4px; max-width: 30em; text-wrap: pretty }
-
 /* 案例 */
 .cases { padding-block: 130px 110px }
 .cases-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px } .cases-top p { display: flex; align-items: center; gap: 9px; flex: none; padding-bottom: 8px; font-size: 14px; color: var(--ink3) }
@@ -176,7 +172,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 28px; border: 0; bo
 
 /* 常见问题 */
 .faq { padding-block: 40px 130px }
-.faq-in { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px 64px; align-items: start }
+.faq-in { padding-right: max(var(--pad), var(--support-inset)); display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px 64px; align-items: start }
 details { border-bottom: 1px solid var(--line) } details:first-child { border-top: 1px solid var(--line) }
 summary { position: relative; padding: 20px 48px 20px 0; font-size: 18px; line-height: 28px; font-weight: 600; cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none }
 summary::after { content: ""; position: absolute; right: 8px; top: 27px; width: 14px; height: 14px; background: linear-gradient(var(--amber), var(--amber)) 50% / 14px 2px no-repeat, linear-gradient(var(--amber), var(--amber)) 50% / 2px 14px no-repeat; transition: rotate 320ms var(--spring) } details[open] summary::after { rotate: 135deg }
@@ -190,16 +186,22 @@ summary:hover { color: #fff3df } details p { max-width: 44em; padding: 0 48px 24
 .card h3 { font-size: 20px; line-height: 28px } .card p { margin-top: 4px; font-size: 15px; line-height: 25px; color: var(--ink2) } .card .btn { padding: 0 }
 html[data-os="win"] [data-card="win"] { order: -1 }
 .down-more { margin-top: 24px; font-size: 15px; color: var(--ink2) }
-.maw { position: absolute; right: calc(var(--pad) - 60px); bottom: -92px; height: min(690px, 104%, 47vw); width: auto; overflow: visible }
+/* 卡片宽 640px。用下载区实际宽度扣除常驻滚动条，给上唇留约 40px。 */
+@supports (width: 1cqw) {
+  .down { container-type: inline-size }
+  .maw { --down-width: 100cqw }
+}
+.maw { position: absolute; right: calc(var(--pad) - 60px); bottom: -92px; height: min(690px, 104%, 47vw, calc((var(--down-width, 100vw) - 2 * var(--pad) - 624px) * 1.115)); width: auto; overflow: visible }
 .jaw, .bait { transform-origin: 32px 63.451px } .jaw { transition: transform 320ms cubic-bezier(.5, 0, .75, 0) } .bait { transition: transform 320ms cubic-bezier(.5, 0, .75, 0) }
-.maw.bite .jaw, .maw.bite .bait { transform: scaleY(.02) }
+.maw.bite .jaw { transform: scaleY(.035) }
+.maw.bite .jaw-in, .maw.bite .bait { transform: scaleY(.012) }
 
 /* 页脚 */
 .foot { border-top: 1px solid var(--line); background: #0a0908; color: var(--ink3); font-size: 14px; line-height: 24px }
 .foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 88px; padding-block: 56px 64px } .foot h2 { font: 600 15px/24px var(--sans); color: var(--ink2); margin-bottom: 8px }
 .foot-law { max-width: 660px } .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; color: var(--ink2) } .foot-links a { text-decoration: none } .foot-links a:hover { text-decoration: underline }
 .foot-wx { display: grid; grid-template-columns: 116px auto; gap: 20px; align-items: center } .foot-wx img { border-radius: 12px } .foot-wx b { display: block; font-size: 15px; color: var(--ink2) }
-.toast { position: fixed; z-index: 40; left: 50%; bottom: 32px; padding: 12px 20px; border-radius: 12px; background: var(--cream); color: var(--black); font-size: 15px; line-height: 22px; font-weight: 600; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); translate: -50% 90px; opacity: 0; visibility: hidden; transition: translate 380ms var(--spring), opacity 200ms ease, visibility 0s 380ms } .toast.on { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s }
+.toast { pointer-events: none; width: max-content; max-width: calc(100% - 32px); position: fixed; z-index: 40; left: 50%; bottom: 32px; padding: 12px 20px; border-radius: 12px; background: var(--cream); color: var(--black); font-size: 15px; line-height: 22px; font-weight: 600; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); translate: -50% 90px; opacity: 0; visibility: hidden; transition: translate 380ms var(--spring), opacity 200ms ease, visibility 0s 380ms } .toast.on { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s }
 
 /* 三列样例在约 1209 宽才放得下，不够时先把人物筛选改到稿纸上方 */
 @media (max-width: 1208px) {
@@ -211,28 +213,45 @@ html[data-os="win"] [data-card="win"] { order: -1 }
 }
 /* 平板 */
 @media (max-width: 1100px) {
-  .soft-in { grid-template-columns: minmax(0, 1fr); gap: 36px } .soft ol { grid-template-columns: repeat(3, minmax(0, 1fr)) } .faq-in { grid-template-columns: minmax(0, 1fr) } .price-in { gap: 40px 48px } .down { padding-bottom: 0 } .maw { position: static; display: block; height: 440px; margin: 10px -70px -72px auto }
+  .soft-in { grid-template-columns: minmax(0, 1fr); gap: 36px } .soft ol { grid-template-columns: repeat(3, minmax(0, 1fr)) } .faq-in { grid-template-columns: minmax(0, 1fr) } .down { padding-bottom: 0 } .maw { position: static; display: block; height: 440px; margin: 10px -70px -72px auto }
 }
-@media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } .sum { grid-template-columns: minmax(0, 1fr); gap: 6px 0 } .sum b { font-size: 40px; text-align: left } .sum span:last-child { text-align: left } .cases li a { grid-template-areas: "n n n" "k s t" "h h h" } .cases li a > span { grid-area: k; justify-self: start } }
+@media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } .cases li a { grid-template-areas: "n n n" "k s t" "h h h" } .cases li a > span { grid-area: k; justify-self: start } }
 /* 手机 */
 @media (max-width: 680px) {
-  :root { --pad: 20px } .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards .btn { display: none }
+  :root { --pad: 20px } .narrow-break { display: inline }
+  .get a { padding-inline: 12px; font-size: 14px; gap: 6px }
+  .card .btn { justify-self: start; padding-inline: 12px; font-size: 15px }
+  .paper-top { margin-right: 0 }
   html { scroll-padding-top: 70px } .nav { height: 58px; gap: 10px } .nav-menu { display: inline-flex; align-items: center } .nav nav { display: none; position: absolute; top: 58px; left: 0; right: 0; flex-direction: column; gap: 4px; padding: 12px var(--pad) 16px; background: #0d0c0a; border-bottom: 1px solid rgba(255, 240, 216, .07) } .nav.menu-open nav { display: flex; min-height: calc(100dvh - 58px) } .nav.ink.menu-open nav { background: rgba(241, 232, 216, .96); color: var(--black) } .nav.ink.menu-open nav a:hover { background: rgba(23, 19, 13, .08) } .nav nav a { padding: 12px } .mk, .word { height: 30px }
   .reel { height: 290vh } .hero { padding-top: 92px } .hero h1 { font-size: clamp(26px, 8vw, 46px) } .lead { margin-top: 12px; font-size: 16px; line-height: 26px } .get { margin-top: 20px } .note { margin-top: 14px } .tag { top: calc(100svh - 58px); font-size: 13px } .half { top: 92px }
   .paper { --c: calc((100vw - 93px) / 12); --r: calc(var(--c) + 9px); --fs: calc(var(--c) * .62); padding-bottom: 110px } .paper-top { display: grid; margin-bottom: 24px } .seg { justify-self: start }
   .desk { grid-template-columns: minmax(0, 1fr); row-gap: 18px } .sheet { width: calc(var(--c) * 12 + 1px) } .peek { position: sticky; z-index: 2; top: 58px; display: flex; gap: 18px; align-items: center; margin-inline: -20px; padding: 14px 29px; background: linear-gradient(180deg, var(--cream) 82%, transparent) } .frame { width: 84px; aspect-ratio: 3 / 4; flex: none } .frame b { width: 14px; height: 14px; border-width: 2px } .peek figcaption { display: grid; margin: 0 }
   .cast { display: grid; gap: 8px } .cast div { margin-left: -4px } .cast button { height: 44px }
-  .soft { padding-block: 90px } .soft ol { grid-template-columns: minmax(0, 1fr); margin-top: 24px } .win { margin-inline: -8px; order: -1 } .soft-in { display: flex; flex-direction: column; align-items: stretch } .soft-say { display: contents } .soft-say h2 { order: -2 } .win video { border-radius: 12px }
-  .price { padding-block: 76px } .price h2 { font-size: 17vw } .price-in { grid-template-columns: minmax(0, 1fr); margin-top: 32px } .sum { grid-template-columns: minmax(0, 1fr); gap: 6px 0 } .sum b { font-size: 40px; text-align: left } .sum span:last-child { text-align: left }
+  .soft { padding-block: 90px 0 } .soft ol { grid-template-columns: minmax(0, 1fr); margin-top: 24px } .win { margin-inline: -8px; order: -1 } .soft-in { display: flex; flex-direction: column; align-items: stretch } .soft-say { display: contents } .soft-say h2 { order: -2 } .win video { border-radius: 12px }
   .cases { padding-block: 90px 70px } .cases-top { display: grid } .cases li a { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n n" "k k" "h h" "s t"; gap: 4px 14px; padding: 18px 64px 18px 18px } .cases li a > span { grid-area: k; justify-self: start } .cases li em { text-align: left } .holes { margin-block: 8px } .tag { right: calc(var(--pad) + 52px) }
-  .faq { padding-bottom: 90px } .faq-in { gap: 24px } summary { font-size: 17px } details p { padding-right: 52px }
-  .down { padding-block: 60px 0 } .cards { margin-top: 28px } .card { grid-template-columns: minmax(0, 1fr); padding: 20px } .down-more { display: grid; gap: 20px; justify-items: start } .copy-fallback.only-phone:not([hidden]) { display: grid } .maw { position: static; display: block; height: 320px; margin: 36px 0 -52px auto; transform: translateX(26px) }
+  .faq { padding-bottom: 90px } .faq-in { gap: 24px } summary { font-size: 17px } details p { padding-right: 0 }
+  .down { padding-block: 60px 0 } .cards { margin-top: 28px } .card { grid-template-columns: minmax(0, 1fr); padding: 20px } .down-more { display: grid; gap: 20px; justify-items: start } .maw { position: static; display: block; height: 320px; margin: 36px 0 -52px auto; transform: translateX(26px) }
   .foot-in { grid-template-columns: minmax(0, 1fr); padding-bottom: 128px } .foot-wx { grid-template-columns: 104px minmax(0, 1fr) }
 }
+@media (max-width: 760px) {
+  .cards { margin-right: calc(var(--support-inset) - var(--pad)) }
+}
+/* 横屏时首屏被固定，复制失败后的地址和重试按钮也要在一屏内可用。 */
+@media (max-height: 600px) {
+  .hero { padding-top: 76px }
+  .hero h1 { font-size: clamp(24px, 8vh, 38px); line-height: 1.14 }
+  .hero .lead { margin-top: 8px; font-size: 15px; line-height: 22px }
+  .hero .get, .hero .note { margin-top: 12px }
+  .hero:has(.copy-fallback:not([hidden])) :is(.lead, .get, .note) { display: none }
+  .hero .copy-fallback { margin-top: 12px; gap: 8px }
+}
+@media (min-width: 560px) and (max-height: 600px) {
+  .hero .copy-fallback { grid-template-columns: minmax(0, 1fr) auto }
+  .hero .copy-fallback p { grid-column: 1 / -1 }
+  .hero .copy-fallback button { height: 44px; font-size: 14px; padding: 0 12px }
+}
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk, .get a, .cards, .cards .btn { display: none }
-  .down-more { display: grid; gap: 20px; justify-items: start }
-  .copy-fallback.only-phone:not([hidden]) { display: grid }
+  .narrow-break { display: none }
   .tag { right: calc(var(--pad) + 56px) }
 }
 @media (prefers-reduced-motion: reduce) {

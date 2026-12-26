@@ -28,14 +28,24 @@ test('inner page menu button does not wrap at narrow widths', async () => {
   assert.match(css, /white-space:nowrap/)
 })
 
-test('price total stacks on narrow screens and keeps yuan units', async () => {
-  const css = await read('docs/home/site.css')
+test('homepage cards hide versions but retain size, platform, and official installer URLs', async () => {
   const home = await read('docs/index.html')
-  assert.match(css, /\.sum \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/)
-  assert.match(css, /\.sum span:first-child \{ white-space: nowrap \}/)
-  assert.match(home, /全部拆完/)
-  assert.match(home, /共 160 元/)
-  assert.match(home, /1 元是 10 积分/)
+  const { WIN_URL, MAC_URL, WIN_SIZE, MAC_SIZE } = await import('../src/lib/downloads.mjs')
+  for (const [platform, url, size] of [['win', WIN_URL, WIN_SIZE], ['mac', MAC_URL, MAC_SIZE]]) {
+    const card = home.split('data-card="' + platform + '"')[1]?.split('</a>')[0]
+    assert.ok(card?.includes('href="' + url + '"'))
+    assert.ok(card.includes(size))
+    assert.doesNotMatch(card.replace(/<[^>]+>/g, ''), /版本|\d+\.\d+\.\d+/)
+  }
+})
+
+test('download shark uses separate lip and play masks from the animated shark', async () => {
+  const home = await read('docs/index.html')
+  const { MARK } = await import('../docs/home/mark.js')
+  const shark = home.split('<svg class="maw"')[1]?.split('</svg>')[0]
+  assert.ok(shark?.includes('class="jaw" fill="#000" d="' + MARK.lips + '"'))
+  assert.ok(shark.includes('class="jaw jaw-in" fill="#000" d="' + MARK.play + '"'))
+  assert.ok(shark.includes('d="' + MARK.body + '"'))
 })
 
 test('template page names the exported shot table without binding an internal filename', async () => {
@@ -50,8 +60,8 @@ test('landscape phones keep the copy-download entry and a bounded support sheet'
   const homeCss = await read('docs/home/site.css')
   const support = await read('src/components/wechat-support.css')
   assert.match(homeCss, /orientation: landscape\) and \(max-height: 500px\) and \(pointer: coarse\)/)
-  assert.match(homeCss, /\.btn\.only-phone \{ display: inline-flex \}/)
-  assert.match(homeCss, /\.only-desk, \.get a, \.cards, \.cards \.btn \{ display: none \}/)
+  assert.match(homeCss, /html\[data-os="copy"\] \.btn\[data-copy\] \{ display: inline-flex \}/)
+  assert.match(homeCss, /html\[data-os="copy"\] \.get a, html\[data-os="copy"\] \.cards \{ display: none \}/)
   assert.match(homeCss, /\.down-more \{ display: grid; gap: 20px; justify-items: start \}/)
   assert.match(homeCss, /\.tag \{ right: calc\(var\(--pad\) \+ 56px\) \}/)
   assert.match(support, /max-height: calc\(100dvh - 8px\)/)

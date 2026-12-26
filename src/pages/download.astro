@@ -25,12 +25,6 @@ const softwareApp = {
   applicationCategory: 'MultimediaApplication',
   inLanguage: 'zh-CN',
   url: 'https://kimidance.com/download/',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'CNY',
-    description: '公测中，注册送 100 积分',
-  },
 }
 ---
 
@@ -152,11 +146,13 @@ const softwareApp = {
     Windows 那一段命令复制进去，按回车。看输出的 Hash 是否和本页写出的校验值一致。<strong>Windows 用户建议做一次</strong>。
   </p>
   <pre class="overflow-x-auto"><code># macOS（终端）
-shasum -a 256 ~/Downloads/{MAC_FILENAME}
+<span id="mac-check">shasum -a 256 ~/Downloads/{MAC_FILENAME}</span>
 # 应输出：{MAC_SHA256}</code></pre>
+  <button hidden type="button" class="copy-check" aria-controls="mac-check" aria-live="polite">复制 macOS 校验命令</button>
   <pre class="overflow-x-auto"><code># Windows（PowerShell）
-Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_FILENAME}"
+<span id="win-check">Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_FILENAME}"</span>
 # Hash 应为：{WIN_SHA256}</code></pre>
+  <button hidden type="button" class="copy-check" aria-controls="win-check" aria-live="polite">复制 Windows 校验命令</button>
   <p class="text-sm">
     PowerShell 输出的是大写，网页上是小写，<strong>大小写不影响</strong>，要逐位一致。有一位对不上，就无法确认安装包安全性，请暂停安装并联系官方客服。
   </p>
@@ -210,4 +206,36 @@ Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_FILENAME}"
     邮件联系 <a href="mailto:oliverzhu929598@gmail.com">oliverzhu929598@gmail.com</a
     >，注明系统版本和问题现象即可。
   </p>
+
+  <script>
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-check')) {
+      const command = document.getElementById(button.getAttribute('aria-controls') || '')
+      if (!command) continue
+      const label = button.textContent
+      let timer: number
+      button.hidden = false
+      button.addEventListener('click', async () => {
+        window.clearTimeout(timer)
+        try {
+          await navigator.clipboard.writeText(command.textContent || '')
+          command.removeAttribute('data-manual-copy')
+          button.textContent = '已复制校验命令'
+          timer = window.setTimeout(() => { button.textContent = label }, 2000)
+        } catch {
+          command.setAttribute('data-manual-copy', '')
+          button.textContent = '复制失败，请手动选中上方命令，或点击重试'
+        }
+      })
+    }
+  </script>
+
+  <style>
+    .copy-check {
+      color: var(--amber);
+      font-size: 14px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .copy-check:hover { text-decoration: underline; }
+  </style>
 </ArticleLayout>

@@ -229,8 +229,6 @@
   body:has(.brand-page) .brand-main,
   body:has(.brand-page) .brand-foot { padding-bottom: 96px; }
   body:has(.reel) .shots { margin-right: 56px; overflow-x: auto; }
-  body:has(.reel) .price-in,
-  body:has(.reel) .faq-in,
   body:has(.brand-page) .article-prose { padding-right: 52px; }
 }
 body:has(.nav.menu-open) .wechat-support { visibility: hidden; pointer-events: none; }

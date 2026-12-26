@@ -1,4 +1,4 @@
-// 官网的交互。首屏的镜头在 stage.js，这里管滚动、样例、演示视频、价格和下载
+// 官网的交互。首屏的镜头在 stage.js，这里管滚动、样例、演示视频和下载
 import { Stage } from './stage.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, EXPO = 'cubic-bezier(.16,1,.3,1)', PAUSE = 'M4 3h3v10H4zM9 3h3v10H9z', PLAY = 'M4.500 2.500 13 8l-8.500 5.500z';
@@ -7,21 +7,25 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 
 /* 按访客的系统，把对的下载按钮排在前面 */
 {
-  const win = /Win/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent); root.dataset.os = win ? 'win' : 'mac';
+  const win = root.dataset.os === 'win';
   if (win) for (const [m, w] of [['.get [data-for="mac"]', '.get [data-for="win"]'], ['[data-card="mac"] .btn', '[data-card="win"] .btn']]) { $(m).classList.replace('btn--p', 'btn--d'); $(w).classList.replace('btn--d', 'btn--p'); }
   const fallbacks = $$('[data-copy-fallback]');
   const nearestFallback = (from) => from?.closest('.hero, .down, [data-down]')?.querySelector('[data-copy-fallback]') || fallbacks[0];
   const showCopyResult = (ok, url, from) => {
     const current = nearestFallback(from);
-    toast(ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制这个地址');
+    if (ok) toast('已复制，发到电脑上打开');
+    else $('[data-toast]').classList.remove('on');
     fallbacks.forEach((box) => {
       const active = !ok && box === current;
       box.hidden = !active;
       const status = $('[data-copy-status]', box);
       const input = $('[data-copy-url]', box);
-      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败。请长按或选中这个地址，手动复制。';
+      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制这个地址。';
       if (input) input.value = url;
     });
+    if (ok && from.matches('[data-copy-again]')) {
+      current.closest('.hero, .down')?.querySelector('[data-copy]')?.focus({ preventScroll: true });
+    }
     if (!ok) {
       const input = $('[data-copy-url]', current);
       if (input) { input.focus(); input.select(); }
@@ -51,7 +55,7 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 
 /* 首屏 */
 {
-  const reel = $('[data-reel]'), film = $('[data-film]'), bite = $('[data-bite]'), nav = $('[data-nav]'), half = $('[data-half]'), paper = $('.paper'), price = $('.price'), words = $$('.hero h1 span, .hero > :not(h1)'), tag = $('.tag');
+  const reel = $('[data-reel]'), film = $('[data-film]'), bite = $('[data-bite]'), nav = $('[data-nav]'), half = $('[data-half]'), paper = $('.paper'), words = $$('.hero h1 span, .hero > :not(h1)'), tag = $('.tag');
   let seen = false; try { seen = sessionStorage.kd === '1'; sessionStorage.kd = '1'; } catch {}
   const st = new Stage({ film, bite, calm, quick: seen || scrollY > 40, onTag: (t) => { $('[data-tag]').textContent = t; } });
   if (!st.film.gl) reel.classList.add('nogl');
@@ -69,7 +73,7 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   const late = setTimeout(() => { st.quick = true; rise(0); }, 1500);
   st.film.load('/home/img/', innerWidth * devicePixelRatio > 1500).then(() => { clearTimeout(late); if (!st.quick) reel.classList.add('cut'); reel.classList.add('ready'); st.begin(); rise(1000); wake(); });
   // 顶栏的颜色跟着底下的颜色走；「放进来的是视频，」在吃胶片那一段出现
-  const bar = () => { const y = where(), top = 34, r = paper.getBoundingClientRect(), q = price.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top) || (q.top < top && q.bottom > top);
+  const bar = () => { const y = where(), top = 34, r = paper.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top);
     nav.classList.toggle('mix', !calm && y > 1.72 && y < 2.29); nav.classList.toggle('on', y >= 2.29 || (calm && scrollY > 24)); nav.classList.toggle('ink', cream);
     for (const e of words) { const b = e.getBoundingClientRect(); e.style.opacity = calm ? '' : Math.min(1, Math.max(0, (b.bottom - 58) / 70)); } tag.style.opacity = calm ? '' : Math.max(0, 1 - y * 5); tag.style.visibility = !calm && y > .2 ? 'hidden' : '';
     const o = calm ? 0 : Math.min(1, Math.max(0, (y - .92) / .16)) * (1 - Math.min(1, Math.max(0, (y - 1.78) / .12))); half.style.opacity = o; half.style.visibility = o > 0 ? 'visible' : 'hidden'; half.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, (y - .92) / .2))) * 26}px)`; };
@@ -109,12 +113,6 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!stop) go(); } else if (!v.paused) v.pause(); }, { threshold: .35 }).observe(v);
 }
 
-/* 价格：拖一拖就知道一部剧多少钱 */
-{
-  const e = $('#eps'), m = $('#mins'), sum = $('[data-sum]'), set = () => { for (const x of [e, m]) x.style.setProperty('--v', (x.value - x.min) / (x.max - x.min) * 100 + '%'); const t = e.value * m.value; $('[data-eps]').textContent = e.value + ' 集'; $('[data-mins]').textContent = m.value + ' 分钟'; sum.textContent = '共 ' + t + ' 元'; $('[data-pts]').textContent = `${t} 分钟，${t * 10} 积分`; };
-  $('[data-calc]').addEventListener('input', set); $('[data-calc]').addEventListener('submit', (x) => x.preventDefault()); set();
-}
-
 /* 案例：一个齿孔 25 个镜头，进到眼前时依次亮起来 */
 {
   const io = new IntersectionObserver((E) => E.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); if (!calm) [...e.target.children].forEach((b, i) => b.animate([{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: i * 5, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' })); }), { rootMargin: '0px 0px -8% 0px' });
@@ -131,5 +129,5 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 /* 大标题和主要内容进到眼前时轻轻升上来 */
 if (!calm) {
   const io = new IntersectionObserver((E) => E.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); if (e.boundingClientRect.top > innerHeight * .4) e.target.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: EXPO }); }));
-  $$('.soft h2, .soft ol, .win video, .price h2, .price-in > *, .cases h2, .faq h2, .faq details, .down h2, .card').forEach((n) => io.observe(n));
+  $$('.soft h2, .soft ol, .win video, .cases h2, .faq h2, .faq details, .down h2, .card').forEach((n) => io.observe(n));
 }
