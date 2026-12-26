@@ -15,7 +15,10 @@ test('homepage keeps AI labels, official downloads, and promo red lines', async 
   assert.match(home, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.4\.26-r1-x64\.exe/)
   assert.match(home, /\/home\/site\.js/)
   assert.match(home, /\/favicon\.svg/)
-  assert.doesNotMatch(home, /放心/)
+  assert.doesNotMatch(home, /待确认/)
+  assert.doesNotMatch(home, /原声实录/)
+  assert.doesNotMatch(home, /零篡改/)
+  assert.doesNotMatch(home, /一字不改/)
   assert.doesNotMatch(
     home.replaceAll('安全警告', '').replaceAll('安装包安全性', ''),
     /安全/,

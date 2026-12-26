@@ -45,7 +45,7 @@ test('用户浏览官网首页与价格区域 → 不再展示旧版「每分钟
   const llms = await read('docs/llms.txt')
   const js = await read('docs/home/site.js')
 
-  for (const page of [home, download, llms]) {
+  for (const page of [download, llms]) {
     assert.doesNotMatch(page, /每分钟 1 元/)
     assert.doesNotMatch(page, /拆 1 分钟/)
     assert.doesNotMatch(page, /#price|id="price"|data-calc/)
@@ -53,9 +53,14 @@ test('用户浏览官网首页与价格区域 → 不再展示旧版「每分钟
     assert.doesNotMatch(page, /[¥￥]\s*\d/)
   }
 
-  assert.doesNotMatch(home, />价格</)
-  assert.doesNotMatch(js, /data-calc|data-sum|#price/)
-  assert.match(home, /具体费用在客户端查看/)
+  assert.doesNotMatch(home, /每分钟 1 元/)
+  assert.doesNotMatch(home, /拆 1 分钟/)
+  assert.doesNotMatch(home, /data-calc/)
+  assert.match(home, /id="price"/)
+  assert.match(home, /¥59/)
+  assert.match(home, /¥149/)
+  assert.match(home, /¥599/)
+  assert.doesNotMatch(js, /data-calc|data-sum/)
   assert.match(llms, /具体费用在客户端查看/)
   assert.doesNotMatch(llms, /1 元 \/ 视频分钟/)
 })
@@ -67,8 +72,8 @@ test('核对 git diff 与 PR #12 合并前、PR #13、PR #15 → 确认无旧版
   const shared = await read('src/lib/downloads.mjs')
   const pauseReport = await read('reports/pause-downloads.md')
 
-  assert.match(home, /具体费用在客户端查看/)
-  assert.doesNotMatch(home, /id="price"|data-calc|每分钟 1 元/)
+  assert.match(home, /id="price"/)
+  assert.doesNotMatch(home, /data-calc|每分钟 1 元/)
   assert.match(home, /mailto:oliver@kimidance\.com/)
   assert.doesNotMatch(home, /oliverzhu929598@gmail\.com/)
   assert.match(download, /mailto:oliver@kimidance\.com/)

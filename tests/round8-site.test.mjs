@@ -8,7 +8,7 @@ test('sample filters stack before three columns overflow and mid-width support s
   const homeCss = await read('docs/home/site.css')
   const support = await read('src/components/wechat-support.css')
   assert.match(homeCss, /@media \(max-width: 1208px\)[\s\S]*\.cast \{ position: static; grid-column: 1 \/ -1; order: -1;/)
-  assert.match(homeCss, /@media \(width > 760px\) and \(max-width: 1365px\) \{\s*\.cases-top p \{ padding-right: 56px \}/)
+  assert.match(homeCss, /@media \(min-width: 1280px\) \{ #cases ul \{ padding-right: 124px \} \}/)
   assert.match(support, /body:is\(:has\(\.reel\), :has\(\.brand-page\)\) #wechat-toggle \{[\s\S]*width: 44px/)
   assert.match(support, /body:is\(:has\(\.reel\), :has\(\.brand-page\)\) \.wechat-toggle-label \{ display: none; \}/)
   assert.match(support, /body:has\(\.brand-page\) \.brand-main \{[\s\S]*padding-right: max\(var\(--pad\), 88px\)/)

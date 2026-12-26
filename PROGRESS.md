@@ -1,0 +1,24 @@
+# PROGRESS
+
+## 当前状态
+
+- 2026-12-26：仓库根目录原先没有 `PROGRESS.md`。本次以 `git log` 与工作区实物为准开工。文件说：无交接本。实况：`main` 在 `b49c19a`（已合并 PR #16）。
+- 已修（未发版、用户未拿到）：首页换成 Oliver 拍板的 v4 高保真稿。分支 `cursor/homepage-v4-bb8f`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `1c1c40f859a6028ebb5d97e627414eb75ee55302`。
+- 已修（未发版、用户未拿到）：按 PR #17 Codex 审查修了 4 处：复制下载链接改回绝对地址；下载按钮按平台而不是宽度切换；样例三列在 1208px 以下先收起人物筛选；客服挂件跨 680px 断点时清掉错误的 folded/open 状态。提交 `12a4ced95ddd8ac0bae10a14d777c75b92065b67`。
+- 已修（未发版、用户未拿到）：首页三步演示视频和封面已换成 5 积分/分钟版本。`public/home/clip/demo.mp4`、`public/home/clip/demo.webp` 及对应 `docs/home/clip/` 文件。提交 `558a6777f7d858ccfebebd4a1ca7bd5f5dea2fb9`。
+- 已发版：否。本分支只开 PR，不合并 `main`。
+- 用户已拿到：否。
+
+## 已定决策
+
+- 2026-12-26：首页以附件 `kimidance-homepage-v4-mockup.html` 为权威定稿。下载链接、版本号、文件大小继续只从 `src/lib/downloads.mjs` 读取。理由：PR #16 已把 macOS 0.4.27 / Windows 0.4.26 收成单一数据源。
+- 2026-12-26：公开联系邮箱保持 `oliver@kimidance.com`。理由：`main` 已替换旧 Gmail。
+- 2026-12-26：首页客服改用 v4 三处露出（价格区起悬浮卡、FAQ 大卡、页脚），不再挂旧 `WechatSupport`。内页仍用原来的微信客服组件。理由：定稿规则要求首屏/样例/三步流程隐藏二维码。
+- 2026-12-26：下载区积米鲨路径继续用当前 `mark.js` 对应的生产 SVG。理由：PR #13 已修闭嘴动画，定稿 HTML 里的旧路径会对不上。
+- 2026-12-26：思源宋体子集按 v4 标题和剧本文案重裁。理由：旧 `title.woff2` / `script.woff2` 缺「何」「沈」「曼」等字。完整字库来自 SIL OFL 的 Source Han Serif SC 2.003。
+- 2026-12-26：首页下载动作继续按 `data-os` 判断，不按视口宽度判断。理由：iPad 和横屏手机即使宽于 680px 也不能直接装桌面安装包；窄窗口里的 Mac / Windows 仍应看到安装包按钮。
+- 2026-12-26：首页演示视频改用 Oliver 拍板的 5 积分/分钟版本。`demo.mp4` SHA-256 `e71a80b14828f38265d63088f90b4c61ecc1bc9c02514f8340b7ebf3f44f7326`，`demo.webp` SHA-256 `a6d4a694779695e334bbf0ada90482313bc57e38ce4d8738e43e8a6ce61d6cbe`。理由：旧片画面仍是 10 积分/分钟。
+
+## 试过但失败的路
+
+- 2026-12-26：无。字体缺字没有走“只列清单不重裁”，因为环境能合法下载 Source Han Serif SC 并用 `pyftsubset` 重裁。

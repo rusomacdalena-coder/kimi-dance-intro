@@ -1,5 +1,9 @@
-// 官网的交互。首屏的镜头在 stage.js，这里管滚动、样例、演示视频和下载
+// 官网的交互。首屏的镜头在 stage.js，这里管滚动、样例、演示视频、价格和下载
 import { Stage } from './stage.js';
+const IMG = {"img/reel-city.webp": "/home/img/reel-city.webp", "img/reel-couple.webp": "/home/img/reel-couple.webp", "img/reel-fox.webp": "/home/img/reel-fox.webp", "img/reel-frontier.webp": "/home/img/reel-frontier.webp", "img/reel-frost.webp": "/home/img/reel-frost.webp", "img/reel-girl.webp": "/home/img/reel-girl.webp", "img/reel-immortal.webp": "/home/img/reel-immortal.webp", "img/reel-koi.webp": "/home/img/reel-koi.webp", "img/reel-luopan.webp": "/home/img/reel-luopan.webp", "img/reel-store.webp": "/home/img/reel-store.webp", "img/reel-uncle.webp": "/home/img/reel-uncle.webp", "img/reel-village.webp": "/home/img/reel-village.webp", "img/shot-001.webp": "/home/img/shot-001.webp", "img/shot-002.webp": "/home/img/shot-002.webp", "img/shot-003.webp": "/home/img/shot-003.webp", "img/shot-004.webp": "/home/img/shot-004.webp", "img/shot-005.webp": "/home/img/shot-005.webp", "img/shot-006.webp": "/home/img/shot-006.webp", "img/shot-007.webp": "/home/img/shot-007.webp", "img/shot-008.webp": "/home/img/shot-008.webp", "img/shot-009.webp": "/home/img/shot-009.webp", "img/shot-010.webp": "/home/img/shot-010.webp", "img/shot-011.webp": "/home/img/shot-011.webp"};
+const imgSrc = (key) => IMG[key] || key;
+document.querySelectorAll('[data-src]').forEach((n) => { n.src = imgSrc(n.dataset.src); });
+{// 官网的交互。首屏的镜头在 stage.js，这里管滚动、样例、演示视频、价格和下载
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, EXPO = 'cubic-bezier(.16,1,.3,1)', PAUSE = 'M4 3h3v10H4zM9 3h3v10H9z', PLAY = 'M4.500 2.500 13 8l-8.500 5.500z';
 const press = (b, paused, a, c) => { $('path', b).setAttribute('d', paused ? PLAY : PAUSE); b.setAttribute('aria-label', paused ? a : c); };
@@ -9,53 +13,12 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 {
   const win = root.dataset.os === 'win';
   if (win) for (const [m, w] of [['.get [data-for="mac"]', '.get [data-for="win"]'], ['[data-card="mac"] .btn', '[data-card="win"] .btn']]) { $(m).classList.replace('btn--p', 'btn--d'); $(w).classList.replace('btn--d', 'btn--p'); }
-  const fallbacks = $$('[data-copy-fallback]');
-  const nearestFallback = (from) => from?.closest('.hero, .down, [data-down]')?.querySelector('[data-copy-fallback]') || fallbacks[0];
-  const showCopyResult = (ok, url, from) => {
-    const current = nearestFallback(from);
-    if (ok) toast('已复制，发到电脑上打开');
-    else $('[data-toast]').classList.remove('on');
-    fallbacks.forEach((box) => {
-      const active = !ok && box === current;
-      box.hidden = !active;
-      const status = $('[data-copy-status]', box);
-      const input = $('[data-copy-url]', box);
-      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制这个地址。';
-      if (input) input.value = url;
-    });
-    if (ok && from.matches('[data-copy-again]')) {
-      current.closest('.hero, .down')?.querySelector('[data-copy]')?.focus({ preventScroll: true });
-    }
-    if (!ok) {
-      const input = $('[data-copy-url]', current);
-      if (input) { input.focus(); input.select(); }
-    }
-  };
-  const copyUrl = async (url, from) => {
-    try { await navigator.clipboard.writeText(url); showCopyResult(true, url, from); }
-    catch { showCopyResult(false, url, from); }
-  };
-  $$('[data-copy]').forEach((b) => b.addEventListener('click', () => copyUrl(b.dataset.copy, b)));
-  $$('[data-copy-again]').forEach((b) => b.addEventListener('click', () => copyUrl($('[data-copy-url]', b.parentElement)?.value || 'https://kimidance.com/download/', b)));
-}
-
-/* 手机菜单 */
-{
-  const nav = $('[data-nav]'), button = $('[data-menu]'), menu = $('#site-menu');
-  const close = () => { nav?.classList.remove('menu-open'); button?.setAttribute('aria-expanded', 'false'); };
-  button?.addEventListener('click', () => { const open = !nav.classList.contains('menu-open'); nav.classList.toggle('menu-open', open); button.setAttribute('aria-expanded', open ? 'true' : 'false'); });
-  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-  nav?.querySelectorAll('.btn--s, .lock').forEach((link) => link.addEventListener('click', close));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  addEventListener('hashchange', close);
-  addEventListener('popstate', close);
-  addEventListener('resize', close);
-  addEventListener('orientationchange', close);
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => { const url = new URL(b.dataset.copy, 'https://kimidance.com').href; try { await navigator.clipboard.writeText(url); toast('已复制，发到电脑上打开'); } catch { toast(url); } }));
 }
 
 /* 首屏 */
 {
-  const reel = $('[data-reel]'), film = $('[data-film]'), bite = $('[data-bite]'), nav = $('[data-nav]'), half = $('[data-half]'), paper = $('.paper'), words = $$('.hero h1 span, .hero > :not(h1)'), tag = $('.tag');
+  const reel = $('[data-reel]'), film = $('[data-film]'), bite = $('[data-bite]'), nav = $('[data-nav]'), half = $('[data-half]'), paper = $('.paper'), price = $('.price'), words = $$('.hero h1 span, .hero > :not(h1)'), tag = $('.tag');
   let seen = false; try { seen = sessionStorage.kd === '1'; sessionStorage.kd = '1'; } catch {}
   const st = new Stage({ film, bite, calm, quick: seen || scrollY > 40, onTag: (t) => { $('[data-tag]').textContent = t; } });
   if (!st.film.gl) reel.classList.add('nogl');
@@ -73,11 +36,11 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   const late = setTimeout(() => { st.quick = true; rise(0); }, 1500);
   st.film.load('/home/img/', innerWidth * devicePixelRatio > 1500).then(() => { clearTimeout(late); if (!st.quick) reel.classList.add('cut'); reel.classList.add('ready'); st.begin(); rise(1000); wake(); });
   // 顶栏的颜色跟着底下的颜色走；「放进来的是视频，」在吃胶片那一段出现
-  const bar = () => { const y = where(), top = 34, r = paper.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top);
+  const bar = () => { const y = st.y, top = 34, r = paper.getBoundingClientRect(), q = price.getBoundingClientRect(), cream = (!calm && y >= 2.29 && r.bottom > top) || (r.top + (calm ? 0 : innerHeight * .16) < top && r.bottom > top) || (q.top < top && q.bottom > top);
     nav.classList.toggle('mix', !calm && y > 1.72 && y < 2.29); nav.classList.toggle('on', y >= 2.29 || (calm && scrollY > 24)); nav.classList.toggle('ink', cream);
     for (const e of words) { const b = e.getBoundingClientRect(); e.style.opacity = calm ? '' : Math.min(1, Math.max(0, (b.bottom - 58) / 70)); } tag.style.opacity = calm ? '' : Math.max(0, 1 - y * 5); tag.style.visibility = !calm && y > .2 ? 'hidden' : '';
     const o = calm ? 0 : Math.min(1, Math.max(0, (y - .92) / .16)) * (1 - Math.min(1, Math.max(0, (y - 1.78) / .12))); half.style.opacity = o; half.style.visibility = o > 0 ? 'visible' : 'hidden'; half.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, (y - .92) / .2))) * 26}px)`; };
-  addEventListener('scroll', () => { if (!live) st.y = where(); bar(); }, { passive: true }); addEventListener('resize', bar); addEventListener('hashchange', bar); addEventListener('popstate', bar); bar();
+  addEventListener('scroll', () => { if (!live) st.y = where(); bar(); }, { passive: true }); addEventListener('resize', bar); bar();
   $('[data-hold]').addEventListener('click', (e) => { st.hold = !st.hold; press(e.currentTarget, st.hold, '继续播放', '暂停播放'); });
   // 胶片可以拖
   let g = null; const X = (e) => e.clientX / innerHeight * 4.32;
@@ -87,20 +50,42 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
   window.__stage = st;
 }
 
-/* 剧本和分镜表 */
+/* v2：真人短剧 / AI 漫剧 双标签，文学剧本 / 分镜速查表 / 叙事节奏分析 */
 {
-  const sheet = $('[data-sheet]'), L = $$('p', sheet), still = $('[data-still]'), no = $('[data-no]'), info = $('[data-info]'), rows = $$('#p-shots tbody tr'), meta = rows.map((r) => [r.cells[2].textContent, r.cells[3].textContent]);
-  const pre = () => meta.forEach((_, i) => { new Image().src = src(i + 1); }), src = (k) => '/home/img/shot-' + String(k).padStart(3, '0') + '.webp'; let on = null, auto = !calm, timer = 0, now = 1;
-  const show = (p) => { if (p === on) return; on?.classList.remove('on'); on = p; p.classList.add('on'); const k = +p.dataset.shot; if (k === now) return; now = k; still.src = src(k); if (!calm) still.animate([{ filter: 'brightness(1.7)', transform: 'scale(1.03)' }, { filter: 'none', transform: 'none' }], { duration: 420, easing: EXPO }); no.textContent = '镜头 ' + String(k).padStart(3, '0'); info.textContent = meta[k - 1].join(' · '); };
-  const step = () => { const V = L.filter((p) => !p.hidden), i = V.indexOf(on); show(V[(i + 1) % V.length]); };
-  sheet.addEventListener('pointerover', (e) => { const p = e.target.closest('p'); if (p && e.pointerType === 'mouse') { auto = false; show(p); } }); sheet.addEventListener('click', (e) => { const p = e.target.closest('p'); if (p) { auto = false; show(p); } });
-  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) { pre(); if (!on) show(L[0]); timer = setInterval(() => auto && step(), 1900); } }, { rootMargin: '-25% 0px' }).observe(sheet);
-  // 只看一个人：别的收起来，剩下的滑到新位置；稿纸不缩短，空着的格子还在
-  const slide = (fn) => { const a = new Map(L.map((p) => [p, p.hidden ? null : p.offsetTop])); fn(); if (calm) return; L.forEach((p) => { if (p.hidden) return; const t = a.get(p), d = t === null ? 0 : t - p.offsetTop; p.animate(t === null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.32,.72,0,1)' }); }); };
-  $('[data-cast]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sheet.style.minHeight = sheet.offsetHeight + 'px'; $$('button', e.currentTarget).forEach((x) => x.setAttribute('aria-pressed', x === b)); slide(() => L.forEach((p) => { p.hidden = !!b.dataset.who && p.dataset.who !== b.dataset.who; })); auto = false; show(L.find((p) => !p.hidden)); });
-  addEventListener('resize', () => { sheet.style.minHeight = ''; });
-  const tabs = $$('.seg button'), pick = (b, f) => { tabs.forEach((x) => { const y = x === b; x.setAttribute('aria-selected', y); x.tabIndex = y ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !y; if (y && !calm) p.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: EXPO }); }); if (f) b.focus(); };
-  tabs.forEach((b, i) => { b.addEventListener('click', () => pick(b)); b.addEventListener('keydown', (e) => { if (/Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); pick(tabs[1 - i], true); } }); });
+  const panels = $$('.genre');
+  const gbtns = $$('[data-genre-btn]');
+  const calm2 = calm;
+  const state = {};
+  panels.forEach((g) => {
+    const k = g.dataset.genre;
+    const sheet = $('[data-sheet]', g), L = $$('p', sheet), still = $('[data-still]', g), no = $('[data-no]', g), info = $('[data-info]', g);
+    const rows = $$('.shots tbody tr', g), meta = rows.map((r) => [r.cells[2].textContent, r.cells[3].textContent]);
+    const imgs = rows.map((r) => r.querySelector('img').dataset.src);
+    const st = state[k] = { on: null, auto: !calm2, timer: 0, now: 1 };
+    const show = (p) => { if (!p || p === st.on) return; st.on?.classList.remove('on'); st.on = p; p.classList.add('on'); const n = +p.dataset.shot; if (n === st.now && still.getAttribute('src')) return; st.now = n; still.src = imgSrc(imgs[n - 1]); if (!calm2) still.animate([{ filter: 'brightness(1.7)', transform: 'scale(1.03)' }, { filter: 'none', transform: 'none' }], { duration: 420, easing: EXPO }); no.textContent = '镜头 ' + String(n).padStart(3, '0'); info.textContent = meta[n - 1].join(' · '); };
+    st.show = show; st.L = L;
+    const step = () => { const V = L.filter((p) => !p.hidden), i = V.indexOf(st.on); show(V[(i + 1) % V.length]); };
+    st.step = step;
+    sheet.addEventListener('pointerover', (e) => { const p = e.target.closest('p'); if (p && e.pointerType === 'mouse') { st.auto = false; show(p); } });
+    sheet.addEventListener('click', (e) => { const p = e.target.closest('p'); if (p) { st.auto = false; show(p); } });
+    const slide = (fn) => { const a = new Map(L.map((p) => [p, p.hidden ? null : p.offsetTop])); fn(); if (calm2) return; L.forEach((p) => { if (p.hidden) return; const t = a.get(p), d = t === null ? 0 : t - p.offsetTop; p.animate(t === null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.32,.72,0,1)' }); }); };
+    $('[data-cast]', g).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sheet.style.minHeight = sheet.offsetHeight + 'px'; $$('button', e.currentTarget).forEach((x) => x.setAttribute('aria-pressed', x === b)); slide(() => L.forEach((p) => { p.hidden = !!b.dataset.who && p.dataset.who !== b.dataset.who; })); st.auto = false; st.on = null; show(L.find((p) => !p.hidden)); });
+    addEventListener('resize', () => { sheet.style.minHeight = ''; });
+    const tabs = $$('.views button', g), seg = $('.views', g);
+    const pick = (b, f) => { tabs.forEach((x) => { const y = x === b; x.setAttribute('aria-selected', y); x.tabIndex = y ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !y; if (y && !calm2) p.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: EXPO }); }); seg.dataset.idx = tabs.indexOf(b); if (f) b.focus(); };
+    seg.dataset.idx = 0;
+    tabs.forEach((b, i) => { b.addEventListener('click', () => pick(b)); b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }); });
+  });
+  let active = 'live';
+  const startAuto = () => { panels.forEach((g) => { const st = state[g.dataset.genre]; clearInterval(st.timer); if (g.dataset.genre !== active || g.hidden) return; if (!st.on) st.show(st.L[0]); st.timer = setInterval(() => st.auto && st.step(), 1900); }); };
+  new IntersectionObserver(() => startAuto(), { rootMargin: '-25% 0px' }).observe($('#sample'));
+  const pickGenre = (b, f) => {
+    active = b.dataset.genreBtn;
+    gbtns.forEach((x) => { const y = x === b; x.setAttribute('aria-selected', y); x.tabIndex = y ? 0 : -1; });
+    panels.forEach((g) => { const y = g.dataset.genre === active; g.hidden = !y; if (y && !calm2) g.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: EXPO }); });
+    startAuto(); if (f) b.focus();
+  };
+  gbtns.forEach((b, i) => { b.addEventListener('click', () => pickGenre(b)); b.addEventListener('keydown', (e) => { if (/Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); pickGenre(gbtns[1 - i], true); } }); });
 }
 
 /* 软件演示：一段视频，三个章节 */
@@ -129,5 +114,45 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 /* 大标题和主要内容进到眼前时轻轻升上来 */
 if (!calm) {
   const io = new IntersectionObserver((E) => E.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); if (e.boundingClientRect.top > innerHeight * .4) e.target.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: EXPO }); }));
-  $$('.soft h2, .soft ol, .win video, .cases h2, .faq h2, .faq details, .down h2, .card').forEach((n) => io.observe(n));
+  $$('.soft h2, .soft ol, .win video, .price h2, .price-in > *, .cases h2, .faq h2, .faq details, .down h2, .card').forEach((n) => io.observe(n));
 }
+}
+
+/* v4 右上角客服挂件：价格区进入视口后显示，之前隐藏 */
+(function () {
+  var box = document.querySelector('[data-wx-float]'), price = document.getElementById('price');
+  if (!box || !price) return;
+  var fold = box.querySelector('[data-wx-fold]'), pill = box.querySelector('[data-wx-pill]');
+  var mq = window.matchMedia('(max-width: 680px)');
+  function setShown(on) {
+    box.classList.toggle('show', on);
+    box.setAttribute('aria-hidden', on ? 'false' : 'true');
+    box.querySelectorAll('button').forEach(function (b) { b.tabIndex = on ? 0 : -1; });
+  }
+  function check() {
+    var r = price.getBoundingClientRect();
+    setShown(r.top < window.innerHeight * 0.6);
+  }
+  function syncPill() {
+    pill.setAttribute('aria-expanded', mq.matches ? (box.classList.contains('open') ? 'true' : 'false') : (box.classList.contains('folded') ? 'false' : 'true'));
+  }
+  function syncMode() {
+    if (mq.matches) box.classList.remove('folded');
+    else box.classList.remove('open');
+    syncPill();
+  }
+  fold.addEventListener('click', function () {
+    if (mq.matches) { box.classList.remove('open'); }
+    else { box.classList.add('folded'); }
+    syncPill(); pill.focus();
+  });
+  pill.addEventListener('click', function () {
+    if (mq.matches) { box.classList.remove('folded'); box.classList.toggle('open'); }
+    else { box.classList.remove('folded'); }
+    syncPill();
+  });
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  mq.addEventListener('change', syncMode);
+  check(); syncMode();
+})();
