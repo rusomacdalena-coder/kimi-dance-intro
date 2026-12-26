@@ -151,7 +151,7 @@ function ThirdScreen() {
         </Block>
 
         <p className="text-sm text-muted-foreground">
-          联系：<a href="mailto:oliverzhu929598@gmail.com" className="underline underline-offset-4 text-cream">oliverzhu929598@gmail.com</a>
+          联系：<a href="mailto:oliver@kimidance.com" className="underline underline-offset-4 text-cream">oliver@kimidance.com</a>
         </p>
       </div>
     </section>

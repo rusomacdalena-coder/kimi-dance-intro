@@ -69,5 +69,5 @@ npm run build
 
 ## 联系方式
 
-- 邮箱：oliverzhu929598@gmail.com
+- 邮箱：oliver@kimidance.com
 - 下载页：https://kimidance.com/download/
