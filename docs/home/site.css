@@ -102,7 +102,7 @@ html[data-os="copy"] .only-phone { display: revert }
 .half { position: fixed; z-index: 2; top: 15.5vh; left: var(--pad); font: 600 clamp(32px, 4vw, 52px)/1.25 var(--serif); pointer-events: none; opacity: 0; visibility: hidden }
 
 /* 稿纸 */
-.paper { --c: 34px; --r: 44px; --fs: 21px; position: relative; z-index: 3; margin-top: -16vh; padding-bottom: 150px; color: var(--black) }
+.paper { --cols: 20; --c: 34px; --gap: 10px; --r: calc(var(--c) + var(--gap)); --fs: 21px; position: relative; z-index: 3; margin-top: -16vh; padding-bottom: 150px; color: var(--black) }
 .paper::before { content: ""; position: absolute; z-index: -1; inset: 16vh 0 0; background: var(--cream) }
 /* 稿纸的下边是一排齿孔，回到放映厅 */
 .paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 20px; background: radial-gradient(circle, transparent, transparent), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='20'%3E%3Crect x='10' width='26' height='20' rx='5' fill='%230d0c0a'/%3E%3C/svg%3E") 50% 0 / 46px 20px repeat-x }
@@ -111,7 +111,7 @@ html[data-os="copy"] .only-phone { display: revert }
 .seg i { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 104px; border-radius: var(--radius-sm); background: var(--black); transition: transform 380ms cubic-bezier(.34, 1.35, .64, 1) }
 .seg button { position: relative; height: 40px; border: 0; background: none; font: 600 15px/20px var(--sans); color: #6a5a43; cursor: pointer; transition: color 160ms ease }
 .seg button[aria-selected="true"] { color: var(--cream) } .seg:has(button:last-child[aria-selected="true"]) i { transform: translateX(104px) }
-.desk { display: grid; grid-template-columns: 286px calc(var(--c) * 20 + 2px) minmax(120px, 1fr); justify-content: space-between; gap: 0 clamp(28px, 4vw, 56px); align-items: start }
+.desk { display: grid; grid-template-columns: 286px calc(var(--cols) * var(--c)) minmax(120px, 1fr); justify-content: space-between; gap: 0 clamp(28px, 4vw, 56px); align-items: start }
 .peek { position: sticky; top: 104px }
 .frame { position: relative; aspect-ratio: 9 / 15; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); box-shadow: 0 24px 48px -20px rgba(60, 38, 8, .55) }
@@ -119,16 +119,15 @@ html[data-os="copy"] .only-phone { display: revert }
 .frame b:nth-of-type(1) { left: -9px; top: -9px; border-right: 0; border-bottom: 0; border-top-left-radius: var(--radius-sm)} .frame b:nth-of-type(2) { right: -9px; top: -9px; border-left: 0; border-bottom: 0; border-top-right-radius: var(--radius-sm)}
 .frame b:nth-of-type(3) { left: -9px; bottom: -9px; border-right: 0; border-top: 0; border-bottom-left-radius: var(--radius-sm)} .frame b:nth-of-type(4) { right: -9px; bottom: -9px; border-left: 0; border-top: 0; border-bottom-right-radius: var(--radius-sm)}
 .peek figcaption { display: flex; justify-content: space-between; margin-top: 20px; font-size: 14px; color: #6a5a43 } .peek figcaption b { color: var(--black) }
-/* 每个字占一格 */
-.sheet { --g: rgba(164, 92, 28, .3); position: relative; width: calc(var(--c) * 20 + 1px); border-bottom: 1px solid var(--g);
-  background: linear-gradient(180deg, transparent 0 calc(var(--c) + 1px), var(--cream) calc(var(--c) + 1px)) 0 0 / 100% var(--r), linear-gradient(90deg, var(--g) 1px, transparent 1px) 0 0 / var(--c) 100%;
-  font: 400 var(--fs)/var(--r) var(--script); letter-spacing: calc(var(--c) - var(--fs)); color: #2b2015; text-spacing-trim: space-all; font-kerning: none }
-.sheet::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--g) 1px, transparent 1px var(--c), var(--g) var(--c) calc(var(--c) + 1px), transparent calc(var(--c) + 1px)) 0 0 / 100% var(--r) }
-.sheet p { position: relative; padding-left: calc((var(--c) - var(--fs)) / 2 + .5px); margin-right: calc(var(--fs) - var(--c)); cursor: default; line-break: strict }
-.sheet p { translate: 0 calc((var(--c) - var(--r)) / 2 + .5px) }
-.sheet p::before { content: ""; position: absolute; z-index: -1; left: 1px; right: calc(var(--c) - var(--fs)); top: calc((var(--r) - var(--c)) / 2); bottom: calc((var(--r) - var(--c)) / 2 - .5px); background: linear-gradient(180deg, rgba(226, 168, 82, .62) var(--c), transparent var(--c)) 0 0 / 100% var(--r); opacity: 0; transition: opacity 220ms ease }
-.sheet { z-index: 0 } .sheet p.on::before { opacity: 1 }
-.sheet .h { font-family: var(--serif); font-weight: 600 } .sheet .h i { display: inline-block; width: calc(var(--c) * 2); font-style: normal; letter-spacing: 1px; text-align: center; text-indent: -8px }
+/* 每个字占一格：格子由网格本身画出，不靠字距去凑 */
+.sheet { --g: rgba(164, 92, 28, .3); position: relative; z-index: 0; display: grid; gap: var(--gap); width: calc(var(--cols) * var(--c));
+  font: 400 var(--fs)/1 var(--script); letter-spacing: 0; color: #2b2015; font-kerning: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+.sheet p { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: var(--gap); margin: 0; padding: 0; cursor: default }
+.sheet .ch { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: auto; min-width: 0; aspect-ratio: 1 / 1;
+  outline: 1px solid var(--g); outline-offset: -1px; font: inherit; font-size: var(--fs); line-height: 1; letter-spacing: 0; overflow: hidden }
+.sheet .ch2 { grid-column: span 2; aspect-ratio: 2 / 1; letter-spacing: 1px }
+.sheet p.on .ch { background: rgba(226, 168, 82, .62) }
+.sheet .h .ch { font-family: var(--serif); font-weight: 600 }
 .sheet .s { margin-top: var(--r) } .sheet .a { color: #7a5c37 } .sheet .u { color: #94825f }
 .cast { position: sticky; top: 104px } .cast p { font-size: 14px; color: #6a5a43 }
 .cast div { display: grid; gap: 4px; margin-top: 10px; justify-items: start }
@@ -216,21 +215,21 @@ html[data-os="win"] [data-card="win"] { order: -1 }
 
 /* 三列样例在约 1209 宽才放得下，不够时先把人物筛选改到稿纸上方 */
 @media (max-width: 1208px) {
-  .desk { grid-template-columns: 220px calc(var(--c) * 16 + 2px); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--c) * 16 + 1px) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
+  .paper { --cols: 16 } .desk { grid-template-columns: 220px calc(var(--cols) * var(--c)); justify-content: start; row-gap: 26px } .sheet { width: calc(var(--cols) * var(--c)) } .cast { position: static; grid-column: 1 / -1; order: -1; display: flex; align-items: center; gap: 16px } .cast div { display: flex; margin: 0 }
 }
 /* 平板 */
 @media (max-width: 1100px) {
   .soft-in { grid-template-columns: minmax(0, 1fr); gap: 36px } .soft ol { grid-template-columns: repeat(3, minmax(0, 1fr)) } .faq-in { grid-template-columns: minmax(0, 1fr) } .price-in { gap: 40px 48px } .down { padding-bottom: 0 } .maw { position: static; display: block; height: 440px; margin: 10px -70px -72px auto }
 }
-@media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--c) * 14 + 2px); column-gap: 24px } .paper { --c: 30px; --r: 40px; --fs: 19px } .sheet { width: calc(var(--c) * 14 + 1px) } .nav nav a { padding-inline: 8px } }
+@media (max-width: 860px) { .desk { grid-template-columns: 150px calc(var(--cols) * var(--c)); column-gap: 24px } .paper { --cols: 14; --c: 30px; --gap: 10px; --fs: 19px } .sheet { width: calc(var(--cols) * var(--c)) } .nav nav a { padding-inline: 8px } }
 /* 手机 */
 @media (max-width: 680px) {
   :root { --pad: 20px } .only-phone { display: revert } .btn.only-phone { display: inline-flex } .only-desk { display: none }
   html[data-os="mac"] .only-phone, html[data-os="win"] .only-phone, html[data-os="mac"] .btn.only-phone, html[data-os="win"] .btn.only-phone { display: none }
   html { scroll-padding-top: 70px } .nav { height: 58px; gap: 12px } .nav nav { display: none } .mk, .word { height: 30px }
   .reel { height: 290vh } .hero { padding-top: 92px } .hero h1 { font-size: clamp(26px, 8vw, 46px) } .lead { margin-top: 12px; font-size: 16px; line-height: 26px } .get { margin-top: 20px } .note { margin-top: 14px } .tag { top: calc(100svh - 58px); font-size: 13px } .half { top: 92px }
-  .paper { --c: calc((100vw - 41px) / 12); --r: calc(var(--c) + 9px); --fs: calc(var(--c) * .62); padding-bottom: 110px } .paper-top { display: grid; margin-bottom: 24px } .seg { justify-self: start }
-  .desk { grid-template-columns: minmax(0, 1fr); row-gap: 18px } .sheet { width: calc(var(--c) * 12 + 1px) } .peek { position: sticky; z-index: 2; top: 58px; display: flex; gap: 18px; align-items: center; margin-inline: -20px; padding: 14px 29px; background: linear-gradient(180deg, var(--cream) 82%, transparent) } .frame { width: 84px; aspect-ratio: 3 / 4; flex: none } .frame b { width: 14px; height: 14px; border-width: 2px } .peek figcaption { display: grid; margin: 0 }
+  .paper { --cols: 12; --c: calc((100vw - 40px) / 12); --gap: 9px; --fs: calc(var(--c) * .62); padding-bottom: 110px } .paper-top { display: grid; margin-bottom: 24px } .seg { justify-self: start }
+  .desk { grid-template-columns: minmax(0, 1fr); row-gap: 18px } .sheet { width: 100% } .peek { position: relative; top: auto; z-index: 1; display: flex; gap: 18px; align-items: center; margin-inline: -20px; padding: 14px 29px 18px; background: var(--cream) } .frame { width: 84px; aspect-ratio: 3 / 4; flex: none } .frame b { width: 14px; height: 14px; border-width: 2px } .peek figcaption { display: grid; margin: 0 }
   .cast { display: grid; gap: 8px } .cast div { margin-left: -4px } .cast button { height: 44px }
   .soft { padding-block: 90px } .soft ol { grid-template-columns: minmax(0, 1fr); margin-top: 24px } .win { margin-inline: -8px; order: -1 } .soft-in { display: flex; flex-direction: column; align-items: stretch } .soft-say { display: contents } .soft-say h2 { order: -2 } .win video { border-radius: var(--radius-md)}
   .price { padding-block: 76px } .price h2 { font-size: 17vw } .price-in { grid-template-columns: minmax(0, 1fr); margin-top: 32px } .sum b { font-size: 48px }
