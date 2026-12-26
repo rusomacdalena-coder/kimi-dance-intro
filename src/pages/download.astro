@@ -14,7 +14,7 @@ import {
   SOFTWARE_VERSION,
 } from '../lib/downloads.mjs'
 
-const DATE_MODIFIED = '2026-12-02'
+const DATE_MODIFIED = '2026-12-26'
 
 const softwareApp = {
   '@context': 'https://schema.org',
@@ -60,7 +60,8 @@ const softwareApp = {
       <div class="text-xs text-muted-foreground leading-relaxed">
         版本 {MAC_VERSION} · {MAC_SIZE}<br />
         仅支持 Apple 芯片（M1 及之后）的 Mac<br />
-        建议 macOS 14 及以上
+        需 macOS 13 或更高版本，建议 macOS 14 及以上<br />
+        ZIP 包尚未通过 Apple 公证
       </div>
       <a
         href={MAC_URL}
@@ -80,7 +81,8 @@ const softwareApp = {
       <div class="text-xs text-muted-foreground leading-relaxed">
         版本 {WIN_VERSION} · {WIN_SIZE}<br />
         Windows 10 / 11（64 位）<br />
-        安装到当前用户，通常无需管理员权限
+        安装到当前用户，通常无需管理员权限<br />
+        安装包尚未签名
       </div>
       <a
         href={WIN_URL}
@@ -94,20 +96,19 @@ const softwareApp = {
   <h2>安装指引</h2>
 
   <h3>macOS</h3>
-  <p>macOS 安装包已使用 Developer ID 签名并通过 Apple 公证，双击即可正常运行。</p>
+  <p>本版尚未通过 Apple 公证，系统可能拦截。遇到安全提示或应用名称乱码，请暂停安装并联系官方客服。</p>
   <ol>
-    <li>双击下载的 <code>.dmg</code>，把 Kimidance 拖入"应用程序"文件夹；</li>
-    <li>在"应用程序"中双击 Kimidance 即可使用。安装包已通过 Apple 公证，无需在系统设置中手动放行。</li>
+    <li>保留下载的 ZIP 原文件，先按下方说明核对 SHA-256。</li>
+    <li>校验一致后，在访达中双击 ZIP 文件，用系统自带的工具解压。</li>
+    <li>把解压出的「积米律动」拖入「应用程序」文件夹，再从那里打开。</li>
   </ol>
 
   <h3>Windows</h3>
   <div class="kd-card px-4 py-3 my-4 not-prose text-sm leading-relaxed">
-    <strong>已经装过 0.4.8 的老用户：</strong>直接安装本版即可，<strong>不需要先卸载</strong>。0.4.8
-    升级时会报 <code>0x80070002</code> 的问题已在本版修复。你的成品文件目录不受影响。
+    <strong>已经安装旧版的用户</strong>，升级前请先备份成品文件，等当前任务完成后退出积米律动。遇到安装错误时，请保留提示截图并联系官方客服。
   </div>
   <div class="kd-card px-4 py-3 my-4 not-prose text-sm leading-relaxed">
-    <strong>装的是 0.2.x 或更早版本的老用户：</strong>请先卸载旧版本，再安装本版。免卸载升级只在 0.4.8
-    上验证过，0.2.x 及更早不在其列。卸载方法：打开"设置 → 应用 → 已安装的应用"，找到 Kimidance，点卸载；完成后确认文件夹
+    <strong>装的是 0.2.x 或更早版本的老用户：</strong>请先卸载旧版本，再安装本版。卸载方法：打开"设置 → 应用 → 已安装的应用"，找到 Kimidance，点卸载；完成后确认文件夹
     <code>%LOCALAPPDATA%\Programs\Kimidance</code> 已不存在，再运行新安装包。卸载不会删除你的成品文件目录，但仍建议先备份。首次安装的新用户不受影响，直接往下看。
   </div>
   <p>
@@ -120,7 +121,7 @@ const softwareApp = {
     <li>若未出现安全警告，请按照安装向导完成安装。如遇安全警告、杀毒软件报毒或无法确认安装包安全性，请暂停安装并联系官方客服。</li>
   </ol>
   <p>
-    绝大多数 Windows 10 / 11 电脑<strong>双击即装，全程不需要管理员权限</strong>，程序装在当前用户目录下（<code
+    Windows 10 / 11 通常<strong>不需要管理员权限</strong>，程序装在当前用户目录下（<code
       >%LOCALAPPDATA%</code
     >），不影响这台电脑上的其他账号。
   </p>
@@ -142,8 +143,8 @@ const softwareApp = {
 
   <h2>校验安装包完整性</h2>
   <p>
-    下载完成后，先看文件是不是从本页下载按钮保存下来的。Windows 用户在搜索栏输入 PowerShell 并打开，把下面
-    Windows 那一段命令复制进去，按回车。看输出的 Hash 是否和本页写出的校验值一致。<strong>Windows 用户建议做一次</strong>。
+    请在安装或解压前核对 SHA-256。Mac 用户打开「终端」，Windows 用户打开 PowerShell，复制对应命令并按回车。
+    命令默认文件在「下载」文件夹中，若保存位置不同，请替换为实际路径。
   </p>
   <pre class="overflow-x-auto"><code># macOS（终端）
 <span id="mac-check">shasum -a 256 ~/Downloads/{MAC_FILENAME}</span>

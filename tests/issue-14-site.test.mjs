@@ -2,14 +2,14 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
-const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.4.27-macOS.dmg'
-const WIN_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.4.26-r1-x64.exe'
-const MAC_SHA = '21947ac30e7b987dbc1c66432b854ff526411d82bd745c8c5fc9268903dfed8e'
-const WIN_SHA = 'c0e23eadf069beb673b3df4423a6542ba9e8582da4790cd107665fd2a01b4561'
+const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const WIN_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.6.0-x64.exe'
+const MAC_SHA = '68606399f35ad1e29e3cd4e76c09d16d64015540411eb5eeba04123debd91e97'
+const WIN_SHA = 'd1a05d2c1dc0cd50e384642167db52a918aed3d603449846e4dbb34cba0be00b'
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8')
 
-test('用户打开新 PR 构建后的官网首页与下载页 → 看到下载链接仍为现有公开正式版（macOS 0.4.27 / Windows 0.4.26），无内部白名单测试版入口。', async () => {
+test('用户打开新 PR 构建后的官网首页与下载页 → 看到下载链接仍为现有公开正式版（macOS 0.6.0 / Windows 0.6.0），无内部白名单测试版入口。', async () => {
   const home = await read('docs/index.html')
   const download = await read('docs/download/index.html')
   const shared = await read('src/lib/downloads.mjs')
@@ -21,20 +21,19 @@ test('用户打开新 PR 构建后的官网首页与下载页 → 看到下载�
     assert.doesNotMatch(page, /内部测试/)
     assert.doesNotMatch(
       page,
-      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.4\.27-macOS\.dmg)[^"' ]+\.dmg/,
+      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.6\.0-stable-macOS-arm64\.zip)[^"' ]+\.(?:zip|dmg)/,
     )
     assert.doesNotMatch(
       page,
-      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-Windows-Setup-0\.4\.26-r1-x64\.exe)[^"' ]+\.(?:exe|msi)/,
+      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-Windows-Setup-0\.6\.0-x64\.exe)[^"' ]+\.(?:exe|msi)/,
     )
   }
 
-  assert.match(download, /版本 0\.4\.27/)
-  assert.match(download, /版本 0\.4\.26/)
+  assert.equal(download.match(/版本 0\.6\.0/g)?.length, 2)
   assert.match(download, new RegExp(MAC_SHA))
   assert.match(download, new RegExp(WIN_SHA))
-  assert.match(shared, /MAC_VERSION = '0\.4\.27'/)
-  assert.match(shared, /WIN_VERSION = '0\.4\.26'/)
+  assert.match(shared, /MAC_VERSION = '0\.6\.0'/)
+  assert.match(shared, /WIN_VERSION = '0\.6\.0'/)
   assert.match(shared, new RegExp(MAC_SHA))
   assert.match(shared, new RegExp(WIN_SHA))
 })
@@ -82,8 +81,8 @@ test('核对 git diff 与 PR #12 合并前、PR #13、PR #15 → 确认无旧版
   assert.match(llms, /具体费用在客户端查看/)
   assert.match(llms, /oliver@kimidance\.com/)
   assert.doesNotMatch(llms, /1 元 \/ 视频分钟/)
-  assert.match(shared, /MAC_VERSION = '0\.4\.27'/)
-  assert.match(shared, /WIN_VERSION = '0\.4\.26'/)
+  assert.match(shared, /MAC_VERSION = '0\.6\.0'/)
+  assert.match(shared, /WIN_VERSION = '0\.6\.0'/)
   assert.match(pauseReport, /oliverzhu929598@gmail\.com/)
   assert.match(download, /微信扫码充值/)
   assert.doesNotMatch(download, /应用内充值即将上线/)
