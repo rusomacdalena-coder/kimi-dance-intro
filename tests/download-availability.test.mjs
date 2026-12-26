@@ -49,7 +49,7 @@ test('download page publishes the verified macOS 0.4.27 release', async () => {
     assert.doesNotMatch(content, /客户端下载暂时关闭/)
     assert.match(content, /公测中。注册送 100 积分，够拆 10 分钟视频/)
     assert.doesNotMatch(content, /邀请码/)
-    assert.match(content, /mailto:oliverzhu929598@gmail.com/)
+    assert.match(content, /mailto:oliver@kimidance.com/)
     assert.match(content, /2026-12-02/)
     assert.match(content, /微信扫码充值/)
     assert.doesNotMatch(content, /应用内充值即将上线/)

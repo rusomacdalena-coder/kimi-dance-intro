@@ -17,7 +17,7 @@ test('手机端默认收起微信客服，保存和展示使用同一张二维�
   assert.match(html, /<dialog id="wechat-panel" aria-label="微信客服">/)
   assert.match(html.split('<dialog')[1], /<img[^>]+src="\/wechat-support\.png"/)
   assert.match(html, /<a href="\/wechat-support\.png" download="[^"]+">保存二维码<\/a>/)
-  assert.match(html, /mailto:oliverzhu929598@gmail\.com/)
+  assert.match(html, /mailto:oliver@kimidance\.com/)
 })
 
 test('GitHub Pages 发布目录包含与源文件一致的客服头像和二维码', async () => {
