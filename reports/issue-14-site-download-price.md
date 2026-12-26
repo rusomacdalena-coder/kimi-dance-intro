@@ -3,6 +3,7 @@
 日期：2026-12-26。未合并 `main`，未部署，未跑 IndexNow。用户还没在 https://kimidance.com 拿到这一版。
 
 分支：`cursor/issue-14-site-download-price-5cba`  
+提交：`2a7dd4384549068a3cc86c651705465bc8efb289`  
 起点：PR #13 分支 `codex/site-download-shark-1226` 的 `6f9c991adaa9e3db1d0d6e7ac240edea366c9fa4`  
 对照：`main` 合并 PR #12 前 `f2c97c99e73df8fe0f57cd931073d022cedff77e`，合并后 `a3781639a63bb43ec50a58aa0984b149c042c4d4`
 
