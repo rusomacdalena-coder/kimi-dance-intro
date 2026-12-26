@@ -9,7 +9,7 @@
 - 已修（未发版、用户未拿到）：首页三步演示视频和封面已换成 5 积分/分钟版本。`public/home/clip/demo.mp4`、`public/home/clip/demo.webp` 及对应 `docs/home/clip/` 文件。提交 `558a6777f7d858ccfebebd4a1ca7bd5f5dea2fb9`。
 - 已发版：否。本分支只开 PR，不合并 `main`。
 - 用户已拿到：否。
-- 2026-12-26：已修（未发版、用户未拿到）：v0.6.0 官网分钟口径、四处 UX、DESIGN.md。分支 `cursor/v060-website-minutes-ux-c866`。已做，未提交，hash 待补。
+- 2026-12-26：已修（未发版、用户未拿到）：v0.6.0 官网分钟口径、四处 UX、DESIGN.md。分支 `cursor/v060-website-minutes-ux-c866`。提交 `6e29c390820867b8f71ec4742f78aec3af1091e4`。进度补记另提一次。
 
 ## 已定决策
 
