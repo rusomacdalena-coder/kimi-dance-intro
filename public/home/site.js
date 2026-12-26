@@ -7,21 +7,25 @@ const toast = (t) => { const n = $('[data-toast]'); n.textContent = t; n.classLi
 
 /* 按访客的系统，把对的下载按钮排在前面 */
 {
-  const win = /Win/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent); root.dataset.os = win ? 'win' : 'mac';
+  const win = root.dataset.os === 'win';
   if (win) for (const [m, w] of [['.get [data-for="mac"]', '.get [data-for="win"]'], ['[data-card="mac"] .btn', '[data-card="win"] .btn']]) { $(m).classList.replace('btn--p', 'btn--d'); $(w).classList.replace('btn--d', 'btn--p'); }
   const fallbacks = $$('[data-copy-fallback]');
   const nearestFallback = (from) => from?.closest('.hero, .down, [data-down]')?.querySelector('[data-copy-fallback]') || fallbacks[0];
   const showCopyResult = (ok, url, from) => {
     const current = nearestFallback(from);
-    toast(ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制这个地址');
+    if (ok) toast('已复制，发到电脑上打开');
+    else $('[data-toast]').classList.remove('on');
     fallbacks.forEach((box) => {
       const active = !ok && box === current;
       box.hidden = !active;
       const status = $('[data-copy-status]', box);
       const input = $('[data-copy-url]', box);
-      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败。请长按或选中这个地址，手动复制。';
+      if (status) status.textContent = ok ? '已复制，发到电脑上打开' : '复制失败，请手动复制这个地址。';
       if (input) input.value = url;
     });
+    if (ok && from.matches('[data-copy-again]')) {
+      current.closest('.hero, .down')?.querySelector('[data-copy]')?.focus({ preventScroll: true });
+    }
     if (!ok) {
       const input = $('[data-copy-url]', current);
       if (input) { input.focus(); input.select(); }

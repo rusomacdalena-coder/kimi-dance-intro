@@ -50,6 +50,18 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="preload" href="/home/font/title.woff2" as="font" type="font/woff2" crossorigin>
+<script is:inline>
+  // 首次绘制前决定下载方式。iPadOS 请求桌面网站时也可能报告 MacIntel。
+  (() => {
+    const hints = navigator.userAgentData
+    const platform = hints?.platform || navigator.platform || navigator.userAgent
+    const mac = /Mac/i.test(platform)
+    const mobile = hints?.mobile || /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent)
+      || (mac && navigator.maxTouchPoints > 1)
+    document.documentElement.dataset.os = mobile ? 'copy'
+      : /^(Win32|Win64|Windows)|Windows NT/i.test(platform) ? 'win' : mac ? 'mac' : 'copy'
+  })()
+</script>
 <link rel="stylesheet" href="/home/site.css">
 <noscript><style>.reel { height: 100vh } .stage { background: url(/home/img/reel-still.webp) 72% 100% / cover } .paper { margin-top: 0 } .paper::before { inset: 0 } .paper-top { padding-top: 96px } .tag { display: none }</style></noscript>
 <script type="application/ld+json" set:html={JSON.stringify(softwareApplication)} />
@@ -69,14 +81,14 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
   <div class="stage" aria-hidden="true"><canvas class="film" data-film></canvas><canvas class="bite" data-bite></canvas></div>
   <div class="hero">
     <h1><span><b>爆款的剧本没人会给你。</b></span><span><b>那就把它变回剧本。</b></span></h1>
-    <p class="lead">放进一部短剧，拿到剧本和分镜表。<br class="only-phone">台词不经 AI 改写。</p>
+    <p class="lead">放进一部短剧，拿到剧本和分镜表。<br class="narrow-break">台词不经 AI 改写。</p>
     <div class="get" data-get>
       <a class="btn btn--p" data-for="mac" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a>
       <a class="btn btn--d" data-for="win" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a>
-      <button class="btn btn--p only-phone" type="button" data-copy="https://kimidance.com/download/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 5.500V3h7.500v7.500h-2.500M3 5.500h7.500V13H3z"/></svg><span>复制下载链接</span></button>
+      <button class="btn btn--p" type="button" data-copy="https://kimidance.com/download/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 5.500V3h7.500v7.500h-2.500M3 5.500h7.500V13H3z"/></svg><span>复制下载链接</span></button>
     </div>
-    <p class="note"><span class="only-desk">注册送 100 积分，够拆 10 分钟视频。用完后按量付费。</span><span class="only-phone">请在 Mac 或 Windows 电脑上安装。<br>注册送 100 积分，用完后按量付费。</span></p>
-    <div class="copy-fallback only-phone" data-copy-fallback hidden>
+    <p class="note"><span class="desktop-note">注册送 100 积分，够拆 10 分钟视频。用完后按量付费。</span><span class="copy-note">请在 Mac 或 Windows 电脑上安装。<br>注册送 100 积分，用完后按量付费。</span></p>
+    <div class="copy-fallback" data-copy-fallback hidden>
       <p data-copy-status role="status">复制失败。请长按或选中下面的地址，手动复制。</p>
       <input data-copy-url type="text" readonly value="https://kimidance.com/download/" aria-label="下载页地址">
       <button class="btn btn--d" type="button" data-copy-again>再试一次复制</button>
@@ -204,7 +216,7 @@ const ogImage = 'https://kimidance.com/home/img/og.jpg'
       <div class="card" data-card="mac"><div><h3>Mac</h3><p>{MAC_SIZE}。要 Apple 芯片（M1 及以后），建议 macOS 14 以上。已通过 Apple 公证。</p></div><a class="btn btn--p" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a></div>
       <div class="card" data-card="win"><div><h3>Windows</h3><p>{WIN_SIZE}。要 64 位的 Windows 10 或 11，一般不需要管理员权限。</p></div><a class="btn btn--d" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a></div>
     </div>
-    <p class="down-more"><button class="btn btn--p only-phone" type="button" data-copy="https://kimidance.com/download/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 5.500V3h7.500v7.500h-2.500M3 5.500h7.500V13H3z"/></svg><span>复制下载链接</span></button><a href="/download/">安装步骤和文件校验值</a></p>
+    <p class="down-more"><button class="btn btn--p" type="button" data-copy="https://kimidance.com/download/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 5.500V3h7.500v7.500h-2.500M3 5.500h7.500V13H3z"/></svg><span>复制下载链接</span></button><a href="/download/">安装步骤和文件校验值</a></p>
     <div class="copy-fallback" data-copy-fallback hidden>
       <p data-copy-status role="status">复制失败。请长按或选中下面的地址，手动复制。</p>
       <input data-copy-url type="text" readonly value="https://kimidance.com/download/" aria-label="下载页地址">
