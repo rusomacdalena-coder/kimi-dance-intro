@@ -62,3 +62,31 @@ test('homepage JSON-LD and twitter:image prefer https://kimidance.com/home/img/o
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/)
   assert.match(html, /<meta name="robots" content="max-image-preview:large"/)
 })
+
+function jpegSize(buffer) {
+  let offset = 2
+  while (offset < buffer.length - 8) {
+    if (buffer[offset] !== 0xff) {
+      offset += 1
+      continue
+    }
+    const marker = buffer[offset + 1]
+    if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+      return { height: buffer.readUInt16BE(offset + 5), width: buffer.readUInt16BE(offset + 7) }
+    }
+    if (marker === 0xd8 || marker === 0xd9 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      offset += 2
+      continue
+    }
+    offset += 2 + buffer.readUInt16BE(offset + 2)
+  }
+  return null
+}
+
+test('published og.jpg is the 1200x630 homepage share card', async () => {
+  const publicJpg = await readFile(new URL('../public/home/img/og.jpg', import.meta.url))
+  const docsJpg = await readFile(new URL('../docs/home/img/og.jpg', import.meta.url))
+  assert.deepEqual(jpegSize(publicJpg), { width: 1200, height: 630 })
+  assert.deepEqual(jpegSize(docsJpg), { width: 1200, height: 630 })
+  assert.equal(Buffer.compare(publicJpg, docsJpg), 0)
+})

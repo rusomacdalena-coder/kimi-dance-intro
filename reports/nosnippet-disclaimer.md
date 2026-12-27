@@ -38,10 +38,22 @@ Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`sec
 - 增加 `<meta name="twitter:image" content="https://kimidance.com/home/img/og.jpg">`
 - `tests/nosnippet-disclaimer.test.mjs` 增加断言：JSON-LD `image` 与 `twitter:image` 都指向 `og.jpg`
 
+## 追加：重做 og.jpg
+
+日期：2026-12-27
+
+旧 `public/home/img/og.jpg` 仍是「爆款的剧本没人会给你。那就把它变回剧本。」。已按 `src/pages/index.astro` 当前首页口号重做 1200×630 JPEG：
+
+- 标题：`把任何片子，` / `直接拆成剧本和分镜`
+- 副文案：`短剧、漫剧、影视长片都能拆。自动出文学剧本、分镜速查表和叙事节奏分析，台词不经 AI 改写，下载即免费试拆 10 分钟`
+- 构图：深色底、左上 Kimidance 标志、右侧/底部胶片、保留「画面由 AI 生成」；无导航、无下载按钮
+- 构建后 `docs/home/img/og.jpg` 与 `public/home/img/og.jpg` 字节一致
+- 预览：`/opt/cursor/artifacts/og-preview.jpg`
+
 ## 验证
 
 - `npm run build` 成功。
-- `npm test`：50 通过，0 失败。
+- `npm test`：51 通过，0 失败。
 - 本地预览 `http://127.0.0.1:4321/` 与 `http://127.0.0.1:4321/download/`：1440px 与 390px 下，「使用须知」和免责段仍可见；首页页脚链接可点，「下载」进入 `/download/`；无横向溢出。
 - 截图：`/opt/cursor/artifacts/home-footer-desktop.png`、`/opt/cursor/artifacts/home-footer-mobile.png`、`/opt/cursor/artifacts/download-notice-desktop.png`、`/opt/cursor/artifacts/download-notice-mobile.png`。
 
@@ -49,6 +61,7 @@ Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`sec
 
 - 功能提交：`61e21c4dd917c1aca432153689d92c5f3bcc9b12`
 - 缩略图提交：`e8618a80b9ef4a6abdca9f2078335c073b11e914`
+- og.jpg 重做提交：已做，未提交，hash 待补。
 
 ## 未做
 
