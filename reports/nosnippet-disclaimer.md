@@ -67,3 +67,12 @@ Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`sec
 
 - 未合并 `main`。合并并等 Google 重新抓取之前，线上搜索摘要不会变。
 - Aikido 扫描因本环境未登录未能执行。
+
+## 合并与上线
+
+日期：2026-12-27
+
+- PR #22 已合并。`main`：`7e8bccdd89b7a7e37aae42c3749e25f2a326e8a6`。
+- 线上 `https://kimidance.com/` 已出现 `data-nosnippet`、`max-image-preview:large`、`twitter:image`、JSON-LD `image`。
+- 线上 `https://kimidance.com/home/img/og.jpg` SHA-256 `23f85fb05cbdc199f225e556039443e4e0a52e9649f2cba687342d65e73214f6`，与 `docs/home/img/og.jpg` 一致。
+- Google 搜索结果是否已更新：UNKNOWN，去搜 `kimidance.com` 核对。
