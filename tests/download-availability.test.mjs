@@ -2,8 +2,12 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
-const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
-const WIN_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.6.0-x64.exe'
+const MAC_URL =
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const WIN_URL =
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-Windows-Setup-0.6.0-x64.exe'
+const MAC_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const WIN_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.6.0-x64.exe'
 const MAC_SHA = '68606399f35ad1e29e3cd4e76c09d16d64015540411eb5eeba04123debd91e97'
 const WIN_SHA = 'd1a05d2c1dc0cd50e384642167db52a918aed3d603449846e4dbb34cba0be00b'
 
@@ -18,9 +22,13 @@ test('homepage and download page share the same installer data', async () => {
   assert.match(homeSource, /from '\.\.\/lib\/downloads\.mjs'/)
   assert.match(shared, new RegExp(MAC_URL.replaceAll('.', '\\.')))
   assert.match(shared, new RegExp(WIN_URL.replaceAll('.', '\\.')))
+  assert.match(shared, /MAC_LEGACY_URL = 'https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip'/)
+  assert.match(shared, /WIN_LEGACY_URL = 'https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe'/)
   assert.match(shared, /约 403 MB/)
   assert.match(shared, /约 542 MB/)
   assert.match(shared, /0\.6\.0/)
+  assert.match(shared, new RegExp(MAC_SHA))
+  assert.match(shared, new RegExp(WIN_SHA))
 
   for (const content of [download, home]) {
     assert.match(content, new RegExp(MAC_URL.replaceAll('.', '\\.')))
@@ -37,6 +45,26 @@ test('homepage and download page share the same installer data', async () => {
       /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-Windows-Setup-0\.6\.0-x64\.exe)[^"' ]+\.(?:exe|msi)/,
     )
   }
+
+  assert.match(download, new RegExp(MAC_SHA))
+  assert.match(download, new RegExp(WIN_SHA))
+})
+
+test('download page keeps the preserved api.kimidance.com backup links', async () => {
+  const downloadSource = await readFile(new URL('../src/pages/download.astro', import.meta.url), 'utf8')
+  const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
+
+  for (const content of [downloadSource, built]) {
+    assert.match(content, /MAC_LEGACY_URL|api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
+    assert.match(content, /WIN_LEGACY_URL|api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
+    assert.match(content, /备用链接/)
+  }
+
+  assert.match(downloadSource, /href=\{MAC_LEGACY_URL\}/)
+  assert.match(downloadSource, /href=\{WIN_LEGACY_URL\}/)
+  assert.match(built, new RegExp('href="' + MAC_LEGACY_URL.replaceAll('.', '\\.') + '"'))
+  assert.match(built, new RegExp('href="' + WIN_LEGACY_URL.replaceAll('.', '\\.') + '"'))
+  assert.equal(built.split('备用链接').length - 1, 2)
 })
 
 test('download page publishes the verified macOS 0.6.0 release', async () => {
@@ -56,7 +84,7 @@ test('download page publishes the verified macOS 0.6.0 release', async () => {
   assert.match(built, /0\.6\.0 \(macOS\) \/ 0\.6\.0 \(Windows\)/)
   assert.match(built, /版本 0\.6\.0/)
   assert.match(built, /约 403 MB/)
-  assert.match(built, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
+  assert.match(built, new RegExp(MAC_URL.replaceAll('.', '\\.')))
   assert.match(built, new RegExp(MAC_SHA))
   assert.doesNotMatch(built, /Kimidance-0\.4\.26-macOS\.dmg/)
   assert.doesNotMatch(built, /ab892d5601fff1ab08c4e77733ffd6c2999380a9cb17d7cf202140565e2dfa3c/)
@@ -99,7 +127,7 @@ test('download page publishes the authorized Windows 0.6.0 release', async () =>
   assert.doesNotMatch(built, /66735b16d67c7b42ef2514ee34e287a80cb052dd16cc7a7d5594b9d4807c6118/)
   assert.doesNotMatch(built, /Kimidance-Windows-Setup-0\.4\.10-r15-x64\.exe/)
   assert.doesNotMatch(built, /bc1204c181ffa5721789e0042ea28e5f0da0df3bf270fbb90335458ad3fd3d0e/)
-  assert.match(built, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
+  assert.match(built, new RegExp(WIN_URL.replaceAll('.', '\\.')))
   assert.doesNotMatch(built, /Kimidance-Windows-Setup-0\.4\.9-r14-x64\.exe/)
   assert.doesNotMatch(built, /ff4ca723c071fbbec52e29eb15fa0f90de0ec46d5cbca2c0a5a209adf60fcf10/)
   assert.doesNotMatch(built, /releases\/download\/windows-v0\.4\.8-r13/)
@@ -135,6 +163,8 @@ test('两个页面的所有下载按钮均指向已校验的双端包，安装�
     assert.match(page, /安装包尚未签名/)
     assert.doesNotMatch(page, /已通过 Apple 公证|Developer ID|\.dmg|仍要运行|加入信任|0\.4\.2[67]/)
   }
+  assert.equal(download.split('href="' + MAC_LEGACY_URL + '"').length - 1, 1)
+  assert.equal(download.split('href="' + WIN_LEGACY_URL + '"').length - 1, 1)
   assert.ok(download.includes('shasum -a 256 ~/Downloads/' + MAC_URL.split('/').pop()))
   assert.ok(download.includes('Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\\Downloads\\' + WIN_URL.split('/').pop() + '"'))
   assert.match(download, /访达.*ZIP/)

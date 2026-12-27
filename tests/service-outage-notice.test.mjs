@@ -59,6 +59,8 @@ test('首页和下载页撤掉声明后，其余内容不变：下载入口和�
   assert.match(download, /公测中。注册送 10 分钟，够拆约 5 集短剧/)
   assert.doesNotMatch(download, /邀请码/)
   assert.doesNotMatch(download, /客户端下载暂时关闭/)
+  assert.match(download, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
+  assert.match(download, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
   assert.match(download, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
   assert.match(download, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
   assert.match(download, /下载 macOS 版 0\.6\.0/)
