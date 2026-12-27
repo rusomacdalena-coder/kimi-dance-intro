@@ -26,16 +26,29 @@ Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`sec
 - 下载页：用 `<div data-nosnippet>` 包住「—— 使用须知」和免责段。
 - 新增 `tests/nosnippet-disclaimer.test.mjs`，断言构建后的首页和下载页免责声明在 `data-nosnippet` 包装内，且首页页脚链接不在包装内。
 
+## 追加：首页搜索缩略图
+
+日期：2026-12-27
+
+首页原先已有 `og:image` 指向 `https://kimidance.com/home/img/og.jpg`，但 `SoftwareApplication` JSON-LD 没有 `image`，`<head>` 也没有 `twitter:card`、`twitter:image`、`max-image-preview:large`。本次只改 `src/pages/index.astro`：
+
+- JSON-LD 增加 `"image": "https://kimidance.com/home/img/og.jpg"`
+- 增加 `<meta name="robots" content="max-image-preview:large">`（首页原先没有 robots meta）
+- 增加 `<meta name="twitter:card" content="summary_large_image">`
+- 增加 `<meta name="twitter:image" content="https://kimidance.com/home/img/og.jpg">`
+- `tests/nosnippet-disclaimer.test.mjs` 增加断言：JSON-LD `image` 与 `twitter:image` 都指向 `og.jpg`
+
 ## 验证
 
 - `npm run build` 成功。
-- `npm test`：49 通过，0 失败。
+- `npm test`：50 通过，0 失败。
 - 本地预览 `http://127.0.0.1:4321/` 与 `http://127.0.0.1:4321/download/`：1440px 与 390px 下，「使用须知」和免责段仍可见；首页页脚链接可点，「下载」进入 `/download/`；无横向溢出。
 - 截图：`/opt/cursor/artifacts/home-footer-desktop.png`、`/opt/cursor/artifacts/home-footer-mobile.png`、`/opt/cursor/artifacts/download-notice-desktop.png`、`/opt/cursor/artifacts/download-notice-mobile.png`。
 
 ## 提交
 
 - 功能提交：`61e21c4dd917c1aca432153689d92c5f3bcc9b12`
+- 缩略图提交：已做，未提交，hash 待补。
 
 ## 未做
 

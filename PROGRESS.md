@@ -15,6 +15,7 @@
 - 2026-12-26：已修（未发版、用户未拿到）：人物筛选后稿纸行被预留高度拉开。`.sheet` 与 `.sheet p` 改为 `align-content: start`。提交 `000ad6fb4b0fbe70231ae8b1358bf3b1fd9c4601`。
 - 2026-12-27：开工核对。文件说：`main` 在 `ec7c25e`（已合并 PR #20）。实况：`main` 在 `2da8152`（已合并 PR #21 稿纸格子对齐）。
 - 2026-12-27：已修（未发版、用户未拿到）：首页页脚和下载页「使用须知」免责声明包进 `div data-nosnippet`，避免 Google 把这段当搜索摘要。页脚链接留在包装外。源码 `src/pages/index.astro`、`src/pages/download.astro`。构建产物 `docs/index.html`、`docs/download/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `61e21c4dd917c1aca432153689d92c5f3bcc9b12`。
+- 2026-12-27：已修（未发版、用户未拿到）：首页补搜索缩略图信号。`SoftwareApplication` JSON-LD 增加 `"image": "https://kimidance.com/home/img/og.jpg"`；`<head>` 增加 `robots` `max-image-preview:large`、`twitter:card` `summary_large_image`、`twitter:image` 指向同一张 `og.jpg`。源码 `src/pages/index.astro`。构建产物 `docs/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。已做，未提交，hash 待补。
 
 ## 已定决策
 
@@ -32,6 +33,7 @@
 - 2026-12-26：手机宽度下镜头卡片改为 `position: relative; top: auto`，不再吸顶。理由：吸顶卡片会盖住稿纸正文；只改 `position` 而不清掉桌面留下的 `top: 104px`，相对定位仍会把卡片下移盖住第一行。
 - 2026-12-26：稿纸网格使用 `align-content: start`。理由：人物筛选会把 `.sheet` 的 `minHeight` 锁在未筛选高度；默认 stretch 会把剩下的台词行拉开。
 - 2026-12-27：「使用须知」免责声明用 `div data-nosnippet` 包住，不把属性写在 `<p>` 上。理由：Google Search Central 文档写明 `data-nosnippet` 只对 `span`、`div`、`section` 生效。首页包装只含标题和免责段，`.foot-links` 留在包装外。下载页同样包住「—— 使用须知」和免责段。`src/components/LandingPage.tsx` 未改：该组件当前没有任何页面引用，不进入构建。
+- 2026-12-27：首页搜索缩略图优先用 `https://kimidance.com/home/img/og.jpg`。理由：首页原先已有 `og:image`，但缺少 JSON-LD `image`、`twitter:image` 和 `max-image-preview:large`，Google 可能改抓正文或演示图。
 
 ## 试过但失败的路
 

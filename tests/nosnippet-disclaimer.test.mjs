@@ -50,3 +50,15 @@ test('download page 「使用须知」 disclaimer is inside data-nosnippet', asy
   assert.ok(disclaimerBlock, 'download page disclaimer is missing a data-nosnippet wrapper')
   assert.match(disclaimerBlock, /使用须知/)
 })
+
+test('homepage JSON-LD and twitter:image prefer https://kimidance.com/home/img/og.jpg', async () => {
+  const html = await read('docs/index.html')
+  const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(jsonLdMatch, 'homepage is missing JSON-LD')
+  const jsonLd = JSON.parse(jsonLdMatch[1])
+  assert.equal(jsonLd['@type'], 'SoftwareApplication')
+  assert.equal(jsonLd.image, 'https://kimidance.com/home/img/og.jpg')
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/kimidance\.com\/home\/img\/og\.jpg"/)
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/)
+  assert.match(html, /<meta name="robots" content="max-image-preview:large"/)
+})
