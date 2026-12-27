@@ -13,6 +13,10 @@
 - 2026-12-26：开工核对。文件说：`main` 在 `99df6df`（已合并 PR #17、PR #19）。实况：`main` 在 `ec7c25e`（已合并 PR #20，v0.6.0 分钟口径已进 main）。
 - 2026-12-26：已修（未发版、用户未拿到）：首页稿纸改成一字一格，手机镜头卡片不再盖住剧本。分支 `cursor/manuscript-grid-align-7949`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `f05e66537075baf6ee4fae81111142ad92b678e6`。
 - 2026-12-26：已修（未发版、用户未拿到）：人物筛选后稿纸行被预留高度拉开。`.sheet` 与 `.sheet p` 改为 `align-content: start`。提交 `000ad6fb4b0fbe70231ae8b1358bf3b1fd9c4601`。
+- 2026-12-27：开工核对。文件说：`main` 在 `ec7c25e`（已合并 PR #20）。实况：`main` 在 `2da8152`（已合并 PR #21 稿纸格子对齐）。
+- 2026-12-27：已修（未发版、用户未拿到）：首页页脚和下载页「使用须知」免责声明包进 `div data-nosnippet`，避免 Google 把这段当搜索摘要。页脚链接留在包装外。源码 `src/pages/index.astro`、`src/pages/download.astro`。构建产物 `docs/index.html`、`docs/download/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `61e21c4dd917c1aca432153689d92c5f3bcc9b12`。
+- 2026-12-27：已修（未发版、用户未拿到）：首页补搜索缩略图信号。`SoftwareApplication` JSON-LD 增加 `"image": "https://kimidance.com/home/img/og.jpg"`；`<head>` 增加 `robots` `max-image-preview:large`、`twitter:card` `summary_large_image`、`twitter:image` 指向同一张 `og.jpg`。源码 `src/pages/index.astro`。构建产物 `docs/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `e8618a80b9ef4a6abdca9f2078335c073b11e914`。
+- 2026-12-27：已修（未发版、用户未拿到）：重做 `public/home/img/og.jpg` 与构建产物 `docs/home/img/og.jpg`，改成当前首页口号「把任何片子， / 直接拆成剧本和分镜」。1200×630 JPEG。预览副本 `/opt/cursor/artifacts/og-preview.jpg`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `25cfea804e90e37250fe9f2231e3ebd5231161ad`。
 
 ## 已定决策
 
@@ -29,6 +33,9 @@
 - 2026-12-26：稿纸对齐不再靠 `letter-spacing: calc(var(--c) - var(--fs))` 去凑格子。每个汉字和标点单独占一个 `.ch` 格子，场号 `1-1` 占两格。理由：字宽、回退字体和手机字号调整都会让字距方案漂出格线。
 - 2026-12-26：手机宽度下镜头卡片改为 `position: relative; top: auto`，不再吸顶。理由：吸顶卡片会盖住稿纸正文；只改 `position` 而不清掉桌面留下的 `top: 104px`，相对定位仍会把卡片下移盖住第一行。
 - 2026-12-26：稿纸网格使用 `align-content: start`。理由：人物筛选会把 `.sheet` 的 `minHeight` 锁在未筛选高度；默认 stretch 会把剩下的台词行拉开。
+- 2026-12-27：「使用须知」免责声明用 `div data-nosnippet` 包住，不把属性写在 `<p>` 上。理由：Google Search Central 文档写明 `data-nosnippet` 只对 `span`、`div`、`section` 生效。首页包装只含标题和免责段，`.foot-links` 留在包装外。下载页同样包住「—— 使用须知」和免责段。`src/components/LandingPage.tsx` 未改：该组件当前没有任何页面引用，不进入构建。
+- 2026-12-27：首页搜索缩略图优先用 `https://kimidance.com/home/img/og.jpg`。理由：首页原先已有 `og:image`，但缺少 JSON-LD `image`、`twitter:image` 和 `max-image-preview:large`，Google 可能改抓正文或演示图。
+- 2026-12-27：`og.jpg` 口号必须跟 `src/pages/index.astro` 首页 Hero 一致。理由：旧图仍写「爆款的剧本没人会给你。那就把它变回剧本。」，和当前首页不符。分享图保留深色底、左上 Kimidance 标志、右侧胶片和「画面由 AI 生成」，不放导航和下载按钮。
 
 ## 试过但失败的路
 
