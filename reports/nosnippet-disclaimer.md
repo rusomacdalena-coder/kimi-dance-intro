@@ -1,0 +1,43 @@
+# 页脚「使用须知」不再作为搜索摘要
+
+日期：2026-12-27
+
+## 开工核对
+
+- 文件 `PROGRESS.md` 说：`main` 在 `ec7c25e`（已合并 PR #20）。
+- 实况：`main` 在 `2da8152`（已合并 PR #21）。
+
+## 问题
+
+搜索 `kimidance.com` 时，Google 把首页页脚免责声明「积米律动是一个拉片学习工具。你上传的视频，版权属于原作者或版权方……」抽成摘要，而没有用页面的 meta description。
+
+## 排查范围
+
+- 首页 `src/pages/index.astro`：`.foot-law` 内有「使用须知」标题、免责段、`.foot-links`。
+- 下载页 `src/pages/download.astro`：正文里有「—— 使用须知」和同一段免责声明。
+- 内页共用页脚 `src/layouts/ArticleLayout.astro`：只有链接行，没有这段免责声明。
+- `src/components/LandingPage.tsx`：有「使用须知」段，但当前没有任何页面引用，不进入构建。
+
+## 修法
+
+Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`section` 生效，所以没有把属性写在 `<p>` 上。
+
+- 首页：用 `<div data-nosnippet>` 包住「使用须知」标题和免责段。`.foot-links` 留在包装外，链接仍可被抓取。
+- 下载页：用 `<div data-nosnippet>` 包住「—— 使用须知」和免责段。
+- 新增 `tests/nosnippet-disclaimer.test.mjs`，断言构建后的首页和下载页免责声明在 `data-nosnippet` 包装内，且首页页脚链接不在包装内。
+
+## 验证
+
+- `npm run build` 成功。
+- `npm test`：49 通过，0 失败。
+- 本地预览 `http://127.0.0.1:4321/` 与 `http://127.0.0.1:4321/download/`：1440px 与 390px 下，「使用须知」和免责段仍可见；首页页脚链接可点，「下载」进入 `/download/`；无横向溢出。
+- 截图：`/opt/cursor/artifacts/home-footer-desktop.png`、`/opt/cursor/artifacts/home-footer-mobile.png`、`/opt/cursor/artifacts/download-notice-desktop.png`、`/opt/cursor/artifacts/download-notice-mobile.png`。
+
+## 提交
+
+- 功能提交：已做，未提交，hash 待补。
+
+## 未做
+
+- 未合并 `main`。合并并等 Google 重新抓取之前，线上搜索摘要不会变。
+- Aikido 扫描因本环境未登录未能执行。
