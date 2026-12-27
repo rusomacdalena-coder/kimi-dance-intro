@@ -18,7 +18,7 @@
 - 2026-12-27：已修（未发版、用户未拿到）：首页补搜索缩略图信号。`SoftwareApplication` JSON-LD 增加 `"image": "https://kimidance.com/home/img/og.jpg"`；`<head>` 增加 `robots` `max-image-preview:large`、`twitter:card` `summary_large_image`、`twitter:image` 指向同一张 `og.jpg`。源码 `src/pages/index.astro`。构建产物 `docs/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `e8618a80b9ef4a6abdca9f2078335c073b11e914`。
 - 2026-12-27：已修（未发版、用户未拿到）：重做 `public/home/img/og.jpg` 与构建产物 `docs/home/img/og.jpg`，改成当前首页口号「把任何片子， / 直接拆成剧本和分镜」。1200×630 JPEG。预览副本 `/opt/cursor/artifacts/og-preview.jpg`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `25cfea804e90e37250fe9f2231e3ebd5231161ad`。
 - 2026-12-27：开工核对。文件说：`main` 在 `2da8152`（已合并 PR #21）。实况：`main` 在 `7e8bccd`（已合并 PR #22）。`src/lib/downloads.mjs` 主下载地址仍是 `https://api.kimidance.com/downloads/` 的 0.6.0 包。
-- 2026-12-27：已修（未发版、用户未拿到）：macOS / Windows 0.6.0 主下载按钮改到腾讯云广州 COS，下载页保留旧 `api.kimidance.com/downloads/` 地址为「备用链接」。源码 `src/lib/downloads.mjs`、`src/pages/download.astro`。构建产物 `docs/`。报告 `reports/cos-guangzhou-downloads.md`。已做，未提交，hash 待补。
+- 2026-12-27：已修（未发版、用户未拿到）：macOS / Windows 0.6.0 主下载按钮改到腾讯云广州 COS，下载页保留旧 `api.kimidance.com/downloads/` 地址为「备用链接」。源码 `src/lib/downloads.mjs`、`src/pages/download.astro`。构建产物 `docs/`。报告 `reports/cos-guangzhou-downloads.md`。提交 `5582164e1b478803bc5ad8ddde274f48bea2b611`。
 
 ## 已定决策
 
