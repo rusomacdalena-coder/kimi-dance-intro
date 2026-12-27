@@ -9,6 +9,8 @@ test('download page keeps official installers and wraps long checksum text', asy
   const cssFiles = (await readdir(new URL('../docs/_astro', import.meta.url))).filter((name) => name.endsWith('.css'))
   const css = (await Promise.all(cssFiles.map((name) => read('docs/_astro/' + name)))).join('\n')
 
+  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
+  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
   assert.match(html, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
   assert.match(html, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
   assert.match(html, /d1a05d2c1dc0cd50e384642167db52a918aed3d603449846e4dbb34cba0be00b/)

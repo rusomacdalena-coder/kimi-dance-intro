@@ -2,10 +2,12 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro'
 import {
   MAC_URL,
+  MAC_LEGACY_URL,
   MAC_SHA256,
   MAC_SIZE,
   MAC_FILENAME,
   WIN_URL,
+  WIN_LEGACY_URL,
   WIN_SHA256,
   WIN_SIZE,
   WIN_FILENAME,
@@ -71,6 +73,12 @@ const softwareApp = {
       >
         下载 macOS 版 {MAC_VERSION}
       </a>
+      <a
+        href={MAC_LEGACY_URL}
+        class="text-xs text-muted-foreground text-center underline underline-offset-2"
+      >
+        备用链接
+      </a>
     </div>
 
     <div class="rounded-2xl surface-glass p-6 flex flex-col gap-3">
@@ -91,6 +99,12 @@ const softwareApp = {
         class="btn-secondary mt-2"
       >
         下载 Windows 版 {WIN_VERSION}
+      </a>
+      <a
+        href={WIN_LEGACY_URL}
+        class="text-xs text-muted-foreground text-center underline underline-offset-2"
+      >
+        备用链接
       </a>
     </div>
   </div>

@@ -17,14 +17,19 @@ async function walk(dir) {
   return files
 }
 
-const MAC_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
-const WIN_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.6.0-x64.exe'
-const ALLOWED = new Set([MAC_URL, WIN_URL])
+const MAC_URL =
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const WIN_URL =
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-Windows-Setup-0.6.0-x64.exe'
+const MAC_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const WIN_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.6.0-x64.exe'
+const ALLOWED = new Set([MAC_URL, WIN_URL, MAC_LEGACY_URL, WIN_LEGACY_URL])
 
 test('built site offers only the official macOS 0.6.0 and Windows 0.6.0 installers and no pause notice', async () => {
   const root = fileURLToPath(new URL('../docs/', import.meta.url))
   const files = await walk(root)
-  const installerUrl = /https:\/\/api\.kimidance\.com\/downloads\/[^\s"'<>]*/g
+  const installerUrl =
+    /https:\/\/(?:api\.kimidance\.com\/downloads|kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com)\/[^\s"'<>]*/g
 
   for (const file of files) {
     assert.equal(/\.(?:zip|dmg|exe)$/i.test(file), false, file)
@@ -41,6 +46,10 @@ test('built site offers only the official macOS 0.6.0 and Windows 0.6.0 installe
   const download = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
   assert.equal(download.includes(MAC_URL), true)
   assert.equal(download.includes(WIN_URL), true)
+  assert.equal(download.includes(MAC_LEGACY_URL), true)
+  assert.equal(download.includes(WIN_LEGACY_URL), true)
   const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8')
+  assert.equal(home.includes(MAC_URL), true)
+  assert.equal(home.includes(WIN_URL), true)
   assert.equal(home.includes('href="/download/"'), true)
 })
