@@ -61,7 +61,7 @@ Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`sec
 
 - 功能提交：`61e21c4dd917c1aca432153689d92c5f3bcc9b12`
 - 缩略图提交：`e8618a80b9ef4a6abdca9f2078335c073b11e914`
-- og.jpg 重做提交：已做，未提交，hash 待补。
+- og.jpg 重做提交：`25cfea804e90e37250fe9f2231e3ebd5231161ad`
 
 ## 未做
 
