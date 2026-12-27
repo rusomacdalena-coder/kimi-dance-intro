@@ -14,7 +14,7 @@
 - 2026-12-26：已修（未发版、用户未拿到）：首页稿纸改成一字一格，手机镜头卡片不再盖住剧本。分支 `cursor/manuscript-grid-align-7949`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `f05e66537075baf6ee4fae81111142ad92b678e6`。
 - 2026-12-26：已修（未发版、用户未拿到）：人物筛选后稿纸行被预留高度拉开。`.sheet` 与 `.sheet p` 改为 `align-content: start`。提交 `000ad6fb4b0fbe70231ae8b1358bf3b1fd9c4601`。
 - 2026-12-27：开工核对。文件说：`main` 在 `ec7c25e`（已合并 PR #20）。实况：`main` 在 `2da8152`（已合并 PR #21 稿纸格子对齐）。
-- 2026-12-27：已修（未发版、用户未拿到）：首页页脚和下载页「使用须知」免责声明包进 `div data-nosnippet`，避免 Google 把这段当搜索摘要。页脚链接留在包装外。源码 `src/pages/index.astro`、`src/pages/download.astro`。构建产物 `docs/index.html`、`docs/download/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。已做，未提交，hash 待补。
+- 2026-12-27：已修（未发版、用户未拿到）：首页页脚和下载页「使用须知」免责声明包进 `div data-nosnippet`，避免 Google 把这段当搜索摘要。页脚链接留在包装外。源码 `src/pages/index.astro`、`src/pages/download.astro`。构建产物 `docs/index.html`、`docs/download/index.html`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `61e21c4dd917c1aca432153689d92c5f3bcc9b12`。
 
 ## 已定决策
 

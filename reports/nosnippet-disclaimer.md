@@ -35,7 +35,7 @@ Google Search Central 文档规定 `data-nosnippet` 只对 `span`、`div`、`sec
 
 ## 提交
 
-- 功能提交：已做，未提交，hash 待补。
+- 功能提交：`61e21c4dd917c1aca432153689d92c5f3bcc9b12`
 
 ## 未做
 
