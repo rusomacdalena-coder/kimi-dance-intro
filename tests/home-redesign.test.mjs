@@ -11,7 +11,7 @@ test('homepage keeps AI labels, official downloads, and promo red lines', async 
   assert.match(home, /画面由 AI 生成/)
   assert.match(home, /台词不经 AI 改写/)
   assert.match(home, /语音识别的错字可能存在，投稿前请人工核对/)
-  assert.match(home, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
+  assert.match(home, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.3-stable-macOS-arm64\.zip/)
   assert.match(home, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.3-stable-Windows-x64-setup\.exe/)
   assert.match(home, /\/home\/site\.js/)
   assert.match(home, /\/favicon\.svg/)
