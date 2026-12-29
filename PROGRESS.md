@@ -24,7 +24,7 @@
 - 已发版：否。本分支只开 PR，不合并 `main`。
 - 用户已拿到：否。
 - 2026-12-29：开工核对。文件说：最近一条下载相关记录仍是 0.6.2 主下载发布，当时写「已修（未发版）」。实况：`main` 在 `547bbfd`（已合并 PR #25）。`src/lib/downloads.mjs` 的 0.6.2 SHA-256 仍是 `80272603974d2d4bf2435848b323a4e5f1759a4e776c03ac4b930385e2febf8c` / `aab1d5683101aaa52f52eebb1b82b16798987667357acd9ebc44c27334bac398`。
-- 2026-12-29：已修（未发版、用户未拿到）：v0.6.2 广州 COS 安装包 SHA-256 改为与当日重建包一致。macOS `e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484`（`Kimidance-0.6.2-stable-macOS-arm64.zip`，409122534 字节，2026-12-29 从广州 COS 下载后 `sha256sum`）。Windows `e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944`（`Kimidance-0.6.2-stable-Windows-x64-setup.exe`，542821699 字节，2026-12-29 从广州 COS 下载后 `sha256sum`）。版本号、文件名、广州 COS URL、显示大小、备用链接未改。源码 `src/lib/downloads.mjs`。构建产物 `docs/download/index.html`。`docs/index.html` 不含 SHA-256 字段，重建后内容未变。已做，未提交，hash 待补。
+- 2026-12-29：已修（未发版、用户未拿到）：v0.6.2 广州 COS 安装包 SHA-256 改为与当日重建包一致。macOS `e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484`（`Kimidance-0.6.2-stable-macOS-arm64.zip`，409122534 字节，2026-12-29 从广州 COS 下载后 `sha256sum`）。Windows `e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944`（`Kimidance-0.6.2-stable-Windows-x64-setup.exe`，542821699 字节，2026-12-29 从广州 COS 下载后 `sha256sum`）。版本号、文件名、广州 COS URL、显示大小、备用链接未改。源码 `src/lib/downloads.mjs`。构建产物 `docs/download/index.html`。`docs/index.html` 不含 SHA-256 字段，重建后内容未变。提交 `3457969f3c4dbb8835f78c4507b5605ea383e3c0`。
 - 已发版：否。本分支只开 PR，不合并 `main`。
 - 用户已拿到：否。
 
