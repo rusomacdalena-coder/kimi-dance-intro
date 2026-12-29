@@ -2,7 +2,9 @@
 import '../styles/selection.css'
 import {
   MAC_URL,
+  MAC_FILENAME,
   WIN_URL,
+  WIN_FILENAME,
   MAC_SIZE,
   WIN_SIZE,
   MAC_VERSION,
@@ -102,8 +104,8 @@ const sheetHtml = (raw) =>
     <h1><span><b>把任何片子，</b></span><span><b>直接拆成剧本和分镜</b></span></h1>
     <p class="lead">短剧、漫剧、影视长片都能拆。<br class="only-phone">自动出文学剧本、分镜速查表和叙事节奏分析，台词不经 AI 改写，下载即免费试拆 10 分钟</p>
     <div class="get" data-get>
-      <a class="btn btn--p" data-for="mac" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a>
-      <a class="btn btn--d" data-for="win" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a>
+      <a class="btn btn--p" data-for="mac" href={MAC_URL} download={MAC_FILENAME}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a>
+      <a class="btn btn--d" data-for="win" href={WIN_URL} download={WIN_FILENAME}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a>
       <a class="btn btn--p only-phone" href="#download"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载桌面端</a><a class="see-sample" href="#sample">先看拆出来的效果<span class="arr" aria-hidden="true"> ↓</span></a>    </div>
     <p class="note"><span class="only-desk">公测中，支持 Mac 和 Windows</span><span class="only-phone">客户端装在电脑上，Mac 和 Windows 都能用</span></p>
   </div>
@@ -415,8 +417,8 @@ const sheetHtml = (raw) =>
   <div class="wrap down-in">
     <h2><span>下载桌面端</span></h2>
     <div class="cards">
-      <div class="card" data-card="mac"><div><h3>Mac</h3><p>版本 {MAC_VERSION}，{MAC_SIZE}。仅限 Apple 芯片，需 macOS 13 或更高版本。ZIP 包尚未通过 Apple 公证。</p></div><a class="btn btn--p" href={MAC_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a></div>
-      <div class="card" data-card="win"><div><h3>Windows</h3><p>版本 {WIN_VERSION}，{WIN_SIZE}。适用于 64 位 Windows 10 或 11，安装包尚未签名。</p></div><a class="btn btn--d" href={WIN_URL}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a></div>
+      <div class="card" data-card="mac"><div><h3>Mac</h3><p>版本 {MAC_VERSION}，{MAC_SIZE}。仅限 Apple 芯片，需 macOS 13 或更高版本。ZIP 包尚未通过 Apple 公证。</p></div><a class="btn btn--p" href={MAC_URL} download={MAC_FILENAME}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Mac 版</a></div>
+      <div class="card" data-card="win"><div><h3>Windows</h3><p>版本 {WIN_VERSION}，{WIN_SIZE}。适用于 64 位 Windows 10 或 11，安装包尚未签名。</p></div><a class="btn btn--d" href={WIN_URL} download={WIN_FILENAME}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.500v7.500M4.700 7 8 10.300 11.300 7M3 13.200h10"/></svg>下载 Windows 版</a></div>
     </div>
     <p class="down-more"><button class="btn btn--p only-phone" type="button" data-copy="https://kimidance.com/download/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 5.500V3h7.500v7.500h-2.500M3 5.500h7.500V13H3z"/></svg><span>复制下载链接</span></button><a href="/download/">安装步骤和文件校验值</a></p>
   </div>
