@@ -20,7 +20,7 @@
 - 2026-12-27：开工核对。文件说：`main` 在 `2da8152`（已合并 PR #21）。实况：`main` 在 `7e8bccd`（已合并 PR #22）。`src/lib/downloads.mjs` 主下载地址仍是 `https://api.kimidance.com/downloads/` 的 0.6.0 包。
 - 2026-12-27：已修（未发版、用户未拿到）：macOS / Windows 0.6.0 主下载按钮改到腾讯云广州 COS，下载页保留旧 `api.kimidance.com/downloads/` 地址为「备用链接」。源码 `src/lib/downloads.mjs`、`src/pages/download.astro`。构建产物 `docs/`。报告 `reports/cos-guangzhou-downloads.md`。提交 `5582164e1b478803bc5ad8ddde274f48bea2b611`。
 - 2026-12-29：开工核对。文件说：最近一条下载相关记录仍是 2026-12-27，当时 `main` 在 `7e8bccd`，随后把 0.6.0 主下载改到广州 COS。实况：`main` 在 `7e045f8`（已合并 PR #24）。`src/lib/downloads.mjs` 主下载仍是 macOS / Windows 0.6.0 广州 COS 包。
-- 2026-12-29：已修（未发版、用户未拿到）：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 仍指向现有 `https://api.kimidance.com/downloads/` 的 0.6.0 文件。源码 `src/lib/downloads.mjs`。构建产物 `docs/index.html`、`docs/download/index.html`。报告 `reports/v062-cos-downloads.md`。提交号 UNKNOWN（提交后回填，去 `git log -1 --format=%H` 查）。
+- 2026-12-29：已修（未发版、用户未拿到）：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 仍指向现有 `https://api.kimidance.com/downloads/` 的 0.6.0 文件。源码 `src/lib/downloads.mjs`。构建产物 `docs/index.html`、`docs/download/index.html`。报告 `reports/v062-cos-downloads.md`。提交 `d5fa81b311ebd765753301abc82cf67c64e4b3d9`。
 - 已发版：否。本分支只开 PR，不合并 `main`。
 - 用户已拿到：否。
 
