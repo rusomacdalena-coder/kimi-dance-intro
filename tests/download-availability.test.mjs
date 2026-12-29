@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
 const MAC_URL =
-  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.0-stable-macOS-arm64.zip'
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
 const WIN_URL =
-  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-Windows-Setup-0.6.0-x64.exe'
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-Windows-x64-setup.exe'
 const MAC_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
 const WIN_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-Windows-Setup-0.6.0-x64.exe'
-const MAC_SHA = '68606399f35ad1e29e3cd4e76c09d16d64015540411eb5eeba04123debd91e97'
-const WIN_SHA = 'd1a05d2c1dc0cd50e384642167db52a918aed3d603449846e4dbb34cba0be00b'
+const MAC_SHA = '80272603974d2d4bf2435848b323a4e5f1759a4e776c03ac4b930385e2febf8c'
+const WIN_SHA = 'aab1d5683101aaa52f52eebb1b82b16798987667357acd9ebc44c27334bac398'
 
 test('homepage and download page share the same installer data', async () => {
   const shared = await readFile(new URL('../src/lib/downloads.mjs', import.meta.url), 'utf8')
@@ -24,18 +24,19 @@ test('homepage and download page share the same installer data', async () => {
   assert.match(shared, new RegExp(WIN_URL.replaceAll('.', '\\.')))
   assert.match(shared, /MAC_LEGACY_URL = 'https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip'/)
   assert.match(shared, /WIN_LEGACY_URL = 'https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe'/)
-  assert.match(shared, /约 403 MB/)
-  assert.match(shared, /约 542 MB/)
-  assert.match(shared, /0\.6\.0/)
+  assert.match(shared, /约 409 MB/)
+  assert.match(shared, /约 543 MB/)
+  assert.match(shared, /MAC_VERSION = '0\.6\.2'/)
+  assert.match(shared, /WIN_VERSION = '0\.6\.2'/)
   assert.match(shared, new RegExp(MAC_SHA))
   assert.match(shared, new RegExp(WIN_SHA))
 
   for (const content of [download, home]) {
     assert.match(content, new RegExp(MAC_URL.replaceAll('.', '\\.')))
     assert.match(content, new RegExp(WIN_URL.replaceAll('.', '\\.')))
-    assert.match(content, /0\.6\.0/)
-    assert.match(content, /约 403 MB/)
-    assert.match(content, /约 542 MB/)
+    assert.match(content, /0\.6\.2/)
+    assert.match(content, /约 409 MB/)
+    assert.match(content, /约 543 MB/)
     assert.doesNotMatch(
       content,
       /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.6\.0-stable-macOS-arm64\.zip)[^"' ]+\.(?:zip|dmg)/,
@@ -67,7 +68,7 @@ test('download page keeps the preserved api.kimidance.com backup links', async (
   assert.equal(built.split('备用链接').length - 1, 2)
 })
 
-test('download page publishes the verified macOS 0.6.0 release', async () => {
+test('download page publishes the verified macOS 0.6.2 release', async () => {
   const downloadSource = await readFile(new URL('../src/pages/download.astro', import.meta.url), 'utf8')
   const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
 
@@ -81,9 +82,9 @@ test('download page publishes the verified macOS 0.6.0 release', async () => {
     assert.doesNotMatch(content, /应用内充值即将上线/)
   }
 
-  assert.match(built, /0\.6\.0 \(macOS\) \/ 0\.6\.0 \(Windows\)/)
-  assert.match(built, /版本 0\.6\.0/)
-  assert.match(built, /约 403 MB/)
+  assert.match(built, /0\.6\.2 \(macOS\) \/ 0\.6\.2 \(Windows\)/)
+  assert.match(built, /版本 0\.6\.2/)
+  assert.match(built, /约 409 MB/)
   assert.match(built, new RegExp(MAC_URL.replaceAll('.', '\\.')))
   assert.match(built, new RegExp(MAC_SHA))
   assert.doesNotMatch(built, /Kimidance-0\.4\.26-macOS\.dmg/)
@@ -91,7 +92,7 @@ test('download page publishes the verified macOS 0.6.0 release', async () => {
   assert.doesNotMatch(built, /下载 macOS 版 0\.4\.26/)
   assert.doesNotMatch(built, /0\.4\.26 \(macOS\)/)
   assert.doesNotMatch(built, /6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925/)
-  assert.match(built, /下载 macOS 版 0\.6\.0/)
+  assert.match(built, /下载 macOS 版 0\.6\.2/)
   assert.doesNotMatch(built, /Kimidance-0\.4\.25-macOS\.dmg/)
   assert.doesNotMatch(built, /91017d604202c5288da4347ba7b56dee3d52c38b82916f03205c373267d4e867/)
   assert.doesNotMatch(built, /Kimidance-Mac-0\.4\.11-arm64\.dmg/)
@@ -112,13 +113,14 @@ test('download page publishes the verified macOS 0.6.0 release', async () => {
   )
 })
 
-test('download page publishes the authorized Windows 0.6.0 release', async () => {
+test('download page publishes the authorized Windows 0.6.2 release', async () => {
   const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
 
   assert.match(built, new RegExp(WIN_SHA))
+  assert.match(built, /Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
   assert.match(built, /Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
-  assert.match(built, /约 542 MB/)
-  assert.match(built, /下载 Windows 版 0\.6\.0/)
+  assert.match(built, /约 543 MB/)
+  assert.match(built, /下载 Windows 版 0\.6\.2/)
   assert.doesNotMatch(built, /Kimidance-Windows-Setup-0\.4\.25-r1-x64\.exe/)
   assert.doesNotMatch(built, /1b6d2073234a9419f390a3aba5123ce91d0133db321d9fb10a6f97585baa1824/)
   assert.doesNotMatch(built, /Kimidance-Windows-Setup-0\.4\.13-r1-x64\.exe/)

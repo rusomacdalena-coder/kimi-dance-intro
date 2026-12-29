@@ -19,6 +19,10 @@
 - 2026-12-27：已修（未发版、用户未拿到）：重做 `public/home/img/og.jpg` 与构建产物 `docs/home/img/og.jpg`，改成当前首页口号「把任何片子， / 直接拆成剧本和分镜」。1200×630 JPEG。预览副本 `/opt/cursor/artifacts/og-preview.jpg`。测试 `tests/nosnippet-disclaimer.test.mjs`。提交 `25cfea804e90e37250fe9f2231e3ebd5231161ad`。
 - 2026-12-27：开工核对。文件说：`main` 在 `2da8152`（已合并 PR #21）。实况：`main` 在 `7e8bccd`（已合并 PR #22）。`src/lib/downloads.mjs` 主下载地址仍是 `https://api.kimidance.com/downloads/` 的 0.6.0 包。
 - 2026-12-27：已修（未发版、用户未拿到）：macOS / Windows 0.6.0 主下载按钮改到腾讯云广州 COS，下载页保留旧 `api.kimidance.com/downloads/` 地址为「备用链接」。源码 `src/lib/downloads.mjs`、`src/pages/download.astro`。构建产物 `docs/`。报告 `reports/cos-guangzhou-downloads.md`。提交 `5582164e1b478803bc5ad8ddde274f48bea2b611`。
+- 2026-12-29：开工核对。文件说：最近一条下载相关记录仍是 2026-12-27，当时 `main` 在 `7e8bccd`，随后把 0.6.0 主下载改到广州 COS。实况：`main` 在 `7e045f8`（已合并 PR #24）。`src/lib/downloads.mjs` 主下载仍是 macOS / Windows 0.6.0 广州 COS 包。
+- 2026-12-29：已修（未发版、用户未拿到）：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 仍指向现有 `https://api.kimidance.com/downloads/` 的 0.6.0 文件。源码 `src/lib/downloads.mjs`。构建产物 `docs/index.html`、`docs/download/index.html`。报告 `reports/v062-cos-downloads.md`。提交号 UNKNOWN（提交后回填，去 `git log -1 --format=%H` 查）。
+- 已发版：否。本分支只开 PR，不合并 `main`。
+- 用户已拿到：否。
 
 ## 已定决策
 
@@ -39,6 +43,7 @@
 - 2026-12-27：首页搜索缩略图优先用 `https://kimidance.com/home/img/og.jpg`。理由：首页原先已有 `og:image`，但缺少 JSON-LD `image`、`twitter:image` 和 `max-image-preview:large`，Google 可能改抓正文或演示图。
 - 2026-12-27：`og.jpg` 口号必须跟 `src/pages/index.astro` 首页 Hero 一致。理由：旧图仍写「爆款的剧本没人会给你。那就把它变回剧本。」，和当前首页不符。分享图保留深色底、左上 Kimidance 标志、右侧胶片和「画面由 AI 生成」，不放导航和下载按钮。
 - 2026-12-27：macOS / Windows 0.6.0 主下载改到 `https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/`。旧地址 `https://api.kimidance.com/downloads/` 只留在下载页「备用链接」。首页按钮只走主地址。版本号、文件名、大小、SHA-256 仍只从 `src/lib/downloads.mjs` 读取。理由：本次任务要求主按钮切广州 COS，同时保留旧链接。
+- 2026-12-29：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 继续指向现有线上 0.6.0 的 `https://api.kimidance.com/downloads/` 文件，不改成 `api.kimidance.com` 上不存在的 0.6.2 地址。理由：本次任务要求发布 0.6.2 安装包，且明确要求本次不改 `api.kimidance.com`。
 
 ## 试过但失败的路
 
