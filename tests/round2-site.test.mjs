@@ -13,7 +13,7 @@ test('download page keeps official installers and wraps long checksum text', asy
   assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
   assert.match(html, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
   assert.match(html, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
-  assert.match(html, /aab1d5683101aaa52f52eebb1b82b16798987667357acd9ebc44c27334bac398/)
+  assert.match(html, /e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944/)
   assert.match(html, /overflow-x-auto/)
   assert.match(html, /data-menu/)
   assert.match(html, /wechat-support/)
