@@ -4,12 +4,12 @@ import test from 'node:test'
 import { MAC_FILENAME, WIN_FILENAME, MAC_LEGACY_FILENAME, WIN_LEGACY_FILENAME } from '../src/lib/downloads.mjs'
 
 const MAC_URL =
-  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.3-stable-macOS-arm64.zip'
 const WIN_URL =
   'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.3-stable-Windows-x64-setup.exe'
-const MAC_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const MAC_LEGACY_URL = 'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
 const WIN_LEGACY_URL = 'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-Windows-x64-setup.exe'
-const MAC_SHA = 'e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484'
+const MAC_SHA = '9bc42221cfd429242c5c3c10231f2f892860fb43547d61a9d4cc94fc17027684'
 const WIN_SHA = 'f6dad52cc9b637ff139b87f4a428766f49fc27ee6277e2c8ee0226340ca1619b'
 
 test('homepage and download page share the same installer data', async () => {
@@ -23,11 +23,11 @@ test('homepage and download page share the same installer data', async () => {
   assert.match(homeSource, /from '\.\.\/lib\/downloads\.mjs'/)
   assert.match(shared, new RegExp(MAC_URL.replaceAll('.', '\\.')))
   assert.match(shared, new RegExp(WIN_URL.replaceAll('.', '\\.')))
-  assert.match(shared, /MAC_LEGACY_URL = 'https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip'/)
+  assert.match(shared, /MAC_LEGACY_URL = 'https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-macOS-arm64\.zip'/)
   assert.match(shared, /WIN_LEGACY_URL = 'https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe'/)
-  assert.match(shared, /约 409 MB/)
+  assert.match(shared, /约 404 MB/)
   assert.match(shared, /约 543 MB/)
-  assert.match(shared, /MAC_VERSION = '0\.6\.2'/)
+  assert.match(shared, /MAC_VERSION = '0\.6\.3'/)
   assert.match(shared, /WIN_VERSION = '0\.6\.3'/)
   assert.match(shared, new RegExp(MAC_SHA))
   assert.match(shared, new RegExp(WIN_SHA))
@@ -35,12 +35,12 @@ test('homepage and download page share the same installer data', async () => {
   for (const content of [download, home]) {
     assert.match(content, new RegExp(MAC_URL.replaceAll('.', '\\.')))
     assert.match(content, new RegExp(WIN_URL.replaceAll('.', '\\.')))
-    assert.match(content, /0\.6\.2/)
-    assert.match(content, /约 409 MB/)
+    assert.match(content, /0\.6\.3/)
+    assert.match(content, /约 404 MB/)
     assert.match(content, /约 543 MB/)
     assert.doesNotMatch(
       content,
-      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.6\.0-stable-macOS-arm64\.zip)[^"' ]+\.(?:zip|dmg)/,
+      /https:\/\/api\.kimidance\.com\/downloads\/[^"' ]+\.(?:zip|dmg)/,
     )
     assert.doesNotMatch(
       content,
@@ -57,7 +57,7 @@ test('download page keeps platform-specific older installers', async () => {
   const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
 
   for (const content of [downloadSource, built]) {
-    assert.match(content, /MAC_LEGACY_URL|api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
+    assert.match(content, /MAC_LEGACY_URL|Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
     assert.match(content, /WIN_LEGACY_URL|Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
     assert.match(content, /备用链接/)
   }
@@ -69,7 +69,7 @@ test('download page keeps platform-specific older installers', async () => {
   assert.equal(built.split('备用链接').length - 1, 2)
 })
 
-test('download page publishes the verified macOS 0.6.2 release', async () => {
+test('download page publishes the verified macOS 0.6.3 release', async () => {
   const downloadSource = await readFile(new URL('../src/pages/download.astro', import.meta.url), 'utf8')
   const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
 
@@ -83,9 +83,9 @@ test('download page publishes the verified macOS 0.6.2 release', async () => {
     assert.doesNotMatch(content, /应用内充值即将上线/)
   }
 
-  assert.match(built, /0\.6\.2 \(macOS\) \/ 0\.6\.3 \(Windows\)/)
-  assert.match(built, /版本 0\.6\.2/)
-  assert.match(built, /约 409 MB/)
+  assert.match(built, /0\.6\.3 \(macOS\) \/ 0\.6\.3 \(Windows\)/)
+  assert.match(built, /版本 0\.6\.3/)
+  assert.match(built, /约 404 MB/)
   assert.match(built, new RegExp(MAC_URL.replaceAll('.', '\\.')))
   assert.match(built, new RegExp(MAC_SHA))
   assert.doesNotMatch(built, /Kimidance-0\.4\.26-macOS\.dmg/)
@@ -93,14 +93,14 @@ test('download page publishes the verified macOS 0.6.2 release', async () => {
   assert.doesNotMatch(built, /下载 macOS 版 0\.4\.26/)
   assert.doesNotMatch(built, /0\.4\.26 \(macOS\)/)
   assert.doesNotMatch(built, /6295d9851b18e4fd3f933e15ad0ac84f933aae591b48681e5f6074ced10f7925/)
-  assert.match(built, /下载 macOS 版 0\.6\.2/)
+  assert.match(built, /下载 macOS 版 0\.6\.3/)
   assert.doesNotMatch(built, /Kimidance-0\.4\.25-macOS\.dmg/)
   assert.doesNotMatch(built, /91017d604202c5288da4347ba7b56dee3d52c38b82916f03205c373267d4e867/)
   assert.doesNotMatch(built, /Kimidance-Mac-0\.4\.11-arm64\.dmg/)
   assert.doesNotMatch(built, /c15fd3ec6c35a23ae5f86fc5d1586b5e9d118ca43444a0c1c7e42f5f3837a0e1/)
   assert.doesNotMatch(
     built,
-    /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-0\.6\.0-stable-macOS-arm64\.zip)[^"' ]+\.(?:zip|dmg)/,
+    /https:\/\/api\.kimidance\.com\/downloads\/[^"' ]+\.(?:zip|dmg)/,
   )
   assert.doesNotMatch(built, /Kimidance-Mac-0\.4\.10-arm64\.dmg/)
   assert.doesNotMatch(built, /f97d4ff36427db02d2d1e62fae0335473dab63f7394a69c48a70a75d6e405d0c/)
@@ -176,8 +176,8 @@ test('两个页面的所有下载按钮均指向已校验的双端包，安装�
 test('所有安装包入口使用产品名、实际版本和扩展名，保留旧的下载地址', async () => {
   const main = [[MAC_URL, MAC_FILENAME], [WIN_URL, WIN_FILENAME]]
   const backup = [[MAC_LEGACY_URL, MAC_LEGACY_FILENAME], [WIN_LEGACY_URL, WIN_LEGACY_FILENAME]]
-  assert.deepEqual(main.map(([, name]) => name), ['Kimidance-0.6.2.zip', 'Kimidance-0.6.3.exe'])
-  assert.deepEqual(backup.map(([, name]) => name), ['Kimidance-0.6.0.zip', 'Kimidance-0.6.2.exe'])
+  assert.deepEqual(main.map(([, name]) => name), ['Kimidance-0.6.3.zip', 'Kimidance-0.6.3.exe'])
+  assert.deepEqual(backup.map(([, name]) => name), ['Kimidance-0.6.2.zip', 'Kimidance-0.6.2.exe'])
   for (const path of ['index.html', 'download/index.html']) {
     const html = await readFile(new URL('../docs/' + path, import.meta.url), 'utf8')
     const links = html.match(/<a\b[^>]*>/g) ?? []
@@ -192,15 +192,21 @@ test('所有安装包入口使用产品名、实际版本和扩展名，保留�
 
 test('备用下载标出旧版本并提供与主包分开的校验命令和摘要', async () => {
   const html = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
-  assert.equal(html.split('备用链接（旧版 0.6.0）').length - 1, 1)
-  assert.equal(html.split('备用链接（旧版 0.6.2）').length - 1, 1)
+  assert.equal(html.split('备用链接（旧版 0.6.2）').length - 1, 2)
   assert.ok(html.includes('Windows 0.6.3 需手动安装'))
   assert.doesNotMatch(html, /自动升级|自动更新|应用内升级|应用内更新/)
   const backup = html.match(/<details\b[^>]*>\s*<summary\b[^>]*>下载了旧版[\s\S]*?<\/details>/)?.[0]
   assert.ok(backup)
   assert.ok(backup.includes('shasum -a 256 ~/Downloads/' + MAC_LEGACY_FILENAME))
   assert.ok(backup.includes('Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\\Downloads\\' + WIN_LEGACY_FILENAME + '"'))
-  assert.ok(backup.includes('68606399f35ad1e29e3cd4e76c09d16d64015540411eb5eeba04123debd91e97'))
+  assert.ok(backup.includes('e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484'))
   assert.ok(backup.includes('e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944'))
   assert.ok(!backup.includes(MAC_SHA) && !backup.includes(WIN_SHA))
+})
+
+test('Mac upgrade instructions cover manual installation for existing users', async () => {
+  const download = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
+  assert.match(download, /Mac 版 0\.6\.3 需手动安装。/)
+  assert.match(download, /使用 0\.6\.2 的用户请从本页下载新版/)
+  assert.match(download, /本版尚未通过 Apple 公证/)
 })

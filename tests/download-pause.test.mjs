@@ -18,14 +18,14 @@ async function walk(dir) {
 }
 
 const MAC_URL =
-  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.3-stable-macOS-arm64.zip'
 const WIN_URL =
   'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.3-stable-Windows-x64-setup.exe'
-const MAC_LEGACY_URL = 'https://api.kimidance.com/downloads/Kimidance-0.6.0-stable-macOS-arm64.zip'
+const MAC_LEGACY_URL = 'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
 const WIN_LEGACY_URL = 'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-Windows-x64-setup.exe'
 const ALLOWED = new Set([MAC_URL, WIN_URL, MAC_LEGACY_URL, WIN_LEGACY_URL])
 
-test('built site offers only the official macOS 0.6.2 and Windows 0.6.3 installers and no pause notice', async () => {
+test('built site offers only the official macOS 0.6.3 and Windows 0.6.3 installers and no pause notice', async () => {
   const root = fileURLToPath(new URL('../docs/', import.meta.url))
   const files = await walk(root)
   const installerUrl =

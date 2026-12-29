@@ -122,6 +122,9 @@ const softwareApp = {
   <h2>安装指引</h2>
 
   <h3>macOS</h3>
+  <div class="kd-card px-4 py-3 my-4 not-prose text-sm leading-relaxed">
+    <strong>Mac 版 {MAC_VERSION} 需手动安装。</strong>使用 0.6.2 的用户请从本页下载新版。等当前任务完成后，备份已导出的文件并退出积米律动，再按下方步骤安装。
+  </div>
   <p>本版尚未通过 Apple 公证，系统可能拦截。遇到安全提示或应用名称乱码，请暂停安装并联系官方客服。</p>
   <ol>
     <li>保留下载的 ZIP 原文件，先按下方说明核对 SHA-256。</li>
@@ -173,7 +176,7 @@ const softwareApp = {
     命令默认文件在「下载」文件夹中，若文件名或保存位置不同，请替换为实际路径。
   </p>
   <details>
-    <summary>下载了旧版（macOS {MAC_LEGACY_VERSION} 或 Windows {WIN_LEGACY_VERSION}）？展开查看对应的校验命令和校验值</summary>
+    <summary>下载了旧版 {MAC_LEGACY_VERSION === WIN_LEGACY_VERSION ? MAC_LEGACY_VERSION : `（macOS ${MAC_LEGACY_VERSION} 或 Windows ${WIN_LEGACY_VERSION}）`}？展开查看对应的校验命令和校验值</summary>
     <pre class="overflow-x-auto"><code># macOS（终端）
 <span id="mac-legacy-check">shasum -a 256 ~/Downloads/{MAC_LEGACY_FILENAME}</span>
 # 应输出：{MAC_LEGACY_SHA256}</code></pre>

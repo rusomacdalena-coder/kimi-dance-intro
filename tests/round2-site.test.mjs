@@ -9,9 +9,9 @@ test('download page keeps official installers and wraps long checksum text', asy
   const cssFiles = (await readdir(new URL('../docs/_astro', import.meta.url))).filter((name) => name.endsWith('.css'))
   const css = (await Promise.all(cssFiles.map((name) => read('docs/_astro/' + name)))).join('\n')
 
-  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
+  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.3-stable-macOS-arm64\.zip/)
   assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.3-stable-Windows-x64-setup\.exe/)
-  assert.match(html, /https:\/\/api\.kimidance\.com\/downloads\/Kimidance-0\.6\.0-stable-macOS-arm64\.zip/)
+  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
   assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
   assert.match(html, /f6dad52cc9b637ff139b87f4a428766f49fc27ee6277e2c8ee0226340ca1619b/)
   assert.match(html, /overflow-x-auto/)
