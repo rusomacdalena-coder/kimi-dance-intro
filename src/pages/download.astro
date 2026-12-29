@@ -3,20 +3,25 @@ import ArticleLayout from '../layouts/ArticleLayout.astro'
 import {
   MAC_URL,
   MAC_LEGACY_URL,
+  MAC_LEGACY_FILENAME,
+  MAC_LEGACY_SHA256,
   MAC_SHA256,
   MAC_SIZE,
   MAC_FILENAME,
   WIN_URL,
   WIN_LEGACY_URL,
+  WIN_LEGACY_FILENAME,
+  WIN_LEGACY_SHA256,
   WIN_SHA256,
   WIN_SIZE,
   WIN_FILENAME,
   MAC_VERSION,
   WIN_VERSION,
+  LEGACY_VERSION,
   SOFTWARE_VERSION,
 } from '../lib/downloads.mjs'
 
-const DATE_MODIFIED = '2026-12-26'
+const DATE_MODIFIED = '2026-12-29'
 
 const softwareApp = {
   '@context': 'https://schema.org',
@@ -69,15 +74,17 @@ const softwareApp = {
       </div>
       <a
         href={MAC_URL}
+        download={MAC_FILENAME}
         class="btn-primary mt-2"
       >
         下载 macOS 版 {MAC_VERSION}
       </a>
       <a
         href={MAC_LEGACY_URL}
+        download={MAC_LEGACY_FILENAME}
         class="text-xs text-muted-foreground text-center underline underline-offset-2"
       >
-        备用链接
+        备用链接（旧版 {LEGACY_VERSION}）
       </a>
     </div>
 
@@ -96,15 +103,17 @@ const softwareApp = {
       </div>
       <a
         href={WIN_URL}
+        download={WIN_FILENAME}
         class="btn-secondary mt-2"
       >
         下载 Windows 版 {WIN_VERSION}
       </a>
       <a
         href={WIN_LEGACY_URL}
+        download={WIN_LEGACY_FILENAME}
         class="text-xs text-muted-foreground text-center underline underline-offset-2"
       >
-        备用链接
+        备用链接（旧版 {LEGACY_VERSION}）
       </a>
     </div>
   </div>
@@ -160,8 +169,20 @@ const softwareApp = {
   <h2>校验安装包完整性</h2>
   <p>
     请在安装或解压前核对 SHA-256。Mac 用户打开「终端」，Windows 用户打开 PowerShell，复制对应命令并按回车。
-    命令默认文件在「下载」文件夹中，若保存位置不同，请替换为实际路径。
+    命令默认文件在「下载」文件夹中，若文件名或保存位置不同，请替换为实际路径。
   </p>
+  <details>
+    <summary>下载了旧版 {LEGACY_VERSION}？展开查看对应的校验命令和校验值</summary>
+    <pre class="overflow-x-auto"><code># macOS（终端）
+<span id="mac-legacy-check">shasum -a 256 ~/Downloads/{MAC_LEGACY_FILENAME}</span>
+# 应输出：{MAC_LEGACY_SHA256}</code></pre>
+    <button hidden type="button" class="copy-check" aria-controls="mac-legacy-check" aria-live="polite">复制旧版 macOS 校验命令</button>
+    <pre class="overflow-x-auto"><code># Windows（PowerShell）
+<span id="win-legacy-check">Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_LEGACY_FILENAME}"</span>
+# Hash 应为：{WIN_LEGACY_SHA256}</code></pre>
+    <button hidden type="button" class="copy-check" aria-controls="win-legacy-check" aria-live="polite">复制旧版 Windows 校验命令</button>
+  </details>
+  <h3>主下载校验值</h3>
   <pre class="overflow-x-auto"><code># macOS（终端）
 <span id="mac-check">shasum -a 256 ~/Downloads/{MAC_FILENAME}</span>
 # 应输出：{MAC_SHA256}</code></pre>

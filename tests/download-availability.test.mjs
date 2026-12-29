@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { MAC_FILENAME, WIN_FILENAME, MAC_LEGACY_FILENAME, WIN_LEGACY_FILENAME } from '../src/lib/downloads.mjs'
 
 const MAC_URL =
   'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
@@ -77,7 +78,7 @@ test('download page publishes the verified macOS 0.6.2 release', async () => {
     assert.match(content, /公测中。注册送 10 分钟，够拆约 5 集短剧/)
     assert.doesNotMatch(content, /邀请码/)
     assert.match(content, /mailto:oliver@kimidance.com/)
-    assert.match(content, /2026-12-26/)
+    assert.match(content, /2026-12-29/)
     assert.match(content, /微信扫码充值/)
     assert.doesNotMatch(content, /应用内充值即将上线/)
   }
@@ -167,7 +168,36 @@ test('两个页面的所有下载按钮均指向已校验的双端包，安装�
   }
   assert.equal(download.split('href="' + MAC_LEGACY_URL + '"').length - 1, 1)
   assert.equal(download.split('href="' + WIN_LEGACY_URL + '"').length - 1, 1)
-  assert.ok(download.includes('shasum -a 256 ~/Downloads/' + MAC_URL.split('/').pop()))
-  assert.ok(download.includes('Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\\Downloads\\' + WIN_URL.split('/').pop() + '"'))
+  assert.ok(download.includes('shasum -a 256 ~/Downloads/' + MAC_FILENAME))
+  assert.ok(download.includes('Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\\Downloads\\' + WIN_FILENAME + '"'))
   assert.match(download, /访达.*ZIP/)
+})
+
+test('所有安装包入口使用产品名、实际版本和扩展名，保留旧的下载地址', async () => {
+  const main = [[MAC_URL, MAC_FILENAME], [WIN_URL, WIN_FILENAME]]
+  const backup = [[MAC_LEGACY_URL, MAC_LEGACY_FILENAME], [WIN_LEGACY_URL, WIN_LEGACY_FILENAME]]
+  assert.deepEqual(main.map(([, name]) => name), ['Kimidance-0.6.2.zip', 'Kimidance-0.6.2.exe'])
+  assert.deepEqual(backup.map(([, name]) => name), ['Kimidance-0.6.0.zip', 'Kimidance-0.6.0.exe'])
+  for (const path of ['index.html', 'download/index.html']) {
+    const html = await readFile(new URL('../docs/' + path, import.meta.url), 'utf8')
+    const links = html.match(/<a\b[^>]*>/g) ?? []
+    for (const [url, name] of path === 'index.html' ? main : [...main, ...backup]) {
+      const buttons = links.filter(link => link.includes('href="' + url + '"'))
+      assert.equal(buttons.length, path === 'index.html' ? 2 : 1)
+      for (const link of buttons) assert.ok(link.includes('download="' + name + '"'), link)
+    }
+    assert.doesNotMatch(html.replace(/<[^>]*>/g, ''), /Kimidance-0\.6\.2-stable-/)
+  }
+})
+
+test('备用下载标出旧版本并提供与主包分开的校验命令和摘要', async () => {
+  const html = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
+  assert.equal(html.split('备用链接（旧版 0.6.0）').length - 1, 2)
+  const backup = html.match(/<details\b[^>]*>\s*<summary\b[^>]*>下载了旧版[\s\S]*?<\/details>/)?.[0]
+  assert.ok(backup)
+  assert.ok(backup.includes('shasum -a 256 ~/Downloads/' + MAC_LEGACY_FILENAME))
+  assert.ok(backup.includes('Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\\Downloads\\' + WIN_LEGACY_FILENAME + '"'))
+  assert.ok(backup.includes('68606399f35ad1e29e3cd4e76c09d16d64015540411eb5eeba04123debd91e97'))
+  assert.ok(backup.includes('d1a05d2c1dc0cd50e384642167db52a918aed3d603449846e4dbb34cba0be00b'))
+  assert.ok(!backup.includes(MAC_SHA) && !backup.includes(WIN_SHA))
 })

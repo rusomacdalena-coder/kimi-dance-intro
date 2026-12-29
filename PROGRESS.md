@@ -2,6 +2,10 @@
 
 ## 当前状态
 
+- 2026-12-29：原记录将 0.6.2 哈希修正列为未发版。本次核对官方仓库 main 已到 `8c04bbe`（PR #26），下载地址仍保留渠道、系统及架构信息。
+- 2026-12-29 已修并上线下载文件名。广州 COS 双端 0.6.2 主包和 0.6.0 备用包均设置了 Content-Disposition，URL 与文件内容保持不变。用户可获得短文件名。通过 `node scripts/check-download-names.mjs`，Chromium、Firefox、WebKit 在本地测试页使用官网四条公网原链接，12 项建议文件名全部通过。四个实包完整下载，SHA-256 分别与 `8c04bbe` 和 `54efe6e` 一致。
+- 2026-12-29 官网页面已修，发布前核对发现公网 /download/ 仍与 `547bbfd` 完全一致，含旧摘要，不能根据 main 判断用户已拿到。见 `src/lib/downloads.mjs`、`src/pages/index.astro`、`src/pages/download.astro`、`tests/download-availability.test.mjs` 及对应 docs。主包和备用包分开标注版本和校验命令。发布后需分别对照官网 / 和 /download/ 的实际响应与对应构建文件。
+
 - 2026-12-26：仓库根目录原先没有 `PROGRESS.md`。本次以 `git log` 与工作区实物为准开工。文件说：无交接本。实况：`main` 在 `b49c19a`（已合并 PR #16）。
 - 2026-12-26：开工核对。文件说：`main` 在 `b49c19a`（PR #16），首页 v4 未发版。实况：`main` 在 `99df6df`（已合并 PR #17 首页 v4、PR #19 双端下载 0.6.0）。`src/lib/downloads.mjs` 已是 macOS / Windows 0.6.0 及对应 SHA-256。
 - 已修（未发版、用户未拿到）：首页换成 Oliver 拍板的 v4 高保真稿。分支 `cursor/homepage-v4-bb8f`。源码 `src/pages/index.astro`、`public/home/site.css`、`public/home/site.js`。构建产物在 `docs/`。提交 `1c1c40f859a6028ebb5d97e627414eb75ee55302`。
@@ -49,6 +53,8 @@
 - 2026-12-27：macOS / Windows 0.6.0 主下载改到 `https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/`。旧地址 `https://api.kimidance.com/downloads/` 只留在下载页「备用链接」。首页按钮只走主地址。版本号、文件名、大小、SHA-256 仍只从 `src/lib/downloads.mjs` 读取。理由：本次任务要求主按钮切广州 COS，同时保留旧链接。
 - 2026-12-29：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 继续指向现有线上 0.6.0 的 `https://api.kimidance.com/downloads/` 文件，不改成 `api.kimidance.com` 上不存在的 0.6.2 地址。理由：本次任务要求发布 0.6.2 安装包，且明确要求本次不改 `api.kimidance.com`。
 - 2026-12-29：v0.6.2 安装包 SHA-256 只改 `src/lib/downloads.mjs` 与写死旧哈希的测试，版本号、文件名、广州 COS URL、显示大小、备用链接保持不变。理由：广州 COS 上的 0.6.2 官方包已重建上传，官网校验值必须与当前包一致。
+
+- 2026-12-29：公开安装包保存名为 `Kimidance-版本号.exe` 和 `Kimidance-版本号.zip`，内部对象键、签名更新包及构建标识可保留原样。每次上传或重建时让最终响应包含 `Content-Disposition: attachment; filename="Kimidance-0.6.2.exe"`，版本和扩展名须与实际对象对应。备用链接目前是 0.6.0。
 
 ## 试过但失败的路
 
