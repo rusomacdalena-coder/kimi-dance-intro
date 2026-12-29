@@ -23,6 +23,10 @@
 - 2026-12-29：已修（未发版、用户未拿到）：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 仍指向现有 `https://api.kimidance.com/downloads/` 的 0.6.0 文件。源码 `src/lib/downloads.mjs`。构建产物 `docs/index.html`、`docs/download/index.html`。报告 `reports/v062-cos-downloads.md`。提交 `d5fa81b311ebd765753301abc82cf67c64e4b3d9`。
 - 已发版：否。本分支只开 PR，不合并 `main`。
 - 用户已拿到：否。
+- 2026-12-29：开工核对。文件说：最近一条下载相关记录仍是 0.6.2 主下载发布，当时写「已修（未发版）」。实况：`main` 在 `547bbfd`（已合并 PR #25）。`src/lib/downloads.mjs` 的 0.6.2 SHA-256 仍是 `80272603974d2d4bf2435848b323a4e5f1759a4e776c03ac4b930385e2febf8c` / `aab1d5683101aaa52f52eebb1b82b16798987667357acd9ebc44c27334bac398`。
+- 2026-12-29：已修（未发版、用户未拿到）：v0.6.2 广州 COS 安装包 SHA-256 改为与当日重建包一致。macOS `e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484`（`Kimidance-0.6.2-stable-macOS-arm64.zip`，409122534 字节，2026-12-29 从广州 COS 下载后 `sha256sum`）。Windows `e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944`（`Kimidance-0.6.2-stable-Windows-x64-setup.exe`，542821699 字节，2026-12-29 从广州 COS 下载后 `sha256sum`）。版本号、文件名、广州 COS URL、显示大小、备用链接未改。源码 `src/lib/downloads.mjs`。构建产物 `docs/download/index.html`。`docs/index.html` 不含 SHA-256 字段，重建后内容未变。已做，未提交，hash 待补。
+- 已发版：否。本分支只开 PR，不合并 `main`。
+- 用户已拿到：否。
 
 ## 已定决策
 
@@ -44,6 +48,7 @@
 - 2026-12-27：`og.jpg` 口号必须跟 `src/pages/index.astro` 首页 Hero 一致。理由：旧图仍写「爆款的剧本没人会给你。那就把它变回剧本。」，和当前首页不符。分享图保留深色底、左上 Kimidance 标志、右侧胶片和「画面由 AI 生成」，不放导航和下载按钮。
 - 2026-12-27：macOS / Windows 0.6.0 主下载改到 `https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/`。旧地址 `https://api.kimidance.com/downloads/` 只留在下载页「备用链接」。首页按钮只走主地址。版本号、文件名、大小、SHA-256 仍只从 `src/lib/downloads.mjs` 读取。理由：本次任务要求主按钮切广州 COS，同时保留旧链接。
 - 2026-12-29：macOS / Windows 主下载改为 0.6.2 广州 COS 包。`MAC_LEGACY_URL` / `WIN_LEGACY_URL` 继续指向现有线上 0.6.0 的 `https://api.kimidance.com/downloads/` 文件，不改成 `api.kimidance.com` 上不存在的 0.6.2 地址。理由：本次任务要求发布 0.6.2 安装包，且明确要求本次不改 `api.kimidance.com`。
+- 2026-12-29：v0.6.2 安装包 SHA-256 只改 `src/lib/downloads.mjs` 与写死旧哈希的测试，版本号、文件名、广州 COS URL、显示大小、备用链接保持不变。理由：广州 COS 上的 0.6.2 官方包已重建上传，官网校验值必须与当前包一致。
 
 ## 试过但失败的路
 

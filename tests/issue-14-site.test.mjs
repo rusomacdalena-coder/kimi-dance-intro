@@ -6,8 +6,8 @@ const MAC_URL =
   'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
 const WIN_URL =
   'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-Windows-x64-setup.exe'
-const MAC_SHA = '80272603974d2d4bf2435848b323a4e5f1759a4e776c03ac4b930385e2febf8c'
-const WIN_SHA = 'aab1d5683101aaa52f52eebb1b82b16798987667357acd9ebc44c27334bac398'
+const MAC_SHA = 'e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484'
+const WIN_SHA = 'e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944'
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8')
 
