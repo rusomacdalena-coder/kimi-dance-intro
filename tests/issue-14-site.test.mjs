@@ -5,13 +5,13 @@ import test from 'node:test'
 const MAC_URL =
   'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-macOS-arm64.zip'
 const WIN_URL =
-  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.2-stable-Windows-x64-setup.exe'
+  'https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/Kimidance-0.6.3-stable-Windows-x64-setup.exe'
 const MAC_SHA = 'e4c6346dc30a672e3ec7991a9c77c216cc147bf90be1e2d375e25aa663b92484'
-const WIN_SHA = 'e849ec142c5ad53c9279ed9be0c2c6d3e438685857c0408f122ea0112a168944'
+const WIN_SHA = 'f6dad52cc9b637ff139b87f4a428766f49fc27ee6277e2c8ee0226340ca1619b'
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8')
 
-test('用户打开新 PR 构建后的官网首页与下载页 → 看到下载链接仍为现有公开正式版（macOS 0.6.2 / Windows 0.6.2），无内部白名单测试版入口。', async () => {
+test('用户打开新 PR 构建后的官网首页与下载页 → 看到下载链接仍为现有公开正式版（macOS 0.6.2 / Windows 0.6.3），无内部白名单测试版入口。', async () => {
   const home = await read('docs/index.html')
   const download = await read('docs/download/index.html')
   const shared = await read('src/lib/downloads.mjs')
@@ -27,15 +27,16 @@ test('用户打开新 PR 构建后的官网首页与下载页 → 看到下载�
     )
     assert.doesNotMatch(
       page,
-      /https:\/\/api\.kimidance\.com\/downloads\/(?!Kimidance-Windows-Setup-0\.6\.0-x64\.exe)[^"' ]+\.(?:exe|msi)/,
+      /https:\/\/api\.kimidance\.com\/downloads\/[^"' ]+\.(?:exe|msi)/,
     )
   }
 
-  assert.equal(download.match(/版本 0\.6\.2/g)?.length, 2)
+  assert.equal(download.match(/版本 0\.6\.2/g)?.length, 1)
+  assert.equal(download.match(/版本 0\.6\.3/g)?.length, 1)
   assert.match(download, new RegExp(MAC_SHA))
   assert.match(download, new RegExp(WIN_SHA))
   assert.match(shared, /MAC_VERSION = '0\.6\.2'/)
-  assert.match(shared, /WIN_VERSION = '0\.6\.2'/)
+  assert.match(shared, /WIN_VERSION = '0\.6\.3'/)
   assert.match(shared, new RegExp(MAC_SHA))
   assert.match(shared, new RegExp(WIN_SHA))
 })
@@ -84,7 +85,7 @@ test('核对 git diff 与 PR #12 合并前、PR #13、PR #15 → 确认无旧版
   assert.match(llms, /oliver@kimidance\.com/)
   assert.doesNotMatch(llms, /1 元 \/ 视频分钟/)
   assert.match(shared, /MAC_VERSION = '0\.6\.2'/)
-  assert.match(shared, /WIN_VERSION = '0\.6\.2'/)
+  assert.match(shared, /WIN_VERSION = '0\.6\.3'/)
   assert.match(pauseReport, /oliverzhu929598@gmail\.com/)
   assert.match(download, /微信扫码充值/)
   assert.doesNotMatch(download, /应用内充值即将上线/)

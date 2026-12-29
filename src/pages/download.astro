@@ -17,7 +17,8 @@ import {
   WIN_FILENAME,
   MAC_VERSION,
   WIN_VERSION,
-  LEGACY_VERSION,
+  MAC_LEGACY_VERSION,
+  WIN_LEGACY_VERSION,
   SOFTWARE_VERSION,
 } from '../lib/downloads.mjs'
 
@@ -84,7 +85,7 @@ const softwareApp = {
         download={MAC_LEGACY_FILENAME}
         class="text-xs text-muted-foreground text-center underline underline-offset-2"
       >
-        备用链接（旧版 {LEGACY_VERSION}）
+        备用链接（旧版 {MAC_LEGACY_VERSION}）
       </a>
     </div>
 
@@ -113,7 +114,7 @@ const softwareApp = {
         download={WIN_LEGACY_FILENAME}
         class="text-xs text-muted-foreground text-center underline underline-offset-2"
       >
-        备用链接（旧版 {LEGACY_VERSION}）
+        备用链接（旧版 {WIN_LEGACY_VERSION}）
       </a>
     </div>
   </div>
@@ -130,7 +131,7 @@ const softwareApp = {
 
   <h3>Windows</h3>
   <div class="kd-card px-4 py-3 my-4 not-prose text-sm leading-relaxed">
-    <strong>已经安装旧版的用户</strong>，升级前请先备份成品文件，等当前任务完成后退出积米律动。遇到安装错误时，请保留提示截图并联系官方客服。
+    <strong>Windows {WIN_VERSION} 需手动安装。</strong>升级前请先备份成品文件，等当前任务完成后退出积米律动，再下载并校验新版安装包。已安装新版的用户请勿用旧版覆盖。遇到安装错误时，请保留提示截图并联系官方客服。
   </div>
   <div class="kd-card px-4 py-3 my-4 not-prose text-sm leading-relaxed">
     <strong>装的是 0.2.x 或更早版本的老用户：</strong>请先卸载旧版本，再安装本版。卸载方法：打开"设置 → 应用 → 已安装的应用"，找到 Kimidance，点卸载；完成后确认文件夹
@@ -172,7 +173,7 @@ const softwareApp = {
     命令默认文件在「下载」文件夹中，若文件名或保存位置不同，请替换为实际路径。
   </p>
   <details>
-    <summary>下载了旧版 {LEGACY_VERSION}？展开查看对应的校验命令和校验值</summary>
+    <summary>下载了旧版（macOS {MAC_LEGACY_VERSION} 或 Windows {WIN_LEGACY_VERSION}）？展开查看对应的校验命令和校验值</summary>
     <pre class="overflow-x-auto"><code># macOS（终端）
 <span id="mac-legacy-check">shasum -a 256 ~/Downloads/{MAC_LEGACY_FILENAME}</span>
 # 应输出：{MAC_LEGACY_SHA256}</code></pre>

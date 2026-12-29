@@ -86,12 +86,12 @@ test('Windows install copy separates system prompt from antivirus and does not b
   assert.match(download, /只从本页的下载按钮获取安装包/)
 })
 
-test('download installers stay on the published 0.6.2 files', async () => {
+test('download installers use macOS 0.6.2 and Windows 0.6.3', async () => {
   const download = await read('docs/download/index.html')
   const home = await read('docs/index.html')
   assert.match(download, /Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
-  assert.match(download, /Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
-  assert.match(home, /Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
-  assert.doesNotMatch(home, /Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
+  assert.match(download, /Kimidance-0\.6\.3-stable-Windows-x64-setup\.exe/)
+  assert.match(home, /Kimidance-0\.6\.3-stable-Windows-x64-setup\.exe/)
+  assert.doesNotMatch(home, /Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe|Kimidance-Windows-Setup-0\.6\.0-x64\.exe/)
   assert.doesNotMatch(download, /Kimidance-Windows-Setup-0\.4\.27/)
 })
