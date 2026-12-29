@@ -2,6 +2,8 @@
 
 ## 当前状态
 
+- 2026-12-29 官网手动下载调整为 Windows 0.6.3，Windows 旧版保留 0.6.2。Mac 仍为 0.6.2、备用 0.6.0。广州 COS 完整回读 543029028 字节，SHA-256 与构建一致，四个保存名通过校验。自动更新保持暂停。官网发布以东京静态站上线后的公网复测为准。
+
 - 2026-12-29：原记录将 0.6.2 哈希修正列为未发版。本次核对官方仓库 main 已到 `8c04bbe`（PR #26），下载地址仍保留渠道、系统及架构信息。
 - 2026-12-29 已修并上线下载文件名。广州 COS 双端 0.6.2 主包和 0.6.0 备用包均设置了 Content-Disposition，URL 与文件内容保持不变。用户可获得短文件名。通过 `node scripts/check-download-names.mjs`，Chromium、Firefox、WebKit 在本地测试页使用官网四条公网原链接，12 项建议文件名全部通过。四个实包完整下载，SHA-256 分别与 `8c04bbe` 和 `54efe6e` 一致。
 - 2026-12-29 官网页面已修，发布前核对发现公网 /download/ 仍与 `547bbfd` 完全一致，含旧摘要，不能根据 main 判断用户已拿到。见 `src/lib/downloads.mjs`、`src/pages/index.astro`、`src/pages/download.astro`、`tests/download-availability.test.mjs` 及对应 docs。主包和备用包分开标注版本和校验命令。发布后需分别对照官网 / 和 /download/ 的实际响应与对应构建文件。
