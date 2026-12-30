@@ -1,4 +1,5 @@
 ---
+import DownloadPlatform from '../components/DownloadPlatform.astro'
 import '../styles/selection.css'
 import {
   MAC_URL,
@@ -70,18 +71,7 @@ const sheetHtml = (raw) =>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="preload" href="/home/font/title.woff2" as="font" type="font/woff2" crossorigin>
-<script is:inline>
-  // 首次绘制前决定下载方式。iPadOS 请求桌面网站时也可能报告 MacIntel。
-  (() => {
-    const hints = navigator.userAgentData
-    const platform = hints?.platform || navigator.platform || navigator.userAgent
-    const mac = /Mac/i.test(platform)
-    const mobile = hints?.mobile || /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent)
-      || (mac && navigator.maxTouchPoints > 1)
-    document.documentElement.dataset.os = mobile ? 'copy'
-      : /^(Win32|Win64|Windows)|Windows NT/i.test(platform) ? 'win' : mac ? 'mac' : 'copy'
-  })()
-</script>
+<DownloadPlatform fallback="copy" />
 <link rel="stylesheet" href="/home/site.css">
 <noscript><style>.reel { height: 100vh } .stage { background: url(/home/img/reel-still.webp) 72% 100% / cover } .paper { margin-top: 0 } .paper::before { inset: 0 } .paper-top { padding-top: 96px } .tag { display: none }</style></noscript>
 <script type="application/ld+json" set:html={JSON.stringify(softwareApplication)} />

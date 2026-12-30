@@ -1,0 +1,19 @@
+---
+interface Props {
+  fallback: 'copy' | 'unknown'
+}
+const { fallback } = Astro.props
+---
+<script is:inline define:vars={{ fallback }}>
+  // 首次绘制前决定下载方式。iPadOS 请求桌面网站时也可能报告 MacIntel。
+  (() => {
+    const hints = navigator.userAgentData
+    const platform = hints?.platform || navigator.platform || navigator.userAgent
+    const mac = /Mac/i.test(platform)
+    const mobile = hints?.mobile || /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent)
+      || /Android|iOS|iPadOS/i.test(platform)
+      || (mac && navigator.maxTouchPoints > 1)
+    document.documentElement.dataset.os = mobile ? 'copy'
+      : /^(Win32|Win64|Windows)|Windows NT/i.test(platform) ? 'win' : mac ? 'mac' : fallback
+  })()
+</script>

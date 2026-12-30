@@ -52,21 +52,11 @@ test('homepage and download page share the same installer data', async () => {
   assert.match(download, new RegExp(WIN_SHA))
 })
 
-test('download page keeps platform-specific older installers', async () => {
-  const downloadSource = await readFile(new URL('../src/pages/download.astro', import.meta.url), 'utf8')
+test('独立下载页仅提供两个当前版本的安装包入口', async () => {
   const built = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
-
-  for (const content of [downloadSource, built]) {
-    assert.match(content, /MAC_LEGACY_URL|Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
-    assert.match(content, /WIN_LEGACY_URL|Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
-    assert.match(content, /备用链接/)
-  }
-
-  assert.match(downloadSource, /href=\{MAC_LEGACY_URL\}/)
-  assert.match(downloadSource, /href=\{WIN_LEGACY_URL\}/)
-  assert.match(built, new RegExp('href="' + MAC_LEGACY_URL.replaceAll('.', '\\.') + '"'))
-  assert.match(built, new RegExp('href="' + WIN_LEGACY_URL.replaceAll('.', '\\.') + '"'))
-  assert.equal(built.split('备用链接').length - 1, 2)
+  const installers = [...built.matchAll(/href="([^"]+\.(?:zip|exe|dmg)(?:[?#][^"]*)?)"/gi)]
+  assert.deepEqual(installers.map(match => match[1]).sort(), [MAC_URL, WIN_URL].sort())
+  assert.doesNotMatch(built, /备用链接|旧版下载/)
 })
 
 test('download page publishes the verified macOS 0.6.3 release', async () => {
@@ -78,7 +68,7 @@ test('download page publishes the verified macOS 0.6.3 release', async () => {
     assert.match(content, /公测中。注册送 10 分钟，够拆约 5 集短剧/)
     assert.doesNotMatch(content, /邀请码/)
     assert.match(content, /mailto:oliver@kimidance.com/)
-    assert.match(content, /2026-12-29/)
+    assert.match(content, /2026-12-30/)
     assert.match(content, /微信扫码充值/)
     assert.doesNotMatch(content, /应用内充值即将上线/)
   }
@@ -119,7 +109,7 @@ test('download page publishes the authorized Windows 0.6.3 release', async () =>
 
   assert.match(built, new RegExp(WIN_SHA))
   assert.match(built, /Kimidance-0\.6\.3-stable-Windows-x64-setup\.exe/)
-  assert.match(built, /Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
+  assert.doesNotMatch(built, /Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
   assert.match(built, /约 543 MB/)
   assert.match(built, /下载 Windows 版 0\.6\.3/)
   assert.doesNotMatch(built, /Kimidance-Windows-Setup-0\.4\.25-r1-x64\.exe/)
@@ -166,22 +156,20 @@ test('两个页面的所有下载按钮均指向已校验的双端包，安装�
     assert.match(page, /安装包尚未签名/)
     assert.doesNotMatch(page, /已通过 Apple 公证|Developer ID|\.dmg|仍要运行|加入信任|0\.4\.2[67]/)
   }
-  assert.equal(download.split('href="' + MAC_LEGACY_URL + '"').length - 1, 1)
-  assert.equal(download.split('href="' + WIN_LEGACY_URL + '"').length - 1, 1)
+  assert.ok(!download.includes(MAC_LEGACY_URL))
+  assert.ok(!download.includes(WIN_LEGACY_URL))
   assert.ok(download.includes('shasum -a 256 ~/Downloads/' + MAC_FILENAME))
   assert.ok(download.includes('Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\\Downloads\\' + WIN_FILENAME + '"'))
   assert.match(download, /访达.*ZIP/)
 })
 
-test('所有安装包入口使用产品名、实际版本和扩展名，保留旧的下载地址', async () => {
+test('所有安装包入口使用产品名、实际版本和扩展名', async () => {
   const main = [[MAC_URL, MAC_FILENAME], [WIN_URL, WIN_FILENAME]]
-  const backup = [[MAC_LEGACY_URL, MAC_LEGACY_FILENAME], [WIN_LEGACY_URL, WIN_LEGACY_FILENAME]]
   assert.deepEqual(main.map(([, name]) => name), ['Kimidance-0.6.3.zip', 'Kimidance-0.6.3.exe'])
-  assert.deepEqual(backup.map(([, name]) => name), ['Kimidance-0.6.2.zip', 'Kimidance-0.6.2.exe'])
   for (const path of ['index.html', 'download/index.html']) {
     const html = await readFile(new URL('../docs/' + path, import.meta.url), 'utf8')
     const links = html.match(/<a\b[^>]*>/g) ?? []
-    for (const [url, name] of path === 'index.html' ? main : [...main, ...backup]) {
+    for (const [url, name] of main) {
       const buttons = links.filter(link => link.includes('href="' + url + '"'))
       assert.equal(buttons.length, path === 'index.html' ? 2 : 1)
       for (const link of buttons) assert.ok(link.includes('download="' + name + '"'), link)
@@ -190,9 +178,8 @@ test('所有安装包入口使用产品名、实际版本和扩展名，保留�
   }
 })
 
-test('备用下载标出旧版本并提供与主包分开的校验命令和摘要', async () => {
+test('已下载旧版的用户仍可单独查看校验命令和摘要', async () => {
   const html = await readFile(new URL('../docs/download/index.html', import.meta.url), 'utf8')
-  assert.equal(html.split('备用链接（旧版 0.6.2）').length - 1, 2)
   assert.ok(html.includes('Windows 0.6.3 需手动安装'))
   assert.doesNotMatch(html, /自动升级|自动更新|应用内升级|应用内更新/)
   const backup = html.match(/<details\b[^>]*>\s*<summary\b[^>]*>下载了旧版[\s\S]*?<\/details>/)?.[0]

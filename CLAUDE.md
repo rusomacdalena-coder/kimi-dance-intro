@@ -19,7 +19,7 @@ npm test           # node --test tests/*.test.mjs（纯本地文件断言，不�
 
 - 对外文案过宣传边界：一句式「台词不经 AI 改写」；展开式必须带「语音识别的错字可能存在，投稿前请人工核对」。不写耗时数字；不写"安全 / 放心 / 无害 / 绝不"；"全球首个"必须留证或改可证句。
 - 案例库不发完整剧本正文（`scripts/build-cases.mjs` 执行，分镜最多 10 行）。
-- 主下载按钮指向腾讯云广州 COS `https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/` 加官方文件名；旧地址 `https://api.kimidance.com/downloads/` 只作为下载页「备用链接」保留。不指向源码仓 release；改下载页必须同步 `tests/`。2026-11-27 起安装包链接曾暂停。2026-11-30 起恢复：下载页提供 macOS 与 Windows 的可点安装包按钮。
+- 主下载按钮指向腾讯云广州 COS `https://kimidance-downloads-1411990708.cos.ap-guangzhou.myqcloud.com/` 加官方文件名；官网仅展示当前版本下载入口。服务器保留旧安装包，已下载旧版的用户仍可核对校验值。不指向源码仓 release；改下载页必须同步 `tests/`。2026-11-27 起安装包链接曾暂停。2026-11-30 起恢复：下载页提供 macOS 与 Windows 的可点安装包按钮。
 - `docs/` 不手改、不放内部文件：它会被公开发布，且每次 build 清空。
 
 ## 跨会话延续（以 PROGRESS.md 为准）

@@ -11,8 +11,8 @@ test('download page keeps official installers and wraps long checksum text', asy
 
   assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.3-stable-macOS-arm64\.zip/)
   assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.3-stable-Windows-x64-setup\.exe/)
-  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
-  assert.match(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
+  assert.doesNotMatch(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-macOS-arm64\.zip/)
+  assert.doesNotMatch(html, /https:\/\/kimidance-downloads-1411990708\.cos\.ap-guangzhou\.myqcloud\.com\/Kimidance-0\.6\.2-stable-Windows-x64-setup\.exe/)
   assert.match(html, /f6dad52cc9b637ff139b87f4a428766f49fc27ee6277e2c8ee0226340ca1619b/)
   assert.match(html, /overflow-x-auto/)
   assert.match(html, /data-menu/)

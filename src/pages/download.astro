@@ -1,15 +1,14 @@
 ---
+import DownloadPlatform from '../components/DownloadPlatform.astro'
 import ArticleLayout from '../layouts/ArticleLayout.astro'
 import {
   MAC_URL,
-  MAC_LEGACY_URL,
   MAC_LEGACY_FILENAME,
   MAC_LEGACY_SHA256,
   MAC_SHA256,
   MAC_SIZE,
   MAC_FILENAME,
   WIN_URL,
-  WIN_LEGACY_URL,
   WIN_LEGACY_FILENAME,
   WIN_LEGACY_SHA256,
   WIN_SHA256,
@@ -22,7 +21,7 @@ import {
   SOFTWARE_VERSION,
 } from '../lib/downloads.mjs'
 
-const DATE_MODIFIED = '2026-12-29'
+const DATE_MODIFIED = '2026-12-30'
 
 const softwareApp = {
   '@context': 'https://schema.org',
@@ -59,8 +58,14 @@ const softwareApp = {
   </div>
 
   <!-- 平台下载卡片 -->
-  <div class="grid gap-4 sm:grid-cols-2 max-w-3xl my-10 not-prose">
-    <div class="rounded-2xl surface-glass p-6 flex flex-col gap-3">
+  <DownloadPlatform fallback="unknown" />
+  <div id="send-to-desktop" hidden class="my-10 not-prose">
+    <button type="button" class="btn-primary">复制下载链接</button>
+    <p role="status">把链接发到 Windows 或 Mac 电脑上打开，即可下载安装。</p>
+    <input type="text" readonly hidden aria-label="电脑下载页链接" value={softwareApp.url} />
+  </div>
+  <div id="installers" class="grid gap-4 sm:grid-cols-2 max-w-3xl my-10 not-prose">
+    <div data-installer="mac" class="rounded-2xl surface-glass p-6 flex flex-col gap-3">
       <svg class="w-7 h-7 text-cream" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
           d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"
@@ -76,20 +81,13 @@ const softwareApp = {
       <a
         href={MAC_URL}
         download={MAC_FILENAME}
-        class="btn-primary mt-2"
+        class="btn-secondary mt-2"
       >
         下载 macOS 版 {MAC_VERSION}
       </a>
-      <a
-        href={MAC_LEGACY_URL}
-        download={MAC_LEGACY_FILENAME}
-        class="text-xs text-muted-foreground text-center underline underline-offset-2"
-      >
-        备用链接（旧版 {MAC_LEGACY_VERSION}）
-      </a>
     </div>
 
-    <div class="rounded-2xl surface-glass p-6 flex flex-col gap-3">
+    <div data-installer="win" class="rounded-2xl surface-glass p-6 flex flex-col gap-3">
       <svg class="w-7 h-7 text-cream" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
           d="M3 5.5 10.2 4.5v7.05H3V5.5Zm0 13 7.2 1V12.5H3v6ZM11.3 4.35 21 3v8.55h-9.7V4.35Zm0 8.15H21V21l-9.7-1.35V12.5Z"
@@ -109,15 +107,39 @@ const softwareApp = {
       >
         下载 Windows 版 {WIN_VERSION}
       </a>
-      <a
-        href={WIN_LEGACY_URL}
-        download={WIN_LEGACY_FILENAME}
-        class="text-xs text-muted-foreground text-center underline underline-offset-2"
-      >
-        备用链接（旧版 {WIN_LEGACY_VERSION}）
-      </a>
     </div>
   </div>
+
+  <script is:inline>
+    (() => {
+      const os = document.documentElement.dataset.os
+      const cards = document.getElementById('installers')
+      if (os === 'copy') {
+        const panel = document.getElementById('send-to-desktop')
+        const link = panel.querySelector('input')
+        const status = panel.querySelector('[role="status"]')
+        panel.querySelector('button').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(link.value)
+            link.hidden = true
+            status.textContent = '链接已复制，发到电脑上打开即可下载。'
+          } catch {
+            status.textContent = '未能自动复制，请长按下方链接手动复制。'
+            link.hidden = false
+            link.focus()
+            link.select()
+          }
+        })
+        cards.hidden = true
+        panel.hidden = false
+      } else if (os === 'win' || os === 'mac') {
+        // 移动整张卡片，让键盘焦点顺序与视觉顺序一致。
+        const card = cards.querySelector('[data-installer="' + os + '"]')
+        card.querySelector('.btn-secondary').classList.replace('btn-secondary', 'btn-primary')
+        cards.prepend(card)
+      }
+    })()
+  </script>
 
   <h2>安装指引</h2>
 
@@ -175,18 +197,6 @@ const softwareApp = {
     请在安装或解压前核对 SHA-256。Mac 用户打开「终端」，Windows 用户打开 PowerShell，复制对应命令并按回车。
     命令默认文件在「下载」文件夹中，若文件名或保存位置不同，请替换为实际路径。
   </p>
-  <details>
-    <summary>下载了旧版 {MAC_LEGACY_VERSION === WIN_LEGACY_VERSION ? MAC_LEGACY_VERSION : `（macOS ${MAC_LEGACY_VERSION} 或 Windows ${WIN_LEGACY_VERSION}）`}？展开查看对应的校验命令和校验值</summary>
-    <pre class="overflow-x-auto"><code># macOS（终端）
-<span id="mac-legacy-check">shasum -a 256 ~/Downloads/{MAC_LEGACY_FILENAME}</span>
-# 应输出：{MAC_LEGACY_SHA256}</code></pre>
-    <button hidden type="button" class="copy-check" aria-controls="mac-legacy-check" aria-live="polite">复制旧版 macOS 校验命令</button>
-    <pre class="overflow-x-auto"><code># Windows（PowerShell）
-<span id="win-legacy-check">Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_LEGACY_FILENAME}"</span>
-# Hash 应为：{WIN_LEGACY_SHA256}</code></pre>
-    <button hidden type="button" class="copy-check" aria-controls="win-legacy-check" aria-live="polite">复制旧版 Windows 校验命令</button>
-  </details>
-  <h3>主下载校验值</h3>
   <pre class="overflow-x-auto"><code># macOS（终端）
 <span id="mac-check">shasum -a 256 ~/Downloads/{MAC_FILENAME}</span>
 # 应输出：{MAC_SHA256}</code></pre>
@@ -198,6 +208,18 @@ const softwareApp = {
   <p class="text-sm">
     PowerShell 输出的是大写，网页上是小写，<strong>大小写不影响</strong>，要逐位一致。有一位对不上，就无法确认安装包安全性，请暂停安装并联系官方客服。
   </p>
+
+  <details>
+    <summary>下载了旧版 {MAC_LEGACY_VERSION === WIN_LEGACY_VERSION ? MAC_LEGACY_VERSION : `（macOS ${MAC_LEGACY_VERSION} 或 Windows ${WIN_LEGACY_VERSION}）`}？展开查看对应的校验命令和校验值</summary>
+    <pre class="overflow-x-auto"><code># macOS（终端）
+<span id="mac-legacy-check">shasum -a 256 ~/Downloads/{MAC_LEGACY_FILENAME}</span>
+# 应输出：{MAC_LEGACY_SHA256}</code></pre>
+    <button hidden type="button" class="copy-check" aria-controls="mac-legacy-check" aria-live="polite">复制旧版 macOS 校验命令</button>
+    <pre class="overflow-x-auto"><code># Windows（PowerShell）
+<span id="win-legacy-check">Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\{WIN_LEGACY_FILENAME}"</span>
+# Hash 应为：{WIN_LEGACY_SHA256}</code></pre>
+    <button hidden type="button" class="copy-check" aria-controls="win-legacy-check" aria-live="polite">复制旧版 Windows 校验命令</button>
+  </details>
 
   <h2>快速开始</h2>
   <ol>
@@ -271,6 +293,21 @@ const softwareApp = {
   </script>
 
   <style>
+    #installers[hidden], #send-to-desktop[hidden] { display: none; }
+    #installers .btn-primary, #installers .btn-secondary {
+      margin-top: auto;
+      padding-inline: 10px;
+    }
+    #send-to-desktop input {
+      width: 100%;
+      max-width: 24rem;
+      padding: 12px;
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      color: var(--cream);
+      background: #17130d;
+      font-size: 16px;
+    }
     .copy-check {
       color: var(--amber);
       font-size: 14px;
